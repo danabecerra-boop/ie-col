@@ -1,0 +1,8 @@
+interface:
+  display_name: "IE Colombia Editorial"
+  short_description: "Contenido empresarial IE COL con SEO y UX"
+  brand_color: "#00D6BC"
+  default_prompt: "Usa $ie-col-editorial-agent para crear o actualizar una pieza de IE Colombia y dejarla lista para revisión."
+policy:
+  allow_implicit_invocation: true
+
