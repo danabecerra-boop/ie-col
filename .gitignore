@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+config/queue.yaml
+config/google-chat-webhook.txt
+*.log
+.DS_Store
+Thumbs.db
+
