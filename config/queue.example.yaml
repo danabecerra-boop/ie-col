@@ -1,0 +1,10 @@
+# Copiar como queue.yaml para uso local. queue.yaml está ignorado por Git.
+items:
+  - priority: 1
+    mode: update
+    post_id: 12345
+    canonical_url: "https://blog.alegra.com/colombia/ejemplo/"
+    status: pending
+    objective: "Actualizar datos, mejorar UX y conservar la intención canónica."
+    notes: "Verificar fuentes y estado real antes de editar."
+
