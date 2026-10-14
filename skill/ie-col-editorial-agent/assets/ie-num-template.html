@@ -1,0 +1,78 @@
+<!-- Base adaptable para un bloque HTML personalizado de Gutenberg. -->
+<div class="ie-num">
+  <style>
+    .ie-num {
+      --navy: #18283f;
+      --teal: #30aba9;
+      --aqua: #00d6bc;
+      --lime: #b0ee44;
+      --light: #f8fafc;
+      --border: #dbe4ea;
+      --text: #0f172a;
+      --muted: #475569;
+      --yellow: #fff4cc;
+      --red: #ffe2e2;
+      --green: #cff2f1;
+      color: var(--text);
+      font-family: Inter, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .ie-num, .ie-num * { box-sizing: border-box; }
+    .ie-num .box,
+    .ie-num .card,
+    .ie-num .alert,
+    .ie-num .cta,
+    .ie-num .related {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin: 20px 0;
+      padding: 20px;
+    }
+    .ie-num .box { overflow: hidden; padding: 0; }
+    .ie-num .head { background: var(--navy); color: #fff; padding: 16px 20px; }
+    .ie-num .body { padding: 20px; }
+    .ie-num .grid-2,
+    .ie-num .grid-3,
+    .ie-num .grid-4 { display: grid; gap: 16px; }
+    .ie-num .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ie-num .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ie-num .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ie-num .card { background: var(--light); margin: 0; }
+    .ie-num .card.soft { background: var(--green); }
+    .ie-num .card.lime { background: color-mix(in srgb, var(--lime) 25%, white); }
+    .ie-num .alert { background: var(--green); border-left: 5px solid var(--teal); }
+    .ie-num .warning { background: var(--yellow); border-left-color: #d97706; }
+    .ie-num .danger { background: var(--red); border-left-color: #dc2626; }
+    .ie-num .table-wrap { margin: 20px 0; overflow-x: auto; }
+    .ie-num table { border-collapse: collapse; min-width: 640px; width: 100%; }
+    .ie-num th, .ie-num td { border: 1px solid var(--border); padding: 12px; text-align: left; }
+    .ie-num th { background: var(--navy); color: #fff; }
+    .ie-num .step { display: grid; gap: 14px; grid-template-columns: 42px 1fr; margin: 16px 0; }
+    .ie-num .num { align-items: center; background: var(--aqua); border-radius: 50%; display: flex; font-weight: 700; height: 42px; justify-content: center; width: 42px; }
+    .ie-num .cta { background: var(--navy); color: #fff; }
+    .ie-num .cta a { background: var(--lime); border-radius: 10px; color: var(--navy); display: inline-block; font-weight: 700; padding: 10px 16px; text-decoration: none; }
+    .ie-num .related { background: var(--light); }
+    .ie-num a:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px; }
+    @media (max-width: 780px) {
+      .ie-num .grid-2,
+      .ie-num .grid-3,
+      .ie-num .grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <div class="box">
+    <div class="head"><strong>Respuesta rápida</strong></div>
+    <div class="body">
+      <p>Reemplaza este texto con una respuesta directa y accionable para la pyme.</p>
+    </div>
+  </div>
+
+  <!-- Añade únicamente los componentes que ayuden a resolver la intención. -->
+
+  <div class="related">
+    <strong>También te puede interesar</strong>
+    <ul>
+      <li><a href="URL_VERIFICADA">Anchor descriptivo de IE Colombia</a></li>
+    </ul>
+  </div>
+</div>
