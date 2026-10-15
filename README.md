@@ -35,6 +35,12 @@ Usa $ie-col-editorial-agent para crear o actualizar una pieza de IE Colombia.
 
 La conexión a WordPress IE COL, las herramientas de investigación y el canal de notificación se configuran fuera del repositorio. Nunca guarde tokens o webhooks en Git.
 
+## Ejecución en la nube
+
+El repositorio incluye una primera prueba manual en GitHub Actions. Esta valida el secreto `OPENAI_API_KEY`, inicia un agente administrado por OpenAI y carga las reglas editoriales en modo lectura. No crea contenido ni se conecta a WordPress.
+
+Las instrucciones para ejecutarla y los gates de seguridad están en `docs/cloud-deployment.md`. El horario automático permanecerá desactivado hasta validar el OAuth de WordPress, una lectura real del inventario y la creación controlada de un borrador.
+
 ## Alcance y seguridad
 
 - Audiencia: empresarios, gerentes y pymes de Colombia; no contadores.
@@ -42,4 +48,5 @@ La conexión a WordPress IE COL, las herramientas de investigación y el canal d
 - Publicación automática: solo `draft`, salvo autorización explícita.
 - Entradas publicadas: no se sobrescriben sin autorización explícita y un mecanismo seguro de revisión.
 - No se crean copias de contenidos existentes ni se inventan URLs, cifras, normas o funcionalidades de Alegra.
+
 
