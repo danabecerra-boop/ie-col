@@ -24,10 +24,11 @@ Después de guardar:
 1. Relee el post desde WordPress.
 2. Confirma ID, URL, estado, categoría, slug y metadatos principales.
 3. Revisa `ie-num`, estilos, tablas, responsive, CTA, enlaces internos y relacionados.
-4. Confirma Rank Math y FAQPage cuando corresponda.
-5. Purga o verifica caché solo cuando aplique y exista una ruta autorizada.
-6. Comprueba la representación pública si el estado y el flujo lo permiten.
-7. Envía la notificación al canal configurado sin mostrar el webhook.
+4. Confirma que exista un enlace contextual no brand hacia el producto pertinente de Alegra antes del tercer H2, con URL colombiana vigente, UTM aprobada y un anchor descriptivo que no use `Alegra`, `conoce Alegra`, `haz clic aquí` ni una URL visible.
+5. Confirma Rank Math y FAQPage cuando corresponda.
+6. Purga o verifica caché solo cuando aplique y exista una ruta autorizada.
+7. Comprueba la representación pública si el estado y el flujo lo permiten.
+8. Envía la notificación al canal configurado sin mostrar el webhook.
 
 Reporta cada etapa por separado. Si falla la notificación, conserva el trabajo y entrega el mensaje pendiente; no declares el flujo totalmente cerrado.
 
