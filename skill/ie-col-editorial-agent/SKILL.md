@@ -21,7 +21,7 @@ Produce una pieza por ejecución. La salida debe ayudar al empresario a **entend
 3. Busca duplicados por tema e intención en todas las entradas relevantes antes de redactar.
 4. Investiga la keyword con la mejor fuente disponible y declara las limitaciones de datos.
 5. Verifica en fuentes oficiales o primarias cualquier norma, fecha, cifra, tope o requisito actual.
-6. Redacta una pieza precisa y profunda con HTML funcional `ie-num`, interlinks reales, FAQs y CTA contextual.
+6. Redacta una pieza precisa y profunda con HTML funcional `ie-num`, interlinks reales, FAQs y CTA contextual. Incluye un enlace contextual no brand hacia el producto de Alegra más pertinente dentro de los primeros bloques y antes del tercer H2.
 7. Ejecuta el checklist editorial y técnico.
 8. Si hay acceso válido a WordPress, guarda solo como `draft` y relee el resultado. Para una entrada publicada, detente antes de sobrescribir salvo autorización explícita.
 9. Informa por separado: archivo preparado, guardado, readback, comprobación pública/cache y notificación.
