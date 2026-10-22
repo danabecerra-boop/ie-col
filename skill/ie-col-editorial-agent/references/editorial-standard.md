@@ -48,5 +48,8 @@ El FAQ schema de Rank Math debe incluir `metadata.isPrimary: true`, `metadata.ty
 - Usa anchors descriptivos dentro del cuerpo.
 - Comprueba que cada enlace interno exista y pertenezca al mismo clúster.
 - Evita enlazar una URL que compita con la intención principal.
-- Los enlaces de producto Alegra deben usar una URL vigente y UTM pertinente.
+- Cada artículo debe incluir un enlace contextual no brand hacia el producto de Alegra más pertinente dentro de los primeros bloques de contenido y siempre antes del tercer H2.
+- El anchor debe describir la solución o el beneficio para la pyme. Nunca uses `Alegra`, `conoce Alegra`, `haz clic aquí` ni una URL visible como anchor.
+- El destino debe ser una URL vigente del producto para Colombia, verificada antes de guardar, con la UTM aprobada para IE Colombia.
+- Este enlace temprano debe integrarse de forma natural en la explicación; no lo pongas en un heading ni lo conviertas en un bloque promocional aislado.
 
