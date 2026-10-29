@@ -1,0 +1,113 @@
+{
+  "_leeme": "Perfil medido de IE Colombia. Todo lo de acá se obtuvo con HTTP real y lectura del REST del blog el 2026-10-22. Si un dato del pipeline contradice este archivo, manda el archivo. Las landings y CTA se validan contra data/productos_col.json; las cifras normativas contra data/regulatory-facts.md.",
+  "sitio": {
+    "nombre": "Inteligencia Empresarial Colombia",
+    "url": "https://blog.alegra.com/colombia",
+    "wp_rest": "https://blog.alegra.com/colombia/wp-json/wp/v2",
+    "abilities": "https://blog.alegra.com/colombia/wp-json/wp-abilities/v1/abilities",
+    "mcp": "https://blog.alegra.com/colombia/wp-json/mcp/mcp-adapter-default-server",
+    "sitemap": "https://blog.alegra.com/colombia/sitemap_index.xml",
+    "multisitio": true,
+    "otro_sitio_col": "https://siemprealdia.co — es SAD Colombia (audiencia contador), NO es este pipeline",
+    "ga4_property_id": "337862810",
+    "ga4_nota": "No hay propiedad GA4 propia de COL: el blog cae en la propiedad 'Blog Alegra' (337862810), compartida con otros países. Medir filtrando por /colombia/.",
+    "gsc_site": "sc-domain:alegra.com",
+    "gsc_nota": "El service account de ~/ga4-credentials.json sirve sc-domain:alegra.com y https://blog.alegra.com/. Se filtra por /colombia/."
+  },
+  "wp": {
+    "usuario": "danabecerra",
+    "user_id": 109,
+    "rol": "administrator",
+    "auth": "Application Password (Basic). Enviar SIEMPRE User-Agent de navegador: Cloudflare devuelve 403 Error 1010 sin él.",
+    "abilities": "Las abilities se ejecutan con POST /wp-json/wp-abilities/v1/abilities/<ns>/<nombre>/run y cuerpo {\"input\":{...}}. Sin /run da 404; sin el envoltorio input, 400 «input no es del tipo object».",
+    "rank_math": "Este multisitio NO expone /wp-json/rankmath/v1/updateMeta ni /getHead (404). El título y la descripción SEO se escriben al guardar la entrada con meta_title y meta_description en ewpa/create-post o ewpa/update-post, y se leen con ewpa/get-rankmath (GET a /run?input[post_id]=N).",
+    "rank_math_faq": "ewpa/update-rankmath-schema con schema_type=FAQPage y schema_data {\"@type\":\"FAQPage\",\"metadata\":{\"isPrimary\":true,\"type\":\"FAQPage\",\"title\":\"…\"},\"mainEntity\":[…]}. Queda en rank_math_schema_FAQPage.",
+    "sin_delete": "El adaptador no tiene delete-post: una prueba de tubería se manda a la papelera con DELETE /wp/v2/posts/<id> (recuperable).",
+    "cache": "Cloudways + Breeze. Guardar un post NO purga: ewpa/clear-cache con input.post_id.",
+    "cloudflare": "Error 1010 a clientes sin User-Agent de navegador."
+  },
+  "universo_medido": {
+    "fecha_medicion": "2026-10-22",
+    "muestra": "200 entradas más recientes leídas con context=edit",
+    "palabras_texto_plano": {"p10": 1502, "p25": 1867, "mediana": 2294, "p75": 2883, "p90": 3731, "min": 824, "max": 5223},
+    "html_caracteres": {"p10": 18368, "p25": 21355, "mediana": 27634, "p75": 38676, "p90": 50544},
+    "h2_por_articulo": {"p25": 8, "mediana": 10, "p75": 13, "max": 38},
+    "voz_medida": {
+      "muestra": "60 entradas más recientes",
+      "tuteo_dominante": 38,
+      "usted_dominante": 21,
+      "mixto": 1,
+      "formas_tuteo": 2114,
+      "formas_usted": 1687,
+      "conclusion": "La línea editorial de IE COL que se está publicando tutea (los artículos ie-num de 2026). El archivo histórico anterior es mayoritariamente usted; no se reescribe lo publicado."
+    },
+    "linea_ie_col": "12 de 200 entradas usan el wrapper ie-num y son exactamente los artículos IE COL de 2026: 231075, 23104, 23701, 228455, 228872, 231489, 231880, 233254, 233559, 233580, 233581, 232822."
+  },
+  "sistema_visual": {
+    "namespace": "ie-num",
+    "raiz": "<div class=\"ie-num\">",
+    "hoja": "una sola <style> acotada a .ie-num, dentro del primer bloque wp:html del artículo",
+    "no_inventar": "Existen namespaces por tema (ie-iva, ie-liquidacion, ie-renuncia, ie-fe, ie-rfe, ie-pos, ie-rub26): son variantes del mismo sistema. El agente escribe ie-num.",
+    "paleta": {
+      "--navy": "#18283f",
+      "--teal": "#30aba9",
+      "--aqua": "#00d6bc",
+      "--lime": "#b0ee44",
+      "--light": "#f8fafc",
+      "--border": "#d7e7e7",
+      "--text": "#26384d",
+      "--muted": "#667587",
+      "alerta_fondo": "#fff7e5",
+      "peligro_fondo": "#fff0ef",
+      "confirmacion_fondo": "#e8faf6"
+    },
+    "componentes": [".box", ".head", ".tag", ".body", ".grid-2", ".grid-3", ".grid-4", ".card", ".card.soft", ".card.lime", ".card.yellow", ".card.red", ".big", ".alert", ".warning", ".danger", ".temporary", ".table-wrap", ".flow", ".flow-card", ".num", ".decision", ".decision-item", ".check", ".cta", ".related"],
+    "responsive": "@media(max-width:780px) colapsa .grid-2/.grid-3/.grid-4 y .flow a una columna; .table-wrap con overflow-x:auto y table min-width 720px",
+    "bloques": "Componentes dentro de <!-- wp:html -->. H2 con <!-- wp:heading --> y <h2 class=\"wp-block-heading\">. Tablas: conviven wp:table (158/200) y <table> dentro de wp:html (196/200)."
+  },
+  "estructura_medida": {
+    "cierre": "El artículo cierra con 'También puede interesarte' (bloque .related con 4-6 enlaces reales) y después 'Fuentes oficiales consultadas' (wp:list con 5-8 enlaces). Nada va después de las fuentes.",
+    "faqs": "Los 12 artículos ie-num traen sección de preguntas frecuentes en el cuerpo; el schema FAQPage se escribe por la ability, nunca como JSON-LD manual en el HTML.",
+    "enlace_producto_temprano": "REGLA DEL PAQUETE: un enlace contextual no brand a la landing del producto más pertinente antes del tercer H2. Medido: 0 de 40 artículos vivos lo cumplen; donde hay enlace de producto, la posición mediana es el 79 % del texto. Es objetivo de mejora, NO precedente.",
+    "bloque_fuentes": "62 de 200 entradas traen bloque de fuentes; en la línea IE COL de 2026 lo traen todas.",
+    "enlaces_a_producto": "194 de 200 traen al menos un enlace a alegra.com/colombia/"
+  },
+  "marca_verificada": {
+    "DIAN": "dominio léxico principal del blog",
+    "ie-num": 12,
+    "conclusion": "El vocabulario del blog es DIAN, IVA, renta, UVT, RUT, NIT, PILA, UGPP, Cámara de Comercio."
+  },
+  "taxonomias": {
+    "categorias": [
+      {"id": 2920, "nombre": "Contabilidad e impuestos", "posts": 297, "uso": "principal"},
+      {"id": 7896, "nombre": "Administración y Finanzas", "posts": 186, "uso": "principal"},
+      {"id": 7847, "nombre": "Liderazgos y Equipos", "posts": 125},
+      {"id": 2923, "nombre": "Artículos", "posts": 81},
+      {"id": 7851, "nombre": "Pymes al Día", "posts": 28},
+      {"id": 7898, "nombre": "Libros recomendados", "posts": 19},
+      {"id": 7856, "nombre": "Embajadores", "posts": 6},
+      {"id": 7852, "nombre": "TOP 5 en Blog Alegra", "posts": 3}
+    ]
+  },
+  "autores": {
+    "medido": [
+      {"id": 109, "nombre": "Dana Becerra"},
+      {"id": 50, "nombre": "Andrea Jaramillo"},
+      {"id": 100, "nombre": "Equipo Alegra"},
+      {"id": 48, "nombre": "Diana Gonzalez"},
+      {"id": 85, "nombre": "Diana López"}
+    ],
+    "usado_en_el_pipeline": {"id": 109, "nombre": "Dana Becerra", "motivo": "es la autora de la línea IE COL y el usuario con el que se autentica el pipeline. No se cambia salvo instrucción explícita."}
+  },
+  "terminologia": {
+    "correcto": ["DIAN", "Dirección de Impuestos y Aduanas Nacionales", "MUISCA", "RUT", "NIT", "IVA", "renta", "retención en la fuente", "UVT", "PILA", "UGPP", "MinTrabajo", "Cámara de Comercio", "RUES", "SAS", "COP / $ colombiano", "Formulario 300", "Formulario 350", "Formulario 110", "Formulario 210"],
+    "prohibido": ["SAT", "DGII", "SUNAT", "AEAT", "Hacienda costarricense", "TRIBU", "ATV", "OVI", "ITBIS", "IGV", "CFDI", "e-CF", "CCSS", "MTSS", "SFS", "IDOPPRIL", "INFOTEP", "colones", "RD$", "quetzales", "soles", "D-101", "D-150", "IR-1", "IT-1"],
+    "moneda": "COP / $ colombiano. Nunca RD$, ₡, CRC ni otra moneda."
+  },
+  "revenue_param": {
+    "campaign": "col-ie-<slug>-tmd_blog",
+    "medido": "Patrón del archivo vivo: col-ie-costo-de-ventas-tmd_blog, col-ie-responsable-iva, col-ie-recargo-nocturno-2026-tmd_blog. Las campañas col-ac-* y col-af-* son de otras líneas y no se reutilizan.",
+    "source": "blog_alegra",
+    "medium": "referral"
+  }
+}

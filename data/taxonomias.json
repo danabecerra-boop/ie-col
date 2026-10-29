@@ -1,0 +1,52 @@
+{
+  "_leeme": "Taxonomías medidas del blog IE Colombia; fuente data/perfil.json y REST WordPress el 2026-10-22.",
+  "categorias": [
+    {
+      "id": 2920,
+      "nombre": "Contabilidad e impuestos",
+      "posts": 297,
+      "uso": "principal"
+    },
+    {
+      "id": 7896,
+      "nombre": "Administración y Finanzas",
+      "posts": 186,
+      "uso": "principal"
+    },
+    {
+      "id": 7847,
+      "nombre": "Liderazgos y Equipos",
+      "posts": 125
+    },
+    {
+      "id": 2923,
+      "nombre": "Artículos",
+      "posts": 81
+    },
+    {
+      "id": 7851,
+      "nombre": "Pymes al Día",
+      "posts": 28
+    },
+    {
+      "id": 7898,
+      "nombre": "Libros recomendados",
+      "posts": 19
+    },
+    {
+      "id": 7856,
+      "nombre": "Embajadores",
+      "posts": 6
+    },
+    {
+      "id": 7852,
+      "nombre": "TOP 5 en Blog Alegra",
+      "posts": 3
+    }
+  ],
+  "criterio": "Tema fiscal, laboral o contable -> 2920. Gestión, finanzas, operación, ventas, productividad -> 7896. Liderazgo y talento humano -> 7847.",
+  "autor_por_defecto": {
+    "id": 109,
+    "nombre": "Dana Becerra"
+  }
+}

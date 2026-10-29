@@ -1,0 +1,189 @@
+# Fuentes del radar normativo — Colombia
+# Estación 1 (job ie-col-radar)
+# peso: 1-10 (autoridad normativa) · cadencia: diaria | semanal
+# Ver prompts/radar.md para el uso de cada grupo.
+#
+# AVISO MEDIDO DOS VECES EL 2026-10-22, SIEMPRE CON USER-AGENT DE NAVEGADOR:
+#   · desde la PC de la owner (Windows)  -> casi todo 200
+#   · desde el VPS 46.224.56.201         -> muchos TIMEOUT/403
+# CONCLUSION: los dominios .gov.co NO estan caidos. Lo que bloquea es la RED DEL VPS:
+# sin User-Agent de navegador responden 403 o cuelgan, y desde esa IP varios cuelgan igual.
+# Un TIMEOUT/403 desde el VPS NO significa que la fuente no publico nada.
+#
+# Estados (se registran los DOS, porque el radar corre en el VPS):
+#   OK             2xx con UA de navegador -> el radar puede leerla
+#   BLOQUEADA      403 con UA               -> registrar FALLIDA y seguir
+#   TIMEOUT        sin respuesta en 45 s    -> registrar FALLIDA y seguir
+#   404            la URL no existe         -> corregir la URL, no la fuente
+#
+# NO CONFUNDIR 403 CON 404: un 403 es "me estas bloqueando, cambia el cliente"; un 404 es
+# "esa URL no existe, corregila". Cambiar una URL buena por un 403 es un error de diagnostico.
+#
+# LO QUE HAY QUE REVISAR CUANDO UNA FUENTE FALLA SIN MOTIVO: si el sitio migro a un portal
+# nuevo, si el feed RSS desaparecio, o si el bloqueo es del VPS. La respuesta nunca es
+# inventar una URL parecida.
+#
+# MEDICION 2026-10-29 (radar de las 13:08 AST): con scripts/leer_fuente.py se leyeron 13 de 14
+# fuentes, frente a 4 de 9 por acceso directo. El lector publico (r.jina.ai) SI salta el 403 de
+# DANE, CCB y Funcion Publica, y SI resuelve MinTrabajo, MinHacienda y Supersociedades. Por eso:
+#   · un 403 o un timeout YA NO justifican declarar la fuente ilegible: primero leer_fuente.py;
+#   · un 404 sigue siendo una URL retirada (DIAN /normatividad/ y /Prensa/, .aspx);
+#   · la unica ruta que falla por las dos vias es la de comunicados de MinTrabajo
+#     (/web/guest/prensa/comunicados), y su portada no trae bloque de noticias: ahi el radar
+#     queda ciego y debe decirlo, no reportar "sin novedad".
+
+fuentes:
+  oficiales:
+    - nombre: DIAN — Direccion de Impuestos y Aduanas Nacionales
+      url: https://www.dian.gov.co
+      rss: null
+      peso: 10
+      cadencia: diaria
+      grupo: oficial
+      estado_medido: OK
+      nota: "200. Sin RSS util: el radar lee la portada y la seccion de normatividad. Es la fuente numero uno del blog."
+      secciones:
+        - https://www.dian.gov.co/normatividad/Paginas/default.aspx
+        - https://www.dian.gov.co/impuestos/Paginas/default.aspx
+        - https://www.dian.gov.co/Prensa/Paginas/Comunicados.aspx
+
+    - nombre: DIAN — Normograma
+      url: https://normograma.dian.gov.co/dian/
+      rss: null
+      peso: 10
+      cadencia: semanal
+      grupo: oficial
+      estado_medido: OK
+      nota: "200. Es donde vive el Estatuto Tributario compilado. Citar el normograma es citar la norma."
+
+    - nombre: Presidencia de la Republica
+      url: https://www.presidencia.gov.co
+      rss: null
+      peso: 9
+      cadencia: diaria
+      grupo: oficial
+      estado_medido: OK
+      nota: "200. Publica leyes y decretos sancionados."
+
+    - nombre: Ministerio de Salud y Proteccion Social
+      url: https://www.minsalud.gov.co
+      rss: null
+      peso: 8
+      cadencia: semanal
+      grupo: oficial
+      estado_medido: OK
+      nota: "200. Licencias, sistema de salud, normativa sanitaria."
+
+    - nombre: UGPP — Unidad de Gestion Pensional y Parafiscales
+      url: https://www.ugpp.gov.co
+      rss: null
+      peso: 8
+      cadencia: semanal
+      grupo: oficial
+      estado_medido: OK
+      nota: "200. Aportes, PILA, beneficiarios finales (RUB)."
+
+    - nombre: Ministerio de Comercio, Industria y Turismo
+      url: https://www.mincit.gov.co
+      rss: null
+      peso: 7
+      cadencia: semanal
+      grupo: oficial
+      estado_medido: OK
+      nota: "200. Formalizacion, emprendimiento, sociedad BIC."
+
+    - nombre: Confecamaras
+      url: https://www.confecamaras.org.co
+      rss: null
+      peso: 7
+      cadencia: semanal
+      grupo: oficial
+      estado_medido: OK
+      nota: "200. Registro mercantil, renovacion, RUES."
+
+    - nombre: SUIN-Juriscol
+      url: https://www.suin-juriscol.gov.co
+      rss: null
+      peso: 9
+      cadencia: semanal
+      grupo: oficial
+      estado_medido: 200 desde local; TIMEOUT desde el VPS
+      nota: "Desde la PC de la owner responde 200 con UA de navegador; desde el VPS (46.224.56.201) cuelga. El bloqueo es de la RED DEL VPS, no de la fuente: si el radar corre allá, reintentar con timeout corto y, si cae, citar la norma por el normograma de la DIAN."
+
+    - nombre: Funcion Publica — Gestor Normativo
+      url: https://www.funcionpublica.gov.co/eva/gestornormativo/
+      rss: null
+      peso: 8
+      cadencia: semanal
+      grupo: oficial
+      estado_medido: 200 desde local; TIMEOUT desde el VPS
+      nota: "200 desde local con UA de navegador; desde el VPS cuelga la conexion. Bloqueo de red del VPS. Reintentar con timeout corto antes de declararla FALLIDA."
+
+    - nombre: Ministerio de Hacienda y Credito Publico
+      url: https://www.minhacienda.gov.co
+      rss: null
+      peso: 8
+      cadencia: semanal
+      grupo: oficial
+      estado_medido: 303 en la raiz; OK vía lector público (29-10-2026)
+      nota: "La raiz responde 303 y en la corrida del 29-10-2026 el acceso directo se quedaba ahí. NO es un bucle de redirecciones: con scripts/leer_fuente.py se lee la portada completa (49.146 caracteres). Sus noticias recientes son de presupuesto, deuda y emergencia; para pymes rara vez hay algo."
+
+    - nombre: Supersociedades
+      url: https://www.supersociedades.gov.co
+      rss: null
+      peso: 7
+      cadencia: semanal
+      grupo: oficial
+      estado_medido: 200 desde local; TIMEOUT desde el VPS
+      nota: "200 desde local con UA de navegador; desde el VPS cuelga. Bloqueo de red del VPS."
+
+    - nombre: Ministerio del Trabajo
+      url: https://www.mintrabajo.gov.co
+      rss: null
+      peso: 9
+      cadencia: diaria
+      grupo: oficial
+      estado_medido: portada OK vía lector público; comunicados caídos (29-10-2026)
+      nota: "La portada no resuelve DNS desde el VPS, pero scripts/leer_fuente.py la lee (48.726 caracteres): es solo menú institucional, sin bloque de noticias. La ruta de comunicados (/web/guest/prensa/comunicados) falla por las dos vías, así que un anuncio laboral se detecta por prensa y hay que declararlo sin confirmar en fuente oficial. Es la fuente clave en salario mínimo, jornada y reforma laboral."
+
+    - nombre: DANE
+      url: https://www.dane.gov.co
+      rss: null
+      peso: 6
+      cadencia: semanal
+      grupo: oficial
+      estado_medido: 200 desde local; BLOQUEADA (403) desde el VPS
+      nota: "200 desde local con UA; 403 desde el VPS: el bloqueo es del VPS, no de la fuente. Registrar FALLIDA solo si falla tambien el reintento."
+
+    - nombre: Camara de Comercio de Bogota
+      url: https://www.ccb.org.co
+      rss: null
+      peso: 6
+      cadencia: semanal
+      grupo: oficial
+      estado_medido: 403 directo; OK vía lector público (29-10-2026)
+      nota: "El 403 es del sitio, no del radar: devuelve 403 también desde la PC de la owner. Pero scripts/leer_fuente.py SÍ la lee (62.116 caracteres el 29-10-2026), así que ya no es 'la única fuente bloqueada': se consulta por el lector y, si no hay listado fechado, se omite con RUES o Confecámaras."
+
+    - nombre: RUES — Registro Unico Empresarial y Social
+      url: https://www.rues.org.co
+      rss: null
+      peso: 6
+      cadencia: semanal
+      grupo: oficial
+      estado_medido: HTTP 226
+      nota: "Responde 226 (IM Used) por compresion: es 2xx, se considera OK."
+
+  prensa_especializada:
+    - nombre: Actualicese
+      url: https://actualicese.com/feed/
+      rss: https://actualicese.com/feed/
+      peso: 4
+      cadencia: diaria
+      grupo: prensa
+      estado_medido: OK
+      nota: "Es prensa, NO fuente primaria. Sirve para detectar el tema y luego se va al acto oficial. Nunca se cita como autoridad en el cuerpo de un articulo."
+
+  reglas_de_uso:
+    - "Un item de prensa abre una investigacion, no un articulo: antes de producir hay que leer el acto oficial (ley, decreto, resolucion, concepto) y citarlo a el."
+    - "Un 403 o un timeout del VPS no se convierte en 'la fuente no publico nada'. Se registra como FALLIDA en el JSON del radar."
+    - "Nunca se cita un medio colombiano como fuente de una afirmacion normativa. La fuente es el organismo."

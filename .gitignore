@@ -1,9 +1,45 @@
+# ── Credenciales: nunca ────────────────────────────────────────────────────────
 .env
 .env.*
 !.env.example
-config/queue.yaml
+*credentials*.json
+service-account*.json
+*.token.json
+data/.gsc_token.json
 config/google-chat-webhook.txt
+config/queue.yaml
+id_rsa*
+*.pem
+*.key
+
+# ── Estado de trabajo de ESTA instalación ─────────────────────────────────────
+# El pipeline reescribe estos archivos en cada corrida. Versionarlos hace que un clon
+# arranque creyendo que ya produjo piezas que en esa máquina no existen: el dedupe
+# falla en silencio y la primera corrida no produce nada. Se regeneran solos.
+data/*
+# ...excepto los datos de referencia, que sí se editan a mano y hay que compartir.
+!data/regulatory-facts.md
+!data/fuentes.yaml
+!data/facts_laboral_co.json
+!data/facts_societario_co.json
+!data/facts_tributario_co.json
+!data/productos_col.json
+!data/taxonomias.json
+!data/perfil.json
+!data/investigacion/
+!data/investigacion/**
+
+# ── Basura de corridas ────────────────────────────────────────────────────────
+tmp/
+tmp_task_*
+*.bak-*
+*.bak
+__pycache__/
+*.pyc
 *.log
+*.tmp
 .DS_Store
 Thumbs.db
 
+# ── Material de migración puntual (llevaba credenciales de otro país) ─────────
+migrar_deploy_rd_a_col.py

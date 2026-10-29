@@ -1,0 +1,195 @@
+{
+  "dominio": "tributario",
+  "pais": "CO",
+  "fecha_verificacion": "2026-10-22",
+  "hechos": [
+    {
+      "tema": "IVA — tarifa general",
+      "dato": "19% sobre la venta de bienes y prestación de servicios, salvo las excepciones del título.",
+      "vigente_desde": "vigente 2026",
+      "fuente_url": "https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm",
+      "cita_textual": "ARTICULO 468. La tarifa general del impuesto sobre las ventas es del diecinueve por ciento (19%) salvo las excepciones contempladas en este título.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Renta — personas jurídicas",
+      "dato": "35% sobre la renta líquida gravable.",
+      "vigente_desde": "vigente 2026",
+      "fuente_url": "Estatuto Tributario (compilado, normograma.dian.gov.co)",
+      "cita_textual": "ARTICULO 240. Tarifa para personas jurídicas. La tarifa única sobre la renta gravable de las sociedades anónimas, de las sociedades limitadas y de los demás entes asimilados ... es del treinta y cinco por ciento (35%).",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "UVT 2026",
+      "dato": "$52.374.",
+      "vigente_desde": "vigente 2026",
+      "fuente_url": "https://normograma.dian.gov.co/dian/compilacion/docs/resolucion_dian_0238_2025.htm",
+      "cita_textual": "Fijar en cincuenta y dos mil trescientos setenta y cuatro pesos ($52.374) el valor de la Unidad de Valor Tributario -UVT que regirá durante el año 2026.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Renta — personas naturales (art. 241)",
+      "dato": "Tarifas marginales por rangos en UVT: 0% hasta 1.090; 19% (>1.090–1.700); 28% (>1.700–4.100); 33% (>4.100–8.670); 35% (>8.670–18.970); 37% (>18.970–31.000); 39% (>31.000). Es marginal, no plana.",
+      "vigente_desde": "vigente 2026",
+      "fuente_url": "Estatuto Tributario (compilado, normograma.dian.gov.co)",
+      "cita_textual": "ARTICULO 241. Tarifa para personas naturales y sucesiones ilíquidas. <Artículo modificado por el artículo 34 de la Ley 2010 de 2019>",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "IVA — periodicidad",
+      "dato": "Bimestral si los ingresos brutos al 31-dic del año anterior son iguales o superiores a 92.000 UVT; cuatrimestral por debajo de ese umbral.",
+      "vigente_desde": "vigente 2026",
+      "fuente_url": "Estatuto Tributario (compilado, normograma.dian.gov.co)",
+      "cita_textual": "ARTICULO 600. El período gravable del impuesto sobre las ventas será así: 1. Declaración y pago bimestral para aquellos responsables de este impuesto, grandes contribuyentes y aquellas personas jurídicas y naturales cuyos ingresos brutos a 31 de diciembre del año gravable anterior sean iguales o superiores a noventa y dos mil (92.000) UVT",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Régimen SIMPLE — tope",
+      "dato": "Solo pueden optar quienes tengan ingresos brutos anuales inferiores a 100.000 UVT.",
+      "vigente_desde": "vigente 2026",
+      "fuente_url": "Estatuto Tributario (compilado, normograma.dian.gov.co)",
+      "cita_textual": "ARTICULO 905. ... Los contribuyentes que reúnan las condiciones ... podrán optar por el impuesto unificado bajo el régimen simple de tributación -SIMPLE. Podrán optar por el SIMPLE las personas naturales o jurídicas ... cuyos ingresos brutos anuales sean inferiores a cien mil (100.000) UVT.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Anticipo del impuesto de renta",
+      "dato": "75% del impuesto de renta determinado en la liquidación privada, a título de anticipo del año siguiente. Para quienes declaran por primera vez: 25% el primer año, 50% el segundo y 75% desde el tercero.",
+      "vigente_desde": "vigente 2026",
+      "fuente_url": "Estatuto Tributario (compilado, normograma.dian.gov.co)",
+      "cita_textual": "ARTICULO 807. Los contribuyentes del impuesto sobre la renta están obligados a pagar un setenta y cinco por ciento (75%) del impuesto de renta y del complementario de patrimonio, determinado en su liquidación privada, a título de anticipo del impuesto de renta del año siguiente al gravable. ... En el caso de contribuyentes que declaran por primera vez, el porcentaje de anticipo ... será del veinticinco por ciento (25%) para el primer año, cincuenta por ciento (50%) para el segundo año y setenta y cinco por ciento (75%) para los años siguientes.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Retención — honorarios y comisiones",
+      "dato": "11% cuando el beneficiario es persona jurídica. 10% cuando es persona natural, y 11% si esa persona natural supera 3.300 UVT en el año o en pagos de un mismo agente retenedor.",
+      "vigente_desde": "vigente 2026",
+      "fuente_url": "https://normograma.dian.gov.co/dian/compilacion/docs/decreto_1625_2016.htm",
+      "cita_textual": "ARTÍCULO 1.2.4.3.1. ... en favor de los contribuyentes del impuesto sobre la renta que sean personas jurídicas y asimiladas, es el once por ciento (11 %) del respectivo pago o abono en cuenta. Cuando el beneficiario ... sea una persona natural la tarifa de retención es del diez por ciento (10%). ... será del once por ciento (11 %) ... Cuando del contrato se desprenda que los ingresos que obtendrá la persona natural beneficiaria ... superan en el año gravable el valor de tres mil trescientas (3.300) UVT",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Retención — servicios",
+      "dato": "4% sobre pagos o abonos en cuenta por servicios a contribuyentes obligados a declarar renta.",
+      "vigente_desde": "vigente 2026",
+      "fuente_url": "https://normograma.dian.gov.co/dian/compilacion/docs/decreto_1625_2016.htm",
+      "cita_textual": "ARTÍCULO 1.2.4.4.14. ... por concepto de servicios ... a favor de los contribuyentes del impuesto sobre la renta obligados a presentar declaración del Impuesto sobre la renta y complementario, es el cuatro por ciento (4%) del respectivo pago o abono en cuenta.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Retención — arrendamiento de inmuebles",
+      "dato": "3,5% sobre los pagos o abonos por arrendamiento de bienes inmuebles (y transporte de pasajeros).",
+      "vigente_desde": "vigente 2026",
+      "fuente_url": "https://normograma.dian.gov.co/dian/compilacion/docs/decreto_1625_2016.htm",
+      "cita_textual": "ARTÍCULO 1.2.4.10.6. ... Los pagos o abonos en cuenta por servicios de arrendamiento de bienes inmuebles y de transporte de pasajeros están sujetos a la tarifa de retención del tres punto cinco por ciento (3.5%).",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Sanción por extemporaneidad",
+      "dato": "5% del impuesto a cargo por cada mes o fracción de mes de retardo, sin exceder el 100% del impuesto.",
+      "vigente_desde": "vigente 2026",
+      "fuente_url": "Estatuto Tributario (compilado, normograma.dian.gov.co)",
+      "cita_textual": "ARTICULO 641. ... deberán liquidar y pagar una sanción por cada mes o fracción de mes calendario de retardo, equivalente al cinco por ciento (5%) del total del impuesto a cargo o retención objeto de la declaración tributaria, sin exceder del ciento por ciento (100%) del impuesto o retención",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Sanción por corrección",
+      "dato": "10% del mayor valor a pagar o del menor saldo a favor, si la corrección se hace después del vencimiento y antes de emplazamiento para corregir o auto de visita.",
+      "vigente_desde": "vigente 2026",
+      "fuente_url": "Estatuto Tributario (compilado, normograma.dian.gov.co)",
+      "cita_textual": "ARTICULO 644. ... El diez por ciento (10%) del mayor valor a pagar o del menor saldo a su favor, según el caso, que se genere entre la corrección y la declaración inmediatamente anterior a aquella, cuando la corrección se realice después del vencimiento del plazo para declarar y antes de que se produzca emplazamiento para corregir",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Sanción por inexactitud",
+      "dato": "100% de la diferencia entre el saldo determinado oficialmente y el declarado. Sube a 200% si se omiten activos o se incluyen pasivos inexistentes, y a 160% si la inexactitud viene de abuso en materia tributaria.",
+      "vigente_desde": "vigente 2026",
+      "fuente_url": "Estatuto Tributario (compilado, normograma.dian.gov.co)",
+      "cita_textual": "ARTÍCULO 648. La sanción por inexactitud será equivalente al ciento por ciento (100%) de la diferencia ... 1. Del doscientos por ciento (200%) del mayor valor del impuesto a cargo determinado cuando se omitan activos o incluyan pasivos inexistentes. 2. Del ciento sesenta por ciento (160%) ... cuando la inexactitud se origine ... de la comisión de un abuso en materia tributaria",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Sanción por no declarar",
+      "dato": "20% de las consignaciones bancarias o ingresos brutos en renta; 10% en IVA y retención.",
+      "vigente_desde": "vigente 2026",
+      "fuente_url": "Estatuto Tributario (compilado, normograma.dian.gov.co)",
+      "cita_textual": "ARTICULO 643. ... 1. En el caso de que la omisión se refiera a la declaración del impuesto sobre la renta y complementarios, al veinte por ciento (20%) del valor de las consignaciones bancarias o ingresos brutos",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Zona franca — tarifa",
+      "dato": "20% sobre la porción de renta atribuible a exportaciones; tarifa general (35%) sobre el resto. Los tres numerales están declarados CONDICIONALMENTE exequibles, así que la tarifa diferencial no es de aplicación automática sin revisar la sentencia.",
+      "vigente_desde": "vigente 2026",
+      "fuente_url": "Estatuto Tributario (compilado, normograma.dian.gov.co)",
+      "cita_textual": "ARTICULO 240-1. ... 1. <Numeral CONDICIONALMENTE exequible> ... le será aplicable una tarifa del veinte por ciento (20%) del impuesto sobre la renta. 2. <Numeral CONDICIONALMENTE exequible> ... le será aplicable la tarifa general del Artículo 240",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "MATIZADO"
+    },
+    {
+      "tema": "Mega-inversiones",
+      "dato": "NO vigentes: los artículos 235-3 y 235-4 del ET fueron derogados por el artículo 96 de la Ley 2277 de 2022. Un artículo que las presente como beneficio vigente está mal.",
+      "vigente_desde": "derogado desde 2022",
+      "fuente_url": "Estatuto Tributario (compilado, normograma.dian.gov.co)",
+      "cita_textual": "ARTÍCULO 235-3. MEGA-INVERSIONES. <Artículo derogado por el artículo 96 de la Ley 2277 de 2022> / ARTÍCULO 235-4. ESTABILIDAD TRIBUTARIA PARA MEGA-INVERSIONES. <Artículo derogado por el artículo 96 de la Ley 2277 de 2022>",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Contexto 2026 — no hay reforma estructural vigente",
+      "dato": "En 2026 NO rige una reforma tributaria estructural nueva: la ley de financiamiento se archivó en diciembre de 2025 y el Decreto Legislativo 1474 de 2025 fue declarado INEXEQUIBLE por la Sentencia C-079 de 2026 (15-abr-2026). El Proyecto de Ley 004 de 2026 (radicado 20-jul-2026) sigue EN TRÁMITE: se escribe «propone» / «de aprobarse», nunca «establece».",
+      "vigente_desde": "vigente 2026",
+      "fuente_url": "https://www.camara.gov.co/reforma-tributaria/",
+      "cita_textual": "Estado: Trámite en Comisión. No. de Proyecto Cámara 004/2026C. Título: Por medio de la cual se adopta una reforma tributaria y se dictan otras disposiciones.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Emergencia económica por sismo",
+      "dato": "El Decreto 1261 de 2026 declaró el estado de emergencia económica por el terremoto del 10-ago-2026, y habilita medidas tributarias TEMPORALES vinculadas al desastre. No es una reforma estructural y no se suma a las tarifas generales.",
+      "vigente_desde": "vigente 2026",
+      "fuente_url": "https://normograma.dian.gov.co/dian/compilacion/docs/decreto_1261_2026.htm",
+      "cita_textual": "Decreto 1261 de 2026 — declaratoria del Estado de Emergencia Económica, Social y Ecológica (art. 215 CP; Ley 137 de 1994).",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Plazo especial de renta por sismo",
+      "dato": "Personas naturales y sucesiones ilíquidas de Risaralda, Valle del Cauca, Chocó, Quindío, Caldas y Cauca con NIT terminado entre 01 y 26 tienen vencimiento especial para la renta del año gravable 2025 (Decreto 1226 de 18-ago-2026).",
+      "vigente_desde": "vigente 2026",
+      "fuente_url": "https://www.dian.gov.co/Prensa/Paginas/NG-Comunicado-de-Prensa-105-2026.aspx",
+      "cita_textual": "La ampliación de los vencimientos aplica únicamente a personas naturales y sucesiones ilíquidas con NIT terminados entre 01 y 26 y domicilio fiscal en municipios de Risaralda, Valle del Cauca, Chocó, Quindío, Caldas y Cauca.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    }
+  ],
+  "no_verificables": [
+    {
+      "tema": "Tabla del artículo 383 ET (retención en la fuente sobre ingresos laborales)",
+      "motivo": "El normograma la publica como imagen, no como texto; no se pudo copiar la cita literal de los rangos en UVT.",
+      "implicacion": "No citar la tabla del art. 383 con cifras hasta leer el texto oficial."
+    },
+    {
+      "tema": "Retención del 3,5% para personas naturales NO declarantes (atribuida al art. 401 ET)",
+      "motivo": "El artículo 401 del ET solo habilita al Gobierno a establecer retenciones; NO fija una tarifa del 3,5% para no declarantes. La afirmación no se sostiene en el texto.",
+      "implicacion": "DESCARTADO como hecho. No usarlo en artículos."
+    },
+    {
+      "tema": "Decreto anual específico de calendario tributario 2026",
+      "motivo": "No existe un decreto nuevo para 2026; rige el Decreto 2229 de 2023 ('a partir del año 2024 y siguientes'). El PDF Calendario_Tributario_2026 de la DIAN es una tabla no extraíble textualmente.",
+      "implicacion": "Citar el Decreto 2229 de 2023 como fuente de los plazos, y verificar el día exacto por último dígito del NIT antes de afirmarlo."
+    }
+  ]
+}

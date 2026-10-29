@@ -1,0 +1,367 @@
+{
+  "dominio": "societario",
+  "pais": "CO",
+  "fecha_verificacion": "2026-10-22",
+  "hechos": [
+    {
+      "tema": "Matrícula mercantil - obligación de los comerciantes",
+      "dato": "Todo comerciante está obligado a matricularse en el registro mercantil; es el numeral 1 de las obligaciones del comerciante.",
+      "vigente_desde": "1971",
+      "fuente_url": "https://cancilleria.gov.co/sites/default/files/Normograma/docs/pdf/codigo_comercio.pdf",
+      "cita_textual": "ARTÍCULO 19. <OBLIGACIONES DE LOS COMERCIANTES>. Es obligación de todo comerciante: 1) Matricularse en el registro mercantil; ... 3) Llevar contabilidad regular de sus negocios conforme a las prescripciones legales",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Renovación anual de la matrícula mercantil (plazo)",
+      "dato": "La matrícula mercantil se renueva anualmente dentro de los tres primeros meses de cada año, es decir, el plazo vence el 31 de marzo.",
+      "vigente_desde": "1971",
+      "fuente_url": "https://cancilleria.gov.co/sites/default/files/Normograma/docs/pdf/codigo_comercio.pdf",
+      "cita_textual": "ARTÍCULO 33. <RENOVACIÓN DE LA MATRÍCULA MERCANTIL - TÉRMINO PARA SOLICITARLA>. La matrícula se renovará anualmente, dentro de los tres primeros meses de cada año.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Sanción por no renovar la matrícula mercantil",
+      "dato": "Quien incumpla la renovación oportuna queda sujeto a las sanciones del art. 37 del Código de Comercio (ejercicio del comercio sin estar matriculado): multa impuesta por la Superintendencia competente, sin perjuicio de las demás sanciones legales.",
+      "vigente_desde": "2014",
+      "fuente_url": "https://sedeelectronica.sic.gov.co/sites/default/files/normatividad/Ley_1727_2014.pdf",
+      "cita_textual": "Artículo 30. Extemporaneidad en la renovación de la matrícula mercantil. El comerciante que incumpla con la obligación de renovar oportunamente su matrícula mercantil estará sujeto a las sanciones previstas en el artículo 37 del Código de Comercio para quienes ejercen profesionalmente el comercio, sin estar matriculado en el registro mercantil. La sanción será impuesta por la Superintendencia de Industria y Comercio, de acuerdo con las disposiciones reglamentarias vigentes.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Sanción del art. 37 CCo y traslado de competencia",
+      "dato": "El art. 37 CCo impone multa hasta de diez mil pesos por ejercer el comercio sin registro; desde el 1 de enero de 2022 la competencia pasó de la SIC a la Superintendencia de Sociedades (Ley 2069 de 2020, art. 70).",
+      "vigente_desde": "2022-01-01",
+      "fuente_url": "https://www.apccolombia.gov.co/sites/default/files/2022-05/LEY%202069%20DE%202020.pdf",
+      "cita_textual": "ARTÍCULO 37. <SANCIONES POR EJERCICIO DEL COMERCIO SIN REGISTRO MERCANTIL>. La persona que ejerza profesionalmente el comercio sin estar inscrita en el registro mercantil incurrirá en multa hasta de diez mil pesos, que impondrá la Superintendencia de Industria y Comercio* ... *A partir del 1 de enero de 2022, la Superintendencia de Sociedades ejercerá las competencias asignadas en este artículo ... mediante el artículo 70 de la Ley 2069 de 2020.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Registro mercantil a cargo de las cámaras de comercio (RUES)",
+      "dato": "El registro mercantil y el registro único de proponentes se integran en el Registro Único Empresarial (hoy RUES), a cargo de las cámaras de comercio, con validez general para trámites ante el Estado.",
+      "vigente_desde": "2000-07-10",
+      "fuente_url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0590_2000.html",
+      "cita_textual": "ARTICULO 11. REGISTRO UNICO DE LAS MIPYMES. ... el registro mercantil y el registro único de proponentes se integrarán en el Registro Unico Empresarial, a cargo de las Cámaras de Comercio, el cual tendrá validez general para todos los trámites, gestiones y obligaciones...",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "SAS - constitución por una o varias personas y responsabilidad",
+      "dato": "La SAS puede constituirse por una o varias personas naturales o jurídicas, quienes responden hasta el monto de sus aportes; los accionistas no responden por obligaciones laborales ni tributarias de la sociedad (salvo art. 42).",
+      "vigente_desde": "2008-12-05",
+      "fuente_url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1258_2008.html",
+      "cita_textual": "ARTÍCULO 1o. CONSTITUCIÓN. La sociedad por acciones simplificada podrá constituirse por una o varias personas naturales o jurídicas, quienes sólo serán responsables hasta el monto de sus respectivos aportes. Salvo lo previsto en el artículo 42 de la presente ley, el o los accionistas no serán responsables por las obligaciones laborales, tributarias o de cualquier otra naturaleza en que incurra la sociedad.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "SAS - naturaleza comercial",
+      "dato": "La SAS es una sociedad de capitales de naturaleza siempre comercial, independientemente de su objeto; para efectos tributarios se rige por las reglas de la sociedad anónima.",
+      "vigente_desde": "2008-12-05",
+      "fuente_url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1258_2008.html",
+      "cita_textual": "ARTÍCULO 3o. NATURALEZA. La sociedad por acciones simplificada es una sociedad de capitales cuya naturaleza será siempre comercial... Para efectos tributarios, la sociedad por acciones simplificada se regirá por las reglas aplicables a las sociedades anónimas.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "SAS - constitución por documento privado",
+      "dato": "La SAS se crea mediante contrato o acto unilateral que conste en documento privado, autenticado e inscrito en el Registro Mercantil de la Cámara de Comercio del domicilio principal; su razón social lleva las letras S.A.S.",
+      "vigente_desde": "2008-12-05",
+      "fuente_url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1258_2008.html",
+      "cita_textual": "ARTÍCULO 5o. CONTENIDO DEL DOCUMENTO DE CONSTITUCIÓN. La sociedad por acciones simplificada se creará mediante contrato o acto unilateral que conste en documento privado, inscrito en el Registro Mercantil de la Cámara de Comercio del lugar en que la sociedad establezca su domicilio principal ... 2o. Razón social o denominación de la sociedad, seguida de las palabras \"sociedad por acciones simplificada\"; o de las letras S.A.S.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Constitución por escritura pública (regla general)",
+      "dato": "Por regla general la sociedad comercial se constituye por escritura pública que debe expresar, entre otros, los otorgantes, el tipo societario, el domicilio, el objeto social y el capital (art. 110 CCo).",
+      "vigente_desde": "1971",
+      "fuente_url": "https://cancilleria.gov.co/sites/default/files/Normograma/docs/pdf/codigo_comercio.pdf",
+      "cita_textual": "ARTÍCULO 110. <REQUISITOS PARA LA CONSTITUCIÓN DE UNA SOCIEDAD>. La sociedad comercial se constituirá por escritura pública en la cual se expresará: 1) El nombre y domicilio de las personas que intervengan como otorgantes... 2) La clase o tipo de sociedad que se constituye y el nombre de la misma...",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Sociedad de Responsabilidad Limitada (Ltda)",
+      "dato": "En la Ltda los socios responden hasta el monto de sus aportes, el número de socios no puede exceder de 25, y su razón o denominación social va seguida de la palabra \"limitada\" o la abreviatura \"Ltda.\".",
+      "vigente_desde": "1971",
+      "fuente_url": "https://cancilleria.gov.co/sites/default/files/Normograma/docs/pdf/codigo_comercio.pdf",
+      "cita_textual": "ARTÍCULO 353. ... En las compañías de responsabilidad limitada los socios responderán hasta el monto de sus aportes. // ARTÍCULO 356. <NÚMERO MÁXIMO DE SOCIOS...>. Los socios no excederán de veinticinco. // ARTÍCULO 357. ... seguida de la palabra \"limitada\" o de su abreviatura \"Ltda.\"",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Sociedad Anónima (SA)",
+      "dato": "La SA se forma con un fondo social aportado por accionistas responsables hasta el monto de sus aportes, su denominación va seguida de \"Sociedad Anónima\" o \"S.A.\", y no puede constituirse ni funcionar con menos de cinco accionistas.",
+      "vigente_desde": "1971",
+      "fuente_url": "https://cancilleria.gov.co/sites/default/files/Normograma/docs/pdf/codigo_comercio.pdf",
+      "cita_textual": "ARTÍCULO 373. ... será administrada por gestores temporales y revocables y tendrá una denominación seguida de las palabras \"Sociedad Anónima\" o de las letras \"S A.\". // ARTÍCULO 374. ... La sociedad anónima no podrá constituirse ni funcionar con menos de cinco accionistas.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "RUT - naturaleza y NIT",
+      "dato": "El RUT, administrado por la DIAN, es el mecanismo único para identificar, ubicar y clasificar a contribuyentes, responsables del IVA, agentes retenedores y demás sujetos de obligaciones administradas por la DIAN; el NIT es el código de identificación de los inscritos.",
+      "vigente_desde": "2003",
+      "fuente_url": "https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm",
+      "cita_textual": "ARTÍCULO 555-2. REGISTRO ÚNICO TRIBUTARIO - RUT. ... constituye el mecanismo único para identificar, ubicar y clasificar las personas y entidades ... PARÁGRAFO 1o. El Número de Identificación Tributaria, NIT, constituye el código de identificación de los inscritos en el RUT.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "RUT - inscripción previa al inicio de actividad",
+      "dato": "La inscripción en el RUT debe cumplirse de forma previa al inicio de la actividad económica.",
+      "vigente_desde": "2021",
+      "fuente_url": "https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm",
+      "cita_textual": "PARÁGRAFO 2o. <Parágrafo modificado por el artículo 12 de la Ley 2155 de 2021...> La inscripción en el Registro Único Tributario (RUT), deberá cumplirse en forma previa al inicio de la actividad económica ante las oficinas competentes de la ... DIAN",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "RUT - actualización y sanción",
+      "dato": "El RUT debe actualizarse a más tardar dentro del mes siguiente al hecho que genera la actualización; la sanción por no actualizar es de 1 UVT por día de retraso (2 UVT por día si la desactualización es de dirección o actividad económica).",
+      "vigente_desde": "2018",
+      "fuente_url": "https://www.cancilleria.gov.co/sites/default/files/Normograma/docs/pdf/decreto_1625_2016_pr029.pdf",
+      "cita_textual": "ARTÍCULO 1.6.1.2.14. ACTUALIZACIÓN DEL REGISTRO ÚNICO TRIBUTARIO (RUT). ... Es responsabilidad de los obligados, actualizar la información contenida en el Registro Único Tributario (RUT), a más tardar dentro del mes siguiente al hecho que genera la actualización...",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "RUB - creación y naturaleza",
+      "dato": "El Registro Único de Beneficiarios Finales (RUB) fue creado por el art. 631-6 del Estatuto Tributario, hace parte integral del RUT y su funcionamiento y administración están a cargo de la DIAN.",
+      "vigente_desde": "2021",
+      "fuente_url": "https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm",
+      "cita_textual": "ARTÍCULO 631-6. REGISTRO ÚNICO DE BENEFICIARIOS FINALES. ... Créase el Registro Único de Beneficiarios Finales -RUB, el cual hará parte integral del Registro Único Tributario (RUT), cuyo funcionamiento y administración está a cargo de la ... DIAN.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "RUB - obligados a suministrar información",
+      "dato": "Están obligadas al RUB las sociedades y entidades nacionales con o sin ánimo de lucro, los establecimientos permanentes, las estructuras sin personería jurídica o similares y, en ciertos casos, las personas jurídicas extranjeras.",
+      "vigente_desde": "2025-09-23",
+      "fuente_url": "https://normograma.dian.gov.co/dian/compilacion/docs/resolucion_dian_0227_2025.htm",
+      "cita_textual": "ARTÍCULO 1.4.1.4. OBLIGADOS A SUMINISTRAR INFORMACIÓN EN EL REGISTRO ÚNICO DE BENEFICIARIOS FINALES - RUB. Las siguientes personas jurídicas y estructuras sin personería jurídica o similares se encuentran obligadas...: 1. Sociedades y entidades nacionales con o sin ánimo de lucro... 2. Establecimientos permanentes... 3. Estructuras sin personería jurídica o similares... 4. Personas jurídicas extranjeras...",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "RUB - suministro inicial (plazo)",
+      "dato": "Las personas jurídicas y estructuras constituidas u obligadas a partir del 1 de junio de 2023 deben efectuar el suministro inicial del RUB a más tardar dentro de los dos (2) meses siguientes a la inscripción en el RUT o en el SJESPJ, o al momento en que queden obligadas.",
+      "vigente_desde": "2025-09-23",
+      "fuente_url": "https://normograma.dian.gov.co/dian/compilacion/docs/resolucion_dian_0227_2025.htm",
+      "cita_textual": "ARTÍCULO 1.4.1.10. OPORTUNIDAD DE SUMINISTRAR INFORMACIÓN EN EL REGISTRO ÚNICO DE BENEFICIARIOS FINALES – RUB. ... constituidas, creadas y/u obligadas a partir del 1 de junio de 2023, deberán efectuar el suministro inicial ... a más tardar dentro de los dos (2) meses siguientes a: (i) la inscripción en el Registro Único Tributario - RUT, o (ii) a la inscripción en el Sistema de Identificación de Estructura Sin Personería Jurídica - SJESPJ...",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "RUB - actualización periódica",
+      "dato": "El RUB debe actualizarse ante cualquier modificación; el obligado debe verificar al primer día de enero, abril, julio y octubre de cada año si hubo cambios y, de existir, actualizar dentro del mes siguiente.",
+      "vigente_desde": "2025-09-23",
+      "fuente_url": "https://normograma.dian.gov.co/dian/compilacion/docs/resolucion_dian_0227_2025.htm",
+      "cita_textual": "ARTÍCULO 1.4.1.11. ACTUALIZACIÓN DEL REGISTRO ÚNICO DE BENEFICIARIOS FINALES - RUB. ... determinando si, al primer (1) día de los meses de enero, abril, julio y octubre de cada año, hubo modificaciones ... De existir modificaciones, se deberá actualizar ... dentro del mes siguiente...",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "CIIU - clasificación vigente (CIIU Rev. 5 A.C.)",
+      "dato": "La Resolución 992 de 2026 (6 de agosto de 2026) del DANE deroga la Resolución 2306 de 2022 y establece la Clasificación Industrial Internacional Uniforme Revisión 5 Adaptada para Colombia (CIIU Rev. 5 A.C.).",
+      "vigente_desde": "2026-08-06",
+      "fuente_url": "https://www.dane.gov.co/index.php/sistema-estadistico-nacional-sen/normas-y-estandares/nomenclaturas-y-clasificaciones/clasificaciones/clasificacion-industrial-internacional-uniforme-de-todas-las-actividades-economicas-ciiu",
+      "cita_textual": "Resolución 992 de 2026 \"Por la cual se deroga la Resolución 2306 del 27 de diciembre de 2022, se establece la Clasificación Industrial Internacional Uniforme de todas las Actividades Económicas Revisión 5 Adaptada para Colombia (CIIU Rev. 5 A.C.) y se dictan otras disposiciones\".",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "CIIU - clasificación anterior (CIIU Rev. 4 A.C.)",
+      "dato": "La clasificación que rigió hasta 2026 fue la CIIU Rev. 4 Adaptada para Colombia (actualización 2022), publicada por el DANE; el código CIIU identifica la actividad económica para registro, RUT y tributación.",
+      "vigente_desde": "2022",
+      "fuente_url": "https://www.dane.gov.co/files/sen/nomenclatura/ciiu/CIIU_Rev_4_AC2022.pdf",
+      "cita_textual": "CLASIFICACIÓN INDUSTRIAL INTERNACIONAL UNIFORME DE TODAS LAS ACTIVIDADES ECONÓMICAS REVISIÓN 4 ADAPTADA PARA COLOMBIA CIIU REV. 4 A.C. (2022) ACTUALIZACIÓN AÑO 2022",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Contabilidad - obligación de llevar contabilidad",
+      "dato": "Llevar contabilidad regular de sus negocios conforme a las prescripciones legales es una obligación de todo comerciante (art. 19 num. 3 CCo), y el comerciante debe conformar su contabilidad, libros y estados financieros a dichas normas (art. 48 CCo).",
+      "vigente_desde": "1971",
+      "fuente_url": "https://cancilleria.gov.co/sites/default/files/Normograma/docs/pdf/codigo_comercio.pdf",
+      "cita_textual": "ARTÍCULO 19. ... 3) Llevar contabilidad regular de sus negocios conforme a las prescripciones legales; // ARTÍCULO 48. ... Todo comerciante conformará su contabilidad, libros, registros contables, inventarios y estados financieros en general, a las disposiciones de este Código y demás normas sobre la materia.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "NIIF - Ley 1314 de 2009 (convergencia contable)",
+      "dato": "La Ley 1314 de 2009 ordena la convergencia de las normas de contabilidad, información financiera y aseguramiento de la información hacia estándares internacionales de aceptación mundial.",
+      "vigente_desde": "2009",
+      "fuente_url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1314_2009.html",
+      "cita_textual": "ARTÍCULO 1o. OBJETIVOS DE ESTA LEY. ... expedirá normas de contabilidad, de información financiera y de aseguramiento de información ... la acción del Estado se dirigirá hacia la convergencia de tales normas ... con estándares internacionales de aceptación mundial...",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "NIIF - Decreto 2420 de 2015 y Grupo 2 (pymes)",
+      "dato": "El Decreto 2420 de 2015 compila los marcos técnicos normativos; el Grupo 2 (pymes) aplica la NIIF para las Pymes del Anexo 2, y el Grupo 3 (microempresas) aplica el marco del Anexo 3 (pudiendo optar por el Anexo 2).",
+      "vigente_desde": "2015",
+      "fuente_url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=76745",
+      "cita_textual": "ARTÍCULO 1.1.2.1. Ámbito de Aplicación. El presente título será aplicable a los preparadores de información financiera que conforman el Grupo 2... // ARTÍCULO 1.1.3.1. ... El Grupo 3 corresponde a las personas naturales y jurídicas obligadas a llevar contabilidad ... y a las microempresas...",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "NIIF - Decreto 3022 de 2013 (marco Grupo 2)",
+      "dato": "El Decreto 3022 de 2013 estableció el marco técnico normativo (NIIF para Pymes) para los preparadores del Grupo 2.",
+      "vigente_desde": "2013",
+      "fuente_url": "https://www.dian.gov.co/fizcalizacioncontrol/herramienconsulta/NIIF/Bib%20Normativa/Decreto_3022_de_2013.pdf",
+      "cita_textual": "Artículo 2. Marco técnico normativo para los preparadores de información financiera del Grupo 2",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Facturación - obligación de expedir factura",
+      "dato": "Todas las personas o entidades con calidad de comerciantes, quienes ejerzan profesiones liberales, presten servicios o enajenen bienes de actividad agrícola o ganadera deben expedir factura o documento equivalente (art. 615 ET).",
+      "vigente_desde": "1987",
+      "fuente_url": "https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm",
+      "cita_textual": "ARTICULO 615. OBLIGACIÓN DE EXPEDIR FACTURA. Para efectos tributarios, todas las personas o entidades que tengan la calidad de comerciantes, ejerzan profesiones liberales o presten servicios inherentes a éstas, o enajenen bienes producto de la actividad agrícola o ganadera, deberán expedir factura o documento equivalente...",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Facturación electrónica - sistema de facturación",
+      "dato": "El sistema de facturación comprende la factura de venta y los documentos equivalentes, y la DIAN define los documentos electrónicos y los mecanismos de generación, transmisión, validación y expedición; la factura electrónica de venta está regulada por la Resolución DIAN 165 de 2023.",
+      "vigente_desde": "2023",
+      "fuente_url": "https://normograma.dian.gov.co/dian/compilacion/docs/resolucion_dian_0165_2023.htm",
+      "cita_textual": "ARTICULO 616-1. SISTEMA DE FACTURACIÓN. ... El sistema de facturación comprende la factura de venta y los documentos equivalentes ... la DIAN ... establecerá las características, condiciones, plazos, términos y mecanismos técnicos y tecnológicos para la interoperabilidad, interacción, generación, numeración, transmisión, validación, expedición...",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Régimen Simple de Tributación - creación",
+      "dato": "El Régimen Simple (SIMPLE) es un impuesto unificado opcional, de determinación integral, declaración anual y anticipo bimestral, que sustituye el impuesto de renta e integra el impuesto nacional al consumo y el ICA consolidado.",
+      "vigente_desde": "2020-01-01",
+      "fuente_url": "https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm",
+      "cita_textual": "ARTÍCULO 903. CREACIÓN DEL IMPUESTO UNIFICADO BAJO EL RÉGIMEN SIMPLE DE TRIBUTACIÓN (SIMPLE). Créese a partir del 1 de enero de 2020 el impuesto unificado ... es un modelo de tributación opcional de determinación integral, de declaración anual y anticipo bimestral, que sustituye el impuesto sobre la renta, e integra el impuesto nacional al consumo y el impuesto de industria y comercio consolidado...",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Régimen Simple - sujetos y tope de ingresos",
+      "dato": "Pueden optar por el SIMPLE las personas naturales que desarrollen empresa y las personas jurídicas cuyos socios o accionistas sean personas naturales residentes en Colombia, siempre que en el año gravable anterior hayan obtenido ingresos brutos inferiores a 100.000 UVT.",
+      "vigente_desde": "2020-01-01",
+      "fuente_url": "https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm",
+      "cita_textual": "ARTÍCULO 905. SUJETOS PASIVOS. ... 1. Que se trate de una persona natural que desarrolle una empresa o de una persona jurídica en la que sus socios, partícipes o accionistas sean personas naturales, nacionales o extranjeras, residentes en Colombia. 2. ... Que en el año gravable anterior hubieren obtenido ingresos brutos, ordinarios o extraordinarios, inferiores a 100.000 UVT.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Sociedad BIC - adopción voluntaria",
+      "dato": "Cualquier sociedad comercial existente o futura de cualquier tipo puede adoptar voluntariamente la condición de sociedad de Beneficio e Interés Colectivo (BIC); no implica un cambio ni la creación de un nuevo tipo societario.",
+      "vigente_desde": "2018-06-18",
+      "fuente_url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1901_2018.html",
+      "cita_textual": "ARTÍCULO 1o. OBJETO Y CONSTITUCIÓN. Cualquier sociedad comercial existente o futura de cualquier tipo establecido por la ley, podrá adoptar voluntariamente la condición de sociedad de \"Beneficio e Interés Colectivo\" (BIC). // ARTÍCULO 2o. ... La adopción de la denominación BIC no implica, de ninguna forma, un cambio de tipo societario, o creación de tipo societario nuevo.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Sociedad BIC - reporte de gestión",
+      "dato": "El representante legal de la sociedad BIC debe elaborar y presentar ante el máximo órgano social un reporte sobre el impacto de la gestión (actividades de beneficio e interés colectivo), que se incluye en el informe de fin de ejercicio y se publica en la página web de la sociedad.",
+      "vigente_desde": "2018-06-18",
+      "fuente_url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1901_2018.html",
+      "cita_textual": "ARTÍCULO 5o. REPORTE DE GESTIÓN. El representante legal de la sociedad BIC elaborará y presentará ante el máximo órgano social un reporte sobre el impacto de la gestión ... Dicha información deberá incluirse dentro del informe de fin de ejercicio ... El reporte de gestión deberá publicarse en la página web de la sociedad...",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Sociedad BIC - requisitos ante cámaras de comercio",
+      "dato": "Para registrarse como BIC ante la Cámara de Comercio se debe incluir en la razón social la expresión \"Beneficio e Interés Colectivo\" o la sigla \"BIC\", aprobar la decisión por el máximo órgano social, e indicar en el objeto social al menos una actividad de beneficio e interés colectivo por cada una de las cinco dimensiones.",
+      "vigente_desde": "2019-11-12",
+      "fuente_url": "https://normograma.mintic.gov.co/mintic/compilacion/docs/decreto_1074_2015.htm",
+      "cita_textual": "ARTÍCULO 2.2.1.15.5. COMPETENCIA DE LAS CÁMARAS DE COMERCIO FRENTE AL REGISTRO DE SOCIEDADES DE BENEFICIO E INTERÉS COLECTIVO. ... 1. Que se incluya en la razón o denominación social la expresión \"Beneficio e Interés Colectivo\" o la sigla \"BIC\" ... 2. Que la decisión sea aprobada mediante acta por la junta de socios o asamblea de accionistas... 3. Que se indique en el objeto social ... incluyendo al menos una actividad por cada una de las cinco dimensiones...",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Insolvencia - régimen (Ley 1116 de 2006)",
+      "dato": "El régimen judicial de insolvencia protege el crédito y busca la recuperación y conservación de la empresa mediante procesos de reorganización y liquidación judicial; se aplica a personas naturales comerciantes y personas jurídicas que realicen negocios permanentes en el territorio nacional.",
+      "vigente_desde": "2006",
+      "fuente_url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1116_2006.html",
+      "cita_textual": "ARTÍCULO 1o. FINALIDAD DEL RÉGIMEN DE INSOLVENCIA. ... tiene por objeto la protección del crédito y la recuperación y conservación de la empresa ... a través de los procesos de reorganización y de liquidación judicial... // ARTÍCULO 2o. AMBITO DE APLICACIÓN. Estarán sometidas al régimen de insolvencia las personas naturales comerciantes y las jurídicas no excluidas...",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Ley de emprendimiento (Ley 2069 de 2020)",
+      "dato": "La Ley 2069 de 2020 impulsa el emprendimiento; entre otras, estableció la causal de disolución por no cumplimiento de la hipótesis de negocio en marcha (art. 4) y trasladó a la Superintendencia de Sociedades, desde el 1 de enero de 2022, la inspección, vigilancia y control de las cámaras de comercio (art. 70).",
+      "vigente_desde": "2020-12-31",
+      "fuente_url": "https://www.apccolombia.gov.co/sites/default/files/2022-05/LEY%202069%20DE%202020.pdf",
+      "cita_textual": "ARTÍCULO 4. CAUSAL DE DISOLUCIÓN POR NO CUMPLIMIENTO DE LA HIPÓTESIS DE NEGOCIO EN MARCHA. ... // ARTÍCULO 70. FACILIDADES PARA EL EMPRENDIMIENTO. ... a partir del 1 de enero de 2022, la Superintendencia de Sociedades ejercerá las competencias asignadas por la Ley a la Superintendencia de Industria y Comercio para la inspección, vigilancia y control de las cámaras de comercio...",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Registro mercantil electrónico y firma electrónica/digital",
+      "dato": "El comerciante puede elegir el registro en medios electrónicos o físicos; si usa medios electrónicos debe firmar digital o electrónicamente la solicitud, y la firma digital requiere certificado digital emitido por una entidad de certificación autorizada o acreditada en Colombia.",
+      "vigente_desde": "2013",
+      "fuente_url": "https://normograma.mintic.gov.co/mintic/compilacion/docs/decreto_1074_2015.htm",
+      "cita_textual": "... el comerciante podrá elegir entre el registro en medios electrónicos o en medios físicos. En el evento en que este decida utilizar los medios electrónicos, deberá firmar digital o electrónicamente ... la respectiva solicitud de inscripción ... Para los casos en que el comerciante decida hacer uso de la firma digital, deberá hacerlo mediante el uso de un certificado digital emitido por una entidad de certificación digital autorizada o acreditada en Colombia...",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Firma electrónica - efectos jurídicos",
+      "dato": "La firma electrónica tiene la misma validez y efectos jurídicos que la firma manuscrita cuando cumple los requisitos de confiabilidad; se reconocen códigos, contraseñas, datos biométricos o claves criptográficas privadas.",
+      "vigente_desde": "2012",
+      "fuente_url": "https://normograma.mintic.gov.co/mintic/compilacion/docs/decreto_1074_2015.htm",
+      "cita_textual": "ARTÍCULO 2.2.2.47.1. DEFINICIONES. ... 3. Firma electrónica. Métodos tales como, códigos, contraseñas, datos biométricos, o claves criptográficas privadas, que permite identificar a una persona, en relación con un mensaje de datos... // ARTÍCULO 2.2.2.47.5. EFECTOS JURÍDICOS DE LA FIRMA ELECTRÓNICA. La firma electrónica tendrá la misma validez y efectos jurídicos que la firma...",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Ventanilla Única Empresarial (VUE)",
+      "dato": "La VUE es una estrategia de articulación público-privada coordinada por el Ministerio de Comercio, Industria y Turismo, cuya plataforma tecnológica incorpora el Registro Único Empresarial y Social (RUES) y cuya operación está a cargo de las cámaras de comercio.",
+      "vigente_desde": "2017",
+      "fuente_url": "https://normograma.mintic.gov.co/mintic/compilacion/docs/decreto_1074_2015.htm",
+      "cita_textual": "VENTANILLA ÚNICA EMPRESARIAL. <Artículo adicionado por el artículo 1 del Decreto 1875 de 2017...> Créase la Ventanilla Única Empresarial (VUE) como una estrategia de articulación público privada coordinada por el Ministerio de Comercio, Industria y Turismo ... La VUE contará con una plataforma tecnológica que incorporará el Registro Único Empresarial y Social (RUES)...",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Tarifas de matrícula mercantil (UVB)",
+      "dato": "La matrícula y su renovación se liquidan en Unidades de Valor Básico (UVB) en función de los activos ordinarios del comerciante, según la tabla del art. 2.2.2.46.1.1 del Decreto 1074 de 2015 (modificado por el Decreto 45 de 2024).",
+      "vigente_desde": "2024",
+      "fuente_url": "https://normograma.mintic.gov.co/mintic/compilacion/docs/decreto_1074_2015.htm",
+      "cita_textual": "ARTÍCULO 2.2.2.46.1.1. DERECHOS POR REGISTRO Y RENOVACIÓN DE LA MATRÍCULA MERCANTIL. <Artículo modificado por el artículo 1 del Decreto 45 de 2024...> La matrícula de los comerciantes y su renovación en el registro público mercantil, serán liquidadas en Unidades de Valor Básico (UVB) y en función de los activos ordinarios de los comerciantes... PARÁGRAFO. Los derechos por renovación ... se causarán anualmente, y serán cancelados ante la respectiva cámara de comercio dentro de los tres primeros meses de cada año...",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "UVT vigente para 2026",
+      "dato": "El valor de la Unidad de Valor Tributario (UVT) que rige durante 2026 es de $52.374, fijado por la Resolución DIAN 238 de 2025.",
+      "vigente_desde": "2026-01-01",
+      "fuente_url": "https://normograma.dian.gov.co/dian/compilacion/docs/resolucion_dian_0238_2025.htm",
+      "cita_textual": "Artículo 1.2.1. Valor de la Unidad de Valor Tributario (UVT). Fijar en cincuenta y dos mil trescientos setenta y cuatro pesos ($52.374) el valor de la Unidad de Valor Tributario -UVT que regirá durante el año 2026.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    }
+  ],
+  "no_verificables": [
+    {
+      "tema": "Régimen de emprendimiento social",
+      "motivo": "No se identificó en las fuentes primarias consultadas un régimen legal autónomo denominado 'emprendimiento social'. Lo más cercano en la normativa colombiana son las Sociedades de Beneficio e Interés Colectivo (BIC, Ley 1901 de 2018) y las disposiciones de la Ley 2069 de 2020 sobre emprendimiento. No se afirma la existencia de un régimen específico de 'emprendimiento social'."
+    },
+    {
+      "tema": "Monto exacto y actualización de la sanción del art. 37 CCo",
+      "motivo": "El texto vigente del art. 37 del Código de Comercio conserva la multa histórica 'hasta de diez mil pesos' (sin indexación visible en el texto compilado). No fue posible confirmar en fuente primaria el valor indexado o actualizado en pesos corrientes de 2026 que aplica hoy en la práctica sancionatoria."
+    },
+    {
+      "tema": "Existencia de una reforma específica de la Ley 1116 de 2006 para 2026",
+      "motivo": "Se confirmó la vigencia de la Ley 1116 de 2006 (régimen de insolvencia) en su texto compilado, pero no se verificó en fuente primaria una reforma puntual posterior con efecto en 2026 que modifique los artículos citados; cualquier reforma reciente no quedó reflejada en los textos consultados."
+    },
+    {
+      "tema": "Calendario concreto de vencimientos del RUB y RUT para 2026",
+      "motivo": "La página de vencimientos tributarios de la DIAN para 2026 no expuso su contenido textual en la extracción. Los plazos normativos generales (suministro inicial y actualización trimestral del RUB, actualización del RUT al mes siguiente) sí quedaron confirmados en las normas, pero no los días exactos de calendario por grupo de contribuyentes para 2026."
+    }
+  ]
+}

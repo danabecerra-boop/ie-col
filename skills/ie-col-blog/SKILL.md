@@ -1,0 +1,922 @@
+---
+name: ie-col-blog
+description: "Produce content for IE COL blog (Colombia). Runs the autonomous 5-station pipeline (radar, selección, producción, QA, publicación) for blog.alegra.com/colombia, with the ie-num visual system, DIAN/MUISCA nomenclature and verified 2026 figures."
+version: 3.0.0
+author: Dana Becerra · Content Manager, Alegra
+license: MIT
+platforms: [linux, macos, windows]
+metadata:
+  hermes:
+    tags: [alegra, ie-col, colombia, blog, wordpress, contenido, seo, aeo, autonomo, dian, muisca]
+    related_skills: [ie-estrategia-editorial, alegra-seo-aeo, alegra-base, alegra-core-features-intelligence, alegra-insights-usuarios]
+---
+
+# IE COL — Pipeline autónomo de contenido
+
+Producción editorial autónoma para **`blog.alegra.com/colombia`** (blog Inteligencia Empresarial,
+Alegra Colombia). Define las 5 estaciones, los prompts, las reglas editoriales COL y las
+no-negociables del pipeline.
+
+Owner: Dana Becerra · Canal: **#ie-col** (Google Chat) · Alcance: **solo Colombia**.
+
+---
+
+## 0.1 Referencias estratégicas y SEO
+
+Antes de producir una pieza que no venga completamente especificada por `data/plan_editorial.json`, leer según corresponda:
+
+- `references/ie-multiformat-overlay.md`: ICP, sectores, funnel, briefing progresivo y formatos derivados de la skill general de IE, adaptados a COL.
+- `references/seo-audit-col.md`: marco de auditoría técnica, on-page, calidad, schema e interlinking.
+- `references/verificacion-wordpress.md`: qué ruta REST vive en qué base, cómo leer de vuelta Rank Math y cómo verificar enlaces. Cargar antes de verificar un borrador ya escrito.
+- `references/las-5-estaciones.md`: detalle completo de cada una de las 5 estaciones (qué entra, qué sale, compuertas, comportamiento en `draft_only`). Cargar cuando toque ejecutar o depurar una estación concreta.
+- `references/lecciones-operativas.md`: relato de los incidentes y las trampas ya pagadas. Cargar antes de tocar despliegue, cron o detección de señales.
+- `references/imagen-destacada.md`: generar la imagen con el Gateway de IA (`alegra-image`), reglas del prompt para IE COL, subirla y asignarla como destacada. Ningún artículo sale sin imagen.
+- `references/componentes-visuales.md`: sistema visual `ie-num` (wrapper, paleta, tarjetas, infografías HTML).
+- `prompts/sistema.md`: contrato editorial y visual completo (autoridad editorial del bundle).
+- `data/regulatory-facts.md`: única fuente normativa del bundle.
+- `data/productos_col.json`: única autoridad de landings y productos.
+
+La skill general `alegra-blog-ie` es una fuente estratégica, no una fuente normativa. Sus reglas de
+voz, cifras, formularios, productos y país se subordinan a esta skill y al perfil COL. En particular,
+IE COL tutea al empresario aunque una tabla general diga tercera persona.
+
+No convertir en requisitos automáticos las recomendaciones de otras ediciones —por ejemplo, número fijo
+de tablas, embeds sociales, longitud, persona gramatical o producto— sin evidencia del tema, del corpus
+COL o de una fuente oficial.
+
+---
+
+## 0. Invariantes
+
+1. **Publicar es una decisión CONDICIONADA, no automática.** Se llega a `publish` solo si pasaron
+   las **tres compuertas** (QA sin críticos, ninguna cifra sin fuente, verificación semántica
+   CONFIRMADA en todo) **y** el semáforo está dentro del umbral `IE_COL_AUTOPUBLICAR_HASTA` del
+   `.env`. Cualquier otra combinación queda como `draft`. El umbral es el interruptor:
+   `NUNCA` apaga la autopublicación y vuelve todo a borrador, sin tocar código. **Por defecto el
+   destino es `draft`** y la publicación la decide Dana en WordPress.
+2. **NUNCA** auto-aprobar un semáforo 🔴 ROJO: se notifica y se detiene.
+3. **NUNCA** mezclar terminología de otros países (DGII, SAT, SUNAT, AEAT, ITBIS, ISR mexicano).
+4. **NUNCA** «usted» ni imperativos formales: el artículo tutea al empresario.
+5. **NUNCA** escribir un formulario de otro país (D-101, D-150, IR-1, IR-2, IT-1, IT-2, ATV) en un
+   artículo colombiano: los formularios COL son DIAN (110, 210, 300, 350, 490), portal MUISCA y planilla PILA.
+6. **NUNCA** publicar tabla de desglose por rubro de las cargas patronales (salud 8,5 % + pensión 12 % +
+   ARL variable + caja 4 % + SENA 2 % + ICBF 3 % se tratan por separado; la exoneración del art. 114-1 ET
+   cubre SENA, ICBF y salud del empleador, nunca pensión/ARL/caja).
+7. **SIEMPRE** verificar cifras contra `data/regulatory-facts.md`.
+8. **SIEMPRE** respetar anti-canibalización contra el sitemap.
+9. **SIEMPRE** generar y subir la **imagen destacada**.
+10. **NUNCA** una referencia a un **año** en el slug (wrapper CSS ni URL del post). Los números de
+    formulario sí van. Excepción: `salario-minimo-<año>`.
+11. De cada skill de Alegra se usa **solo la información de Colombia**.
+
+### Decisión de autonomía (resuelta)
+
+**No existe gate humano previo a la redacción.** El agente genera el brief SEO **y** el borrador en
+una sola corrida; nadie espera aprobación intermedia. El humano aprueba una sola vez, al final,
+viendo el `draft` en WordPress. Cualquier workflow que incluya "esperar sign-off antes de redactar"
+queda **anulado**.
+
+---
+
+## 1. Archivos y estado
+
+Directorio de trabajo: **`$IE_COL_HOME`** (por defecto `~/ie-col`).
+
+```
+$IE_COL_HOME/
+├── .env
+├── prompts/
+│   ├── sistema.md          # PROMPT MAESTRO — se antepone a TODA generación
+│   ├── radar.md            # criterios de priorización
+│   ├── qa.md               # criterio del checklist (el cálculo lo hace qa.py)
+│   └── verificacion-hechos.md
+├── data/
+│   ├── fuentes.yaml        # fuentes del radar COL
+│   ├── regulatory-facts.md # ⭐ fuente de verdad fiscal/laboral COL
+│   ├── productos_col.json  # ⭐ landings que Alegra tiene REALMENTE en COL
+│   ├── keywords_col.json   # gaps de keyword medidos con Ahrefs
+│   ├── taxonomias.json     # categorías y tags reales del blog (con IDs)
+│   ├── radar_latest.json   # salida Estación 1
+│   ├── plan_editorial.json # salida Estación 2
+│   ├── drafts/             # salida Estación 3 (+ *_qa.json de la 4)
+│   ├── articulos_actuales/ # copia del artículo vivo, para actualizaciones
+│   └── estado.json         # registro de publicaciones
+└── scripts/
+    ├── pipeline.py         # ⭐ ORQUESTADOR — encadena las estaciones
+    ├── decidir.py          # Estación 2: qué crear / actualizar / redirigir
+    ├── cerrar_draft.py     # remates: bloque related + schema FAQPage
+    ├── qa.py               # Estación 4: críticos + importantes
+    ├── wp_publish.py       # Estación 5: WordPress + Rank Math completo
+    ├── verificar.py        # verificación independiente contra WordPress
+    └── notificar.py        # aviso a #ie-col
+```
+
+### Cómo se corre
+
+```bash
+python3 scripts/pipeline.py --estado              # resumen del pipeline
+python3 scripts/pipeline.py --decidir             # Estación 2
+python3 scripts/pipeline.py --tarea task_001      # Estaciones 4 y 5 completas
+python3 scripts/pipeline.py --tarea X --sin-publicar
+python3 scripts/verificar.py --post <id> --draft task_001
+```
+
+`pipeline.py` para en seco si el QA da **ROJO** y avisa por #ie-col. Nunca publica algo que no
+pasó el control.
+
+### La verificación se hace CON RETARDO
+
+En este sitio una escritura puede leerse correcta al instante y ser revertida ~15-45 s después
+(el autoguardado del editor de WordPress abierto sobreescribe lo escrito por API). Por eso
+`pipeline.py` **espera y verifica después** (`--espera`, 45 s por defecto). Verificar en el acto
+no prueba nada.
+
+**Antes de escribir en un post, cerrar su pestaña del editor.**
+
+Formato de log: `[TIMESTAMP] [NIVEL] [ESTACIÓN] mensaje`.
+
+---
+
+## 2. Las 5 estaciones
+
+El detalle de cada estación —qué entra, qué sale, qué compuerta la cierra y cómo se comporta en
+modo `draft_only`— está en **`references/las-5-estaciones.md`**. Resumen:
+
+| # | Estación | Qué hace | Compuerta de salida |
+|---|---|---|---|
+| 1 | **Radar** | Mide el universo (GSC, catálogo, competencia) y detecta qué publicar | `radar` deja las señales en `data/radar_latest.json` |
+| 2 | **Plan** | Convierte señales en tareas priorizadas (Cola 1 nueva · Cola 2 actualización) | `decidir.py` escribe `data/plan_editorial.json` |
+| 3 | **Produce** | Investiga, escribe, genera HTML Gutenberg, imagen y metadatos | `pipeline.py` corre las compuertas `qa.py`, `hechos.py` y la semántica |
+| 4 | **Publica** | Crea el borrador (o la revisión) por REST y escribe Rank Math | `wp_publish.py` + `cerrar_draft.py` |
+| 5 | **Avisa** | Manda el aviso a Google Chat y registra el estado | `notificar.py --send` + `data/estado.json` |
+
+**Regla que cruza las cinco:** ninguna avanza con un semáforo que no sea VERDE, y en `draft_only`
+nada sale de `draft` — la publicación la decide la owner.
+
+---
+
+## 3. Priorización (radar triple)
+
+### Cola 1 · Normativa
+| Condición | Urgencia | Plazo |
+|---|---|---|
+| Fecha límite ≤ 30 días | **URGENTE** | mismo día |
+| 30-90 días | ALTA | 48 h |
+| Norma nueva sin fecha | MEDIA | la semana |
+| Interpretación de norma existente | BAJA | 2 semanas |
+
+### Cola 2 · Actualización
+| Condición | Urgencia |
+|---|---|
+| Datos obsoletos por cambio gatillado por Cola 1 | **URGENTE** (mismo día) |
+| **Cita un formulario de otro país** (D-101, D-150, IR-1, IT-1, ATV) en un artículo COL | **URGENTE** |
+| Cifra normativa 2026 desactualizada (UVT, salario mínimo, tarifas) | ALTA |
+| Caída ≥ 3 posiciones + vol > 200/mes | ALTA |
+| Caída 1-2 posiciones + vol > 500/mes | MEDIA |
+| CTR bajo con posición top 5 | BAJA (solo meta) |
+
+### Cola 3 · Gaps
+| Condición | Urgencia |
+|---|---|
+| Keyword vol > 500/mes, dificultad < 40, sin artículo | ALTA |
+| Faltante en clúster prioritario | ALTA |
+| Keyword vol 100-500/mes, dificultad < 30 | MEDIA |
+| Query GSC con impresiones > 100/mes sin top 10 | MEDIA |
+
+**Orden global** — definido por `_pase()` en `scripts/decidir.py`:
+
+1. **Cola 1 que caduca o viene de fuente peso 9-10** (`al_frente: true`).
+2. **Cola 0 · performance medida (GSC + GA4 + Ahrefs).** Es el retorno real: al blog no le falta
+   cobertura, le falta CTR.
+3. **El resto de la Cola 1.**
+4. Cola 3 (huecos de keyword). La Cola 2 quedó apagada: la reemplaza la Cola 0.
+
+**Y el plan no vuelve a ofrecer lo ya hecho.** `decidir.py` marca `ya_producida` cruzando
+`estado.json` y `data/drafts/`, y esas tareas van al final. La regla es: `CREAR` → existe el slug
+pelado; `ACTUALIZAR` → existe `<slug>-revision`.
+
+### Qué actualizar: performance medida (`scripts/oportunidad.py`)
+
+**El plan de paretos se retiró el 29-10-2026 por decisión de la owner.** La hoja de Excel del equipo
+de SEO decía *qué* tocar sin mirar qué consigue el blog en Google: ordenaba por una prioridad escrita
+a mano, no por lo que se puede medir. Ahora la cola de actualización sale de tres fuentes reales:
+
+```bash
+bin/py scripts/ga4.py                      # sesiones, usuarios, engagement, eventos clave por página
+bin/py scripts/gsc.py --paginas --dias 28  # impresiones, clics, CTR y posición por URL
+bin/py scripts/ahrefs.py --refrescar       # keywords, volumen, quick wins
+bin/py scripts/oportunidad.py --escribir   # cruza las tres y escribe data/oportunidades.json
+bin/py scripts/decidir.py                  # arma data/plan_editorial.json
+```
+
+El criterio, en una línea:
+
+```
+clics_recuperables = impresiones × (CTR del listón de su tramo − CTR real)
+score              = clics_recuperables × valor de negocio (GA4) × obsolescencia
+```
+
+Tres decisiones que no son obvias y costaron medirlas:
+
+- **El CTR objetivo es la MEDIANA del propio blog por tramo de posición, no una curva de manual.**
+  Este blog rinde **0,46 % en posiciones 4-10** y 0,34 % en 11+, con un AI Overview comiéndose los
+  clics. Comparar contra el 7 % de los manuales promete miles de clics que no existen: la Cola 2
+  vieja usaba un techo fijo de 8 % y anunciaba 3.227 clics/mes donde la medición real del tramo da
+  111. La mediana sigue siendo un listón interno, sirve para ordenar entre páginas, no para prometer
+  resultados.
+- **El valor de negocio entra por GA4.** Una página con 5.600 sesiones y 30 eventos clave vale más
+  que otra con las mismas impresiones y 40 sesiones. `ga4.py` escribía un archivo que **nadie
+  generaba** (`data/ga4_baseline_col.json` no existía), así que todas las tareas salían con
+  `sesiones_90d: 0`.
+- **La obsolescencia es una señal, no el criterio.** Año vencido en título o slug y meses sin
+  tocarse suben el score, pero no crean una tarea por sí solos.
+
+Cada tarea trae el campo **`palanca`**, que dice qué hay que tocar y evita el trabajo inútil:
+
+| Palanca | Cuándo | Qué NO hacer |
+|---|---|---|
+| `TÍTULO Y META` | ya está en el top 3 y cosecha poco | reescribir el cuerpo |
+| `CONTENIDO + EXTRACTOS` | posición media con CTR bajo | solo cambiar el título |
+| `PROFUNDIDAD` | aparece lejos (11+) | retocar meta y esperar |
+
+**Unidades:** `gsc_por_url.json` guarda `ctr` en **porcentaje** (0,755 = 0,755 %) mientras el resto
+razona en fracción. Mezclar las dos escalas pasa cualquier control de tipos y miente por un factor de
+100 — pasó al construir esto, y mostraba «CTR 16,95 %» en una página que tenía 0,17 %.
+
+### Temporada: qué toca este mes, y si venía cayendo
+
+`scripts/temporada.py` traduce el ciclo tributario y laboral colombiano a **familias de temas por
+mes** (enero: calendario, UVT, salario mínimo · abril: renta de personas jurídicas y exógena ·
+agosto-octubre: renta de personas naturales · diciembre: salario mínimo y UVT del año siguiente).
+`oportunidad.py` lo cruza y hace dos cosas:
+
+- **sube 25 %** el score de un artículo que cubre un tema que se busca este mes;
+- **emite una tarea CREAR** cuando el tema del mes no tiene artículo propio. Medido el 29-10-2026:
+  octubre pedía *sanción por extemporaneidad* e *intereses moratorios*, y el blog solo los
+  mencionaba dentro de otros artículos.
+
+Y compara **clics de los últimos 28 días contra los 28 anteriores**: una página que venía cayendo
+tiene prioridad sobre una plana con las mismas impresiones.
+
+**La tabla NO afirma fechas legales.** Dice qué se busca cada mes, no cuándo vence cada cosa: las
+fechas viven en los artículos y las verifica la compuerta de citas contra la fuente oficial. Si
+alguien pide «que el calendario diga el vencimiento», eso se resuelve citando la resolución, no
+escribiendo la fecha en el código.
+
+### El autor es siempre Dana Becerra (109)
+
+`wp_publish` lo fuerza en **las dos rutas**: al crear (`cmd_draft`) y al refrescar
+(`cmd_aplicar`). Faltaba la segunda: el 29-10-2026 el post 231156 se actualizó y quedó a nombre
+del usuario 114. Un artículo del blog va a nombre de Dana, se cree o se actualice.
+
+Ojo al verificar: `author_id=109` en el payload no prueba nada por sí solo; se lee
+`GET /wp-json/wp/v2/posts/<id>?context=edit` y se comprueba `author`.
+
+### Depurar el árbol de trabajo
+
+```bash
+bin/py scripts/depurar.py          # simulación: qué borraría
+bin/py scripts/depurar.py --ok     # lo hace (empaqueta antes)
+```
+
+Borra scripts sueltos de `tmp/` con más de 2 días, borradores y revisiones de más de 4,
+diagnósticos y respaldos duplicados o de más de 7 días. **Antes de borrar empaqueta todo** en
+`data/backups/purga_<fecha>.tar.gz`, así que es recuperable. Nunca toca `estado.json`, los planes,
+el corpus ni ninguna fuente de datos. Corre los lunes desde el job de plan; la primera pasada
+liberó 11,5 MB en 174 archivos.
+
+### El plan de paretos (`data/paretos/*.xlsx` → `data/plan_paretos.json`) — RETIRADO
+
+Se conserva esta sección como historia: explica de dónde venían los campos `accion_excel`,
+`prioridad` y los `task_id` con forma `col-pareto-NNN` que todavía aparecen en tareas viejas. El
+pipeline **ya no lee `plan_paretos.json`**; si una tarea trae esos campos, se ignoran.
+
+El equipo de SEO entrega un Excel por período. `scripts/paretos.py` lo convierte; no se edita a
+mano. El formato vigente de Colombia es el **workbook de auditoría** (4 pestañas: `Plan de acción`,
+`Inventario completo`, `Canibalización`, `Metodología`), distinto del de DOM y del COL viejo.
+
+La columna **`Acción`** es lo que manda, y se traduce a dos campos porque no son lo mismo:
+
+| Acción del Excel | `accion` (pipeline) | `modo` (intensidad) | ¿Automático? |
+|---|---|---|---|
+| Actualizar ahora | ACTUALIZAR | ACTUALIZAR | sí |
+| Actualizar SEO/AEO | ACTUALIZAR | ACTUALIZAR_SEO | sí |
+| Optimizar puntual | ACTUALIZAR | OPTIMIZAR | sí |
+| Reescribir o consolidar | ACTUALIZAR | REESCRIBIR | sí |
+| Revisión ligera | ACTUALIZAR | REVISAR | sí |
+| Consolidar / 301 candidata | PROPUESTA | CONSOLIDAR | **no** |
+| Retirar / 410 candidata | PROPUESTA | RETIRAR | **no** |
+| Reorientar IE / evaluar SAD | PROPUESTA | REORIENTAR | **no** |
+| Mantener | MANTENER | MANTENER | **no** |
+
+- **`accion` es solo el vocabulario del pipeline** (ACTUALIZAR/CREAR/REDIRIGIR). Las cinco
+  intensidades caben en ACTUALIZAR a propósito: si `ACTUALIZAR_SEO` viajara como acción propia,
+  `pipeline.py` no la reconocería como actualización y crearía un `<slug>-revision` al lado del
+  artículo vivo. **`modo` conserva lo que pidió el equipo y el productor lo obedece** (un
+  ACTUALIZAR_SEO no se reescribe entero).
+- Las acciones `PROPUESTA` / `MANTENER` **no entran a la cola de producción**: se listan en
+  `plan_editorial.json` → `pendientes_humano` para que Dana decida. Mover una URL (301) o matarla
+  (410) no es trabajo editorial automático.
+- **Cada tarea trae `wp_post_id`** (columna `ID` del Excel). Sin ese id la actualización no puede
+  aplicarse al post vivo. La columna se lee con coincidencia **exacta**: buscar `"id"` por
+  subcadena cae en `"prioridad"`.
+- Si el mismo destino aparece en `Plan de acción` y en `Canibalización`, se deduplica por URL.
+- **Invariante que hay que comprobar tras cada conversión:**
+  `tareas automáticas + pendientes_humano == filas del Excel`.
+  Referencia del Excel `auditoria-ie-colombia-2026-10-07.xlsx`: 507 = 427 + 80.
+
+**Capacidad: máx. 6 piezas/semana.**
+
+---
+
+## 4. Conexiones
+
+| Capa | Herramienta | Cómo |
+|---|---|---|
+| CMS | **WordPress REST + abilities** | `scripts/wp_publish.py`. Credencial: Application Password |
+| LLM | Proxy LiteLLM Alegra | `https://alegra-litellm.alegra.com/v1` |
+| Imágenes | Gateway de IA `alegra-image` | `LITELLM_API_KEY` en `~/.env` |
+| SEO | Ahrefs + GSC | keywords, posiciones, gaps |
+| Analítica | GA4 property `337862810` | tráfico orgánico |
+| Notificaciones | Google Chat → #ie-col | `GCHAT_WEBHOOK_IECOL` |
+
+### 4.1 Credencial de WordPress
+
+- `WP_USER` / `WP_APP_PASSWORD` en `$IE_COL_HOME/.env`. La Application Password son **24 caracteres
+  + 5 espacios (29)**. Si viene ya codificada como `base64("usuario:clave")`, decodificarla.
+- Usuario `danabecerra`, rol `administrator`, autor **109**, categoría base **2920**.
+- Diagnóstico: `python3 scripts/wp_publish.py --check`.
+
+### 4.2 Cloudflare
+
+El sitio **bloquea clientes sin User-Agent de navegador** (Error 1010). `wp_publish.py` ya lo
+maneja. Cualquier cliente nuevo debe enviar un UA estándar.
+
+### 4.3 Secuencia obligatoria de publicación
+
+Crear → **leer de vuelta** → confirmar `status=draft` + slug + `featured_media`.
+Un `post_id` sin lectura de vuelta **no es éxito**.
+
+### 4.4 Vías de escritura: abilities REST (principal) + MCP (lectura)
+
+**La vía del pipeline es REST con Application Password, sin MCP.** Las abilities `ewpa/*` se ejecutan
+por REST:
+
+- `ewpa/create-post`, `ewpa/update-post`, `ewpa/get-post`: **POST** `/run` con cuerpo `{"input":{...}}`.
+- `ewpa/get-rankmath`: **GET** `/run?input[post_id]=<id>`.
+- `ewpa/update-rankmath-schema`: POST con `post_id`, `schema_type`, `schema_data`.
+
+Rutas: lista de abilities en `/wp-json/wp-abilities/v1/abilities` (trae `input_schema` de cada una);
+índice en `/wp-json/wp-abilities/v1`.
+
+**Colombia NO tiene `/rankmath/v1/updateMeta`** (devuelve 404). El SEO se escribe **dentro** de
+`create-post`/`update-post` (campos `meta_title`, `meta_description`, focus keyword) y se **lee de
+vuelta** con `ewpa/get-rankmath` (devuelve `titulo_seo`, `descripcion_seo`, `seo_score`, `keywords`, `schema`).
+
+El MCP `ie-col` queda para lectura/análisis (schemas guardados, plugins activos, 404) — lo que el
+pipeline no obtiene por REST. El estado de sus abilities se verifica antes de confiar en ellas: **la
+vía REST es la que el pipeline usa y la única garantizada.**
+
+**Antipatrón medido**: los blogs `ie-cri`, `ie-dom` e `ie-mex` usaban tokens **Bearer** y cayeron los
+tres a la vez. **Preferir Application Password** (es lo que aguanta en `ie-col`).
+
+### 4.5 Score de Rank Math: umbral ≥82 (regla de CRI y DOM)
+
+Se pide **superior a 81**, o sea **82 o más** (`IE_COL_SCORE_MINIMO`, por defecto `82`). Lo resuelve
+`scripts/score_seo.py` con veredicto de tres estados:
+
+| Veredicto | Significado |
+|---|---|
+| `cumple` | score REAL leído de Rank Math ≥ 82 |
+| `bloquea` | score REAL < 82 |
+| `sin_confirmar` | Rank Math todavía no lo calculó — **no es un aprobado** |
+
+**El score no se puede calcular por API.** Se comprobó el 22-10-2026 contra el sitio real: Rank Math
+lo computa con JavaScript al abrir el editor. `ewpa/get-rankmath` y `rankmath/v1/an/post/<id>` lo
+**leen** (raíz de la respuesta, no dentro de `seo`), pero no lo calculan; un `POST /posts/<id>` REST
+tampoco lo recalcula. `rankmath/v1/updateSeoScore` existe y acepta `{"postScores":{ID:n}}`, pero solo
+**escribe** el número: usarlo para "llegar a 82" sería falsificar la métrica. Prohibido.
+
+**No bloquear por criterios heurísticos.** Se calibró contra 20 posts con score conocido (rango
+73–91): hay posts de 91 con un solo enlace interno y de 84 con densidad 0,07 %. Bloquear por
+densidad, longitud o enlaces daba **7 falsos negativos de 11**. Los criterios de `score_seo.py` sirven
+como **diagnóstico** para saber qué mirar, no como gate. El gate es el score real; validado 11/11 con
+≥82 y 9/9 por debajo bloqueados.
+
+### 4.6 Trampa del verificador: `ewpa/get-post` miente por omisión
+
+`ewpa/get-post` **no devuelve `post_name` ni los IDs de categoría**: el slug sale vacío y `categories`
+viene como **nombres** (`"Contabilidad e impuestos"`), no como `[2920]`. Comparar contra el borrador
+local produce discrepancias **falsas** y un aviso de error a `#ie-col` por un artículo correcto (pasó
+con el post 233623). `verificar.py` pide slug y categorías al REST (`/posts/<id>?context=edit`), que
+sí los trae bien.
+
+Además, en una **revisión** el slug real lleva sufijo `-revision`; el QA guardado se calculó sobre el
+slug limpio y marca el check de slug en 0. Eso no es un fallo.
+
+**Un aviso de error nunca debe decir "se publicó" si el post es `draft`.** El texto sale del estado
+real en `data/estado.json`.
+
+---
+
+## 5. Orquestación de skills
+
+| Fase | Skill |
+|---|---|
+| **Redacción COL (la base)** | **`alegra-blog-ie-col`** — voz, estructura, componentes, calidad |
+| Estrategia y ángulo | `ie-estrategia-editorial` |
+| SEO / AEO | `alegra-seo-aeo` |
+| Voz de marca | `alegra-base` |
+| Datos de producto | `alegra-core-features-intelligence` |
+| Dolores reales | `alegra-insights-usuarios` |
+| Regulatorio (solo si hay norma nueva) | `regulatory-analysis` |
+| Operación | `ie-col-blog` (esta) |
+
+**Filtro obligatorio**: de cada skill se toma **solo la sección de Colombia**. Se ignoran CRI, DOM,
+MEX, PER, PAN y ESP — incluidas sus tablas de terminología y ejemplos.
+
+> ⚠️ `alegra-seo-aeo` trae terminología RD/CR desactualizada. Para Colombia manda
+> `regulatory-facts.md`, no esa tabla.
+
+---
+
+## 6. Nomenclatura de formularios DIAN (resuelto)
+
+Los formularios y portales **vigentes** de la DIAN para el empresario COL son: **110** (declaración de
+retenciones en la fuente), **210** (retención en la fuente por compras), **300** (declaración de IVA),
+**350** (retención en la fuente por pagos al exterior), **490** (retención en la fuente por pagos a
+trabajadores independientes). El portal es **MUISCA** (DIAN) y la planilla de aportes es **PILA**.
+Todos son correctos: **no marcarlos como obsoletos** y **no importar nomenclatura extranjera**
+(`D-101`, `D-150`, `IR-1`, `IR-2`, `IT-1`, `IT-2`, `ATV`, `TRIBU-CR`).
+
+Verificación: páginas oficiales de la DIAN y el Estatuto Tributario. Cuando un documento interno
+contradiga a la DIAN, **manda la DIAN**.
+
+### ⚠️ Bug corregido: señal falsa `nomenclatura_extranjera`
+
+`scripts/decidir.py` marca como extranjeros **solo** los formularios de otros países (`D-###`, `ATV`,
+`IR-*`, `IT-*`). Un artículo colombiano que cite un formulario de otro país es un **error factual a
+corregir**, no una señal de obsolescencia. Excepción con gatillo explicativo: un formulario COL o
+MUISCA/DIAN en ±260 caracteres.
+
+---
+
+## 7. Slug perenne — SIN años (los números de formulario sí van)
+
+Lo prohibido en un slug es una **referencia a un año**, no un número.
+
+| Identificador | ✅ | ❌ |
+|---|---|---|
+| Wrapper CSS | `ie-num-<slug>`, `ie-num-formulario-300` | `ie-num-<slug>-2026` |
+| URL del post | `/colombia/retencion-en-la-fuente/` | `/colombia/retencion-2026/` |
+
+**Excepción única — salario mínimo**: ahí el año **sí va en el slug** (`salario-minimo-2026`), porque
+cada año es una tabla y un decreto distintos y el usuario busca el año explícitamente.
+
+Un artículo anual **conserva su URL perenne** para siempre y solo cambia contenido y H1. El año vive en
+el H1, el meta title, el cuerpo, la fecha del post y el `utm_term` — **nunca en el slug** (salvo salario mínimo).
+
+En la Estación 2, un artículo publicado con **año** en el slug entra a la **Cola 2** como candidata a
+migración a slug perenne — **pero la propuesta de 301 se verifica contra el sitio vivo antes de
+listarse, y aun así se aparta para decisión humana** (`pendientes_humano`, acción `REDIRIGIR / 301`).
+Nunca la ejecuta el productor.
+
+**La dirección del 301 es al revés de lo que parece.** En este blog la URL **con año suele ser la
+canónica** y WordPress ya redirige la forma perenne hacia ella. Medido:
+
+| Ruta perenne | Qué hace hoy |
+|---|---|
+| `/valor-de-la-uvt/` | **301 →** `/valor-de-la-uvt-2026/` (que rankea pos. 2, 22.550 vol.) |
+| `/sancion-minima-dian/` | **301 →** `/sancion-minima-dian-2026/` |
+| `/retencion-en-la-fuente/` | 200, pero `/retencion-en-la-fuente-2025/` está en pos. 2 con 6.350 vol. |
+| `/declaracion-iva/` | **301 →** `/declaracion-iva-2025/` |
+
+Entonces `slug-2026 → slug` no «quita un año obsoleto»: **crea un bucle** y tira el posicionamiento
+de la URL que trae el tráfico. Antes de proponer un 301 hay que pedir el destino y comparar el slug
+**final** (no el código: los tres casos siguientes responden 200 y solo se distinguen así):
+
+- `/declaracion-iva/` → termina en `/declaracion-iva-2025/` → **bucle**, descartar.
+- `/reforma-tributaria-colombia/` → termina en la **home** → no es un artículo, descartar.
+- `/informacion-exogena/` → termina en `/reporta-informacion-exogena/` → **cadena**, decidir a mano.
+
+Y hay slugs donde el año **es parte del nombre y no se toca nunca**: `ley-2466-de-2025`,
+`decreto-572-de-2025`, `resolucion-2708-de-2026`. Quitarles el año deja `ley-2466-de`, que no
+significa nada. Regla: si el slug empieza por `ley|decreto|resolucion|concepto|circular|sentencia`,
+el año se queda.
+
+Un destino que no existe (**404**) tampoco habilita el 301: mover la URL solo regala un 404 y pierde
+lo que había.
+
+---
+
+## 7.1 SEO: qué se automatiza (todo)
+
+Medido contra la API real del sitio. **Sí existe `/wp-json/rankmath/v1/updateMeta`** (namespace
+`rankmath`, SIN guion bajo — `rank_math/v1` y `rank-math/v1` dan 404). Es la única vía para escribir
+todo lo que no sea título/descripción; `getMeta` no existe, para leer va `ewpa/get-rankmath`.
+
+| Campo | Cómo |
+|---|---|
+| `slug`, `excerpt`, `categories`, `tags`, `author`, `featured_media` + alt | ✅ REST de WordPress / ability `create-post` |
+| Rank Math **título SEO**, **meta descripción** | ✅ `meta_title`/`meta_description` en `create-post`/`update-post` **y** en `updateMeta` |
+| Rank Math **focus keyword, robots, `advanced_robots`, primary category, pillar, snippet, breadcrumb, OG, Twitter** | ✅ `POST /wp-json/rankmath/v1/updateMeta` con `{objectID, objectType:"post", meta:{...}}` |
+| Rank Math **canonical** | ✅ `create-post`/`update-post` (explícita, nunca por defecto) |
+| Schema **BlogPosting (primario) + FAQPage** | ✅ `ewpa/update-rankmath-schema` |
+| **Lectura de SEO / score / keywords** | ✅ `ewpa/get-rankmath` |
+| **Puntuación SEO de Rank Math** | ⏳ la calcula el navegador al abrir el editor; no es escribible |
+
+**Nada queda para pegado manual.** El borrador llega con el SEO completo: `wp_publish.escribir_seo()`
+escribe los 13 campos de Rank Math y después **relee para confirmar** que quedaron escritos.
+
+### Reglas aprendidas a golpes (no repetir)
+
+- **`updateMeta` sobrescribe lo que no recibe.** Hay que mandar el bloque COMPLETO en cada llamada
+  (por eso `_meta_rankmath()` arma uno solo); enviar solo el campo que falta borra los demás.
+- **El HTTP 200 no prueba nada.** Escribir y releer con `ewpa/get-rankmath`; si falta un campo, el
+  borrador no está listo. En la prueba del 22-10-2026 el meta se escribió y se verificó así.
+- **El schema necesita `@type` DENTRO del objeto.** La clave `rank_math_schema_FAQPage` no basta:
+  sin `"@type": "FAQPage"` en el valor, Rank Math lo emite en el `@graph` **sin tipo** y Google no
+  lo reconoce.
+- **`isPrimary` va como texto `"1"` / `"0"`, no como booleano.**
+- **Un objeto `meta` vacío devuelve HTTP 400**: filtrar las claves sin valor antes de enviar.
+- **Borrar un schema** se hace enviando `null` en su clave.
+- Escribir meta por ability **no dispara `save_post`**: purgar caché o el HTML servido queda viejo.
+- **Sin focus keyword Rank Math puntúa 0.** No es cosmético: sin esa clave no hay contra qué medir
+  la densidad ni qué mostrar en el editor, y el artículo queda sin la señal que usa el equipo de SEO.
+  `qa.py` la exige como control crítico.
+- **La keyword principal debe estar en los 6 lugares estratégicos**: H1, primeros párrafos, al menos
+  un H2, meta título, meta descripción y slug. En el slug se admiten los conectores omitidos
+  (`cómo calcular el pago de seguridad social` → `calcular-el-pago-de-seguridad-social`): se exigen
+  las palabras con carga semántica, no los artículos ni las preposiciones.
+
+### ⚠️ Limitación medida: el sitio emite UN schema por artículo
+
+Comprobado en la página pública: el `@graph` incluye `BlogPosting` pero a veces **no el FAQPage**,
+aunque esté guardado. **No dar por hecho que el schema dual funciona solo porque la API dice que está
+guardado: verificarlo en el HTML público.**
+
+### La canónica se escribe explícita, nunca se deja por defecto
+
+`rank_math_canonical_url` se escribe **siempre**: para una revisión apunta a la URL viva y para un
+artículo nuevo al permalink limpio derivado del slug (`{sitio}/{slug}/`). No se deja al valor por
+defecto del plugin: en un borrador ese valor es `?p=<ID>`.
+
+> ⚠️ **Cuidado con el año en la keyword.** Si la keyword lleva año y el slug es perenne, el par se
+> contradice. Usar la keyword **perenne** y dejar el año en el H1 y el meta título.
+
+---
+
+## 7.2 Sistema visual `ie-num` e infografías HTML
+
+**Sistema visual de IE COL**: wrapper **`ie-num`** — `<div class="ie-num">` como raíz del bloque.
+Paleta: navy **`#18283f`**, aqua **`#00d6bc`**, gris **`#e5eded`**, lime **`#a8e62e`**.
+Encabezados: `<!-- wp:heading -->` + `<h2 class="wp-block-heading">`. Solo bloques `wp:html` y
+`wp:paragraph`. NO usar `data-ie` (eso era DOM). Detalle en `references/componentes-visuales.md`.
+
+**Regla de la owner**: dentro del cuerpo se usan **infografías construidas en HTML**, no imágenes
+generadas (la imagen generada es la **destacada**, no del cuerpo). Una infografía HTML muestra el
+**dato real**, se renderiza nítida en móvil, hereda la tipografía, es indexable como texto y se
+corrige con `search-replace` cuando cambie la cifra.
+
+**Cómo construirla**: componentes del sistema visual + estilos en línea, todo dentro de **un solo
+bloque `wp:html`** envuelto en el wrapper `ie-num`. Nunca una segunda etiqueta `<style>` (el QA lo
+bloquea) y nunca una clase de wrapper nueva.
+
+---
+
+## 8. Cron jobs (Hermes)
+
+| Job | Horario (hora COL) | Acción |
+|---|---|---|
+| `ie-col-radar` | L-V 05:30 | Estación 1 — radar de normativa |
+| `ie-col-plan` | L-V 06:00 | refresca GA4/GSC/Ahrefs si están viejos, `oportunidad.py` + `decidir.py` |
+| `ie-col-producir` | L-V **06:30** y **14:30** | Estaciones 3 → 6b → publica (2 piezas/día) |
+| `ie-col-vigia` | L-V 08:00 y 15:00 | Vigilancia (`no_agent`) — avisa solo si algo falla |
+| `ie-col-fuentes` | Vie 15:00 | Cierra las plantillas de fuentes pendientes |
+| `ie-col-guardia-830` | L-V 08:30 | Verifica que el día se haya atendido |
+| `ie-col-guardian` | cada 30 min | Detecta/corrige duplicados (sin modelo) |
+
+Todos con `--skill ie-col-blog`, `--workdir /root/ie-col` y `--continuity` en producción.
+
+### Por qué la mañana arranca a las 05:30
+
+**Una corrida de producción tarda entre 30 y 40 minutos** — el agente escribe el artículo en tandas
+y después pasa por las tres compuertas. Con la cadena 05:30 → 06:00 → 06:30, la pieza queda publicada
+**alrededor de las 07:15**, con margen para que Dana la vea antes de las 09:00.
+
+**Lo que no hay que tocar sin pensarlo:** el orden radar → plan → producir. El plan necesita el
+radar del mismo día, y el productor necesita el plan. Si se los corre en paralelo, el productor
+trabaja con el plan de ayer.
+
+### Los tres requisitos antes de confiar en el cron
+
+1. **El modelo por defecto tiene que funcionar.** Si está mal, *todos* los jobs fallan en silencio.
+   Verificar con `hermes chat -q "decí OK"`.
+2. **Nadie con el editor de WordPress abierto** sobre la pieza que el pipeline va a escribir: el
+   autoguardado sobreescribe lo que escribe la API.
+3. **`GCHAT_WEBHOOK_IECOL` en `.env`.** Sin eso el aviso se imprime pero no sale a #ie-col.
+
+---
+
+## 9. Errores
+
+- Excepción → notificación inmediata a #ie-col con tipo `error`.
+- Fallo de red en una fuente del radar → registrar y continuar.
+- Fallo al publicar → reintentar una vez; si falla, dejar el draft con flag `publicacion_fallida`.
+- Un draft nunca se pierde: `data/drafts/` es la fuente de verdad hasta que entra en `estado.json`.
+
+---
+
+## 10. Dónde corre: el servidor
+
+El pipeline vive en un VPS de Hetzner, no en la PC de Dana.
+
+| | |
+|---|---|
+| **Acceso** | `ssh -i ~/.ssh/ie_cri_vps root@46.224.56.201` |
+| **Proyecto** | `/root/ie-col` (clonado de GitHub) |
+| **Hermes** | `/root/.hermes` · secretos en `/root/.hermes/.env` |
+| **Credencial Google** | `/root/ga4-credentials.json` |
+| **Servicio** | `hermes-gateway` (systemd: `enabled` + `active`) |
+
+**Lo que lo hace autónomo de verdad:** el ticker de cron vive **dentro del proceso de Hermes**, no
+en el sistema operativo. Por eso Hermes corre como servicio del sistema:
+
+```bash
+hermes gateway install --system --run-as-user root   # --run-as-user porque se niega como root
+systemctl is-enabled hermes-gateway && systemctl is-active hermes-gateway
+```
+
+**Las trampas que costaron tiempo en la migración:**
+
+1. **La zona horaria.** El servidor viene en UTC y Hermes evalúa los cron ahí. Se arregla con
+   `hermes config set timezone America/Bogota` (o `HERMES_TIMEZONE`). **Con un valor inválido cae en
+   silencio a la hora del servidor.** Y los jobs ya creados **no recalculan** su próximo disparo: hay
+   que reaplicarles el horario (`hermes cron edit <id> --schedule "<el mismo>"`) y verificar que
+   muestren `-05:00`.
+2. **La PC y el servidor no pueden estar activos a la vez.** Los jobs de la PC quedaron pausados
+   (`hermes cron pause <id>`); reactivarlos produce dos piezas del mismo tema.
+3. **`git pull` en el servidor falla** si el clonador cambió permisos. Los ejecutables se marcan
+   **en el repositorio** (`git update-index --chmod=+x`), no con `chmod` en cada máquina.
+4. **`~/.local/bin` no está en el PATH** cuando un script corre sin shell de login: resolver el
+   binario una vez (`shutil.which` + rutas conocidas).
+
+## 11. El repositorio (GitHub)
+
+`git@github.com:danabecerra-boop/ie-col.git`, **privado**. El agente vive en el servidor y el código
+tiene que estar versionado y respaldado aparte.
+
+**Qué entra:** scripts, prompts, skills, kit de despliegue y datos de referencia (`data/`). **Qué NO
+entra jamás:** `.env`, `ga4-credentials.json`, `data/.gsc_token.json`.
+
+**El candado:** `scripts/revisar_secretos.py` corre como hook de pre-commit (`core.hooksPath`),
+revisa nombres **y contenido**, y corta el commit si encuentra algo.
+
+**Trampas que ya costaron:**
+
+1. **En `.gitignore`, un comentario al final del renglón NO es un comentario** — se lee como parte
+   del nombre y el patrón deja de coincidir. Los comentarios van en su propia línea.
+2. **En una regex, `\s` incluye el salto de línea.** Usar `[ \t]` cuando el patrón no debe salir de
+   su renglón.
+3. **La skill vive en dos lugares:** el repositorio (`skills/ie-col-blog/SKILL.md`, fuente de verdad,
+   sí se versiona) y la copia instalada (`$HERMES_HOME/skills/alegra/ie-col-blog/`). **Se edita la del
+   repositorio y se copia hacia la instalada**, nunca al revés.
+
+---
+
+## 12. Reglas que un incidente dejó
+
+### La compuerta de canibalización marca hermanos de tema: se diferencia el H1, no se abandona la tarea
+
+`canibalizacion.py` puntúa intención y título, y confunde un refresco legítimo con un artículo vecino del
+mismo clúster. Medido el 29-10-2026 en `col-perf-calcular-el-pago-de-seguridad-social` (destino 231164):
+el pre-check dio **ACTUALIZAR** con el título de la tarea, pero al volver a pasar la compuerta con el H1
+nuevo («…en Colombia 2026: IBC, porcentajes y ejemplos») marcó **BLOQUEAR 54,9** contra
+«Cómo calcular las prestaciones sociales en Colombia (2026): fórmulas…» (id 231174) — un tema distinto
+(prestaciones ≠ aportes) que solo compartía la fórmula «cómo calcular … 2026 … ejemplos».
+
+La salida correcta no es anotar la tarea como bloqueada ni cambiar de tarea: es **diferenciar el título**
+y volver a medir. Tres candidatos medidos en el acto: 33,3 pts («Calcular seguridad social 2026: IBC,
+porcentajes y aportes por tipo de trabajador»), 43,8 y 42,2. Se elige el de menor solapamiento, se
+reensambla el borrador y se corre el pipeline. Regla: cuando el pre-check y la compuerta discrepan, es
+que el título que se va a publicar no es el que se validó — se valida el H1 real, no el de la tarea.
+
+### La keyword del plan puede no caber en el slug, y eso es crítico
+
+`qa.py` exige la keyword en el slug (palabras de más de 4 letras). La tarea traía
+`calculadora seguridad social` sobre un slug vivo `calcular-el-pago-de-seguridad-social`: «calculadora»
+no aparece y la compuerta cae. No se cambia el slug de una URL que rankea. Se usa la keyword que el slug
+soporta (**`calcular seguridad social`**) y la variante «calculadora» se cubre en el texto. Verificar en
+`qa.py` antes de escribir: el mensaje sale como `✗ slug` en el bloque de keyword.
+
+### DOS umbrales de densidad distintos, y solo uno bloquea
+
+`qa.py` pide 0,25 % de piso para una keyword de tres palabras; **Rank Math penaliza por debajo de 0,5 %**
+y lo dice en `score_seo.py`. Un artículo con 0,34 % pasa el QA y deja el score en 81. Para la línea de
+82 se apunta desde el principio a **0,5 %** (≈ 23 apariciones en 4.500 palabras). Pero el score no se
+fuerza: subir la densidad de 0,36 % a 0,51 % no movió el 81, y `updateSeoScore` sigue prohibido. Si queda
+en 81, se reporta el número real.
+
+### El aviso al canal tenía un 400 propio además del 500 de Google
+
+`notificar.py` mandaba `{"text":…, "webhook":…}` a cualquier destino. A un Apps Script le sirve; al
+webhook de Google Chat le da **HTTP 400 «Unknown name webhook»** y el aviso se pierde aunque el webhook
+esté sano. Corregido el 29-10-2026: el campo `webhook` va **solo** cuando el destino no es
+`chat.googleapis.com`. Al depurar un aviso que no llega, separar los dos fallos: 400 = payload nuestro,
+500 = la IP del VPS bloqueada (los avisos quedan en `data/avisos_pendientes.jsonl`).
+
+### La compuerta «el refresh no puede recortar» comparaba dos medidas distintas
+
+`medir_vivo.py` contaba el CSS en línea del sistema `ie-num` como si fuera texto: el post vivo
+"medía" ~130 palabras de más y, después del primer `--aplicar`, cualquier ACTUALIZAR quedaba en ROJO
+por recortar contenido que no había recortado. Corregido el 29-10-2026: `contar()` descarta
+`<style>`, `<script>` y comentarios antes de quitar etiquetas, igual que `qa.texto_plano`. Si el error
+vuelve a aparecer, comparar `medir_vivo.medir()` con `qa.texto_plano()` antes de tocar el artículo.
+
+**Consecuencia operativa:** el piso real de una ACTUALIZAR ya publicada es el artículo que está en
+WordPress con el criterio de `qa.py`. Un segundo `--aplicar` sobre el mismo post se mide contra la
+versión anterior, así que cualquier recorte —aunque sea de dos palabras— bloquea: los ajustes de
+redacción se hacen **antes** del primer apply, no después.
+
+### Nombre del archivo del borrador = `<task_id>.json`, sin prefijo `task_`
+
+`pipeline.py --tarea X` abre literalmente `data/drafts/X.json`. Un borrador guardado como
+`task_<task_id>.json` hace que la compuerta responda «no existe el borrador» y se pierde la corrida
+(29-10-2026, tarea `col-perf-valor-de-la-uvt-2026`). El prefijo `task_` solo aparece en las tareas
+viejas de paretos porque ese era su `task_id`.
+
+### Escribir el artículo por partes: un script en `tmp/`, no heredoc
+
+En cron, `terminal` bloquea heredocs y `python -c` («script execution via heredoc»), y
+`execute_code` está apagado. La vía que funciona: `write_file` de un `.py` en `tmp/build/` que
+acumule los bloques HTML y haga `json.dump` al final, en tandas de dos o tres secciones.
+
+### Mencionar «UGPP» dispara el crítico de seguridad social
+
+`qa.py` incluye `\bUGPP\b` en el regex que exige citar la Ley 100 de 1993. Un artículo de UVT que
+lista la sanción de la UGPP (5 UVT/día, Ley 1607/2012) se bloquea por una norma que no tiene nada
+que ver. O se cita la Ley 100 —y no corresponde— o se omite la fila.
+
+### La serie histórica de la UVT no se publica sin acto final
+
+Solo 2026 (Res. 000238 de 2025) y 2025 (Res. 000193 de 2024, versión compilada del normograma)
+tienen texto legible en acto final; el PDF escaneado de la DIAN no da texto y los años anteriores
+circulan en proyectos de resolución y en secundarios. Una tabla de siete años se cae entera en la
+capa semántica: mejor un párrafo con el valor del año anterior.
+
+### Un borrador que declara `accion: actualizar` se edita en el JSON, no en los scripts de armado
+
+Cuando el QA pide recortes, densidad o filas que sobran, conviene un script de arreglos con
+`str.replace` y una aserción de bloques (`wp:paragraph`, `wp:html`, `wp:heading` abren y cierran
+igual). Un `</p>` sin `<!-- /wp:paragraph -->` no lo detecta el QA y rompe el bloque en Gutenberg.
+
+### Una tarea de ACTUALIZAR refresca la URL que existe, nunca crea otra
+
+Un borrador que declara `accion: actualizar` + `wp_post_id` debe aplicarse a **ese** post con
+`--aplicar`, que **conserva slug, URL, estado y antigüedad**. Un post nuevo solo cuando la tarea CREA.
+Si se crea un post nuevo para una tarea de actualizar quedan **dos URLs vivas** del mismo tema:
+canibalización.
+
+**Y un refresh no puede ser más corto que la URL viva.** Leer primero el artículo vivo, respetar
+`que_no_tocar` y tomar como piso lo que mide hoy la URL. **Cuando el estándar de 1.200-2.000 palabras
+choca con esto, gana el piso.**
+
+**Y una ACTUALIZAR escribe en SU URL, como CRI y DOM (29-10-2026).** `pipeline.py` llama a
+`wp_publish.py --draft <ruta> --aplicar <destino>`: respaldo JSON del post ANTES de escribir, y luego
+solo contenido, título, extracto y SEO. El slug, el estado, el autor y la portada los manda el post de
+destino, así que la URL no se mueve.
+
+Entre el 27 y el 28-10-2026 la pieza quedaba en `data/revisiones/` esperando un
+`aplicar_revision.py --ok` manual. En la práctica dio lo contrario de lo que buscaba: el aviso mandaba
+al post **vivo con el contenido viejo**, Dana abría el enlace, no veía cambios y concluía —con razón—
+que el agente no había actualizado nada. **Un ACTUALIZAR que no escribe no es una actualización**, y
+el aviso que lo anuncia como «listo para revisar» apuntando al artículo viejo es peor que no avisar.
+
+Única excepción: **QA ROJO**. Ahí no se toca el vivo —escribir un artículo con fallos críticos encima
+de una URL que ya posiciona es peor que dejarlo pendiente— y la revisión queda en
+`data/revisiones/<task_id>.json` (+ `.html`) con su aviso. `aplicar_revision.py` sobrevive como
+herramienta manual para una revisión vieja o un ROJO ya corregido: no es el camino normal.
+
+### El estado de trabajo NO se versiona
+
+`git` versiona el **código** y los **datos de referencia** (`regulatory-facts.md`, `fuentes.yaml`,
+keywords, productos, taxonomías, investigaciones, el Excel de paretos). El **estado de trabajo** que
+produce cada corrida —`estado.json`, `plan_editorial.json`, `radar_latest.json`, `drafts/`,
+`reclamos/`, `plan_paretos.json`, `imagenes_usadas.json`— vive en el servidor y está en `.gitignore`.
+
+**Regla para desplegar en el servidor:** `git pull` y nada más. **Nunca `git checkout -- .`** — si
+git se queja de cambios locales, mirar qué cambió antes de descartarlo. El respaldo de los datos del
+servidor se hace aparte (`/root/respaldos/`), no con git.
+
+---
+
+## Enlaces a producto con ancla no de marca (obligatorio)
+
+El cuerpo lleva **2 enlaces a landings de producto de Alegra dentro de los dos primeros apartados** —
+en el bloque que sigue al resumen, no al final. Van en el texto, como enlace natural; nunca como botón
+ni como bloque CTA.
+
+**El ancla describe el producto, no la empresa**: `software de contabilidad`, `programa de facturación
+electrónica`, `sistema de facturación`, `sistema de punto de venta`. **Nunca** `Alegra Contabilidad`,
+`Alegra`, `Conocer Contabilidad`, `Probar Alegra gratis`, `nuestra plataforma`, `haz clic aquí`.
+
+**Solo landings que existan en Colombia** y estén `valida:true` + `redirects:0` en
+`data/productos_col.json`: `contabilidad`, `facturacion-electronica`, `nomina-electronica`, `pos`,
+`punto-de-venta`, `ia`. **NO existen** `/colombia/erp/` ni `/colombia/software-contable/` (404);
+`/colombia/nomina/` y `/colombia/crm/` redirigen (usar la URL final de `productos_col.json`).
+
+`qa.py` lo hace compuerta crítica: comprueba que haya 2 enlaces a producto en los dos primeros
+apartados, que ninguna ancla diga «Alegra» y que no se enlace un producto inexistente en el país.
+
+## 13. Producción continua y garantías diarias
+
+### Un duplicado se detecta ANTES de escribir, no después
+
+`scripts/canibalizacion.py` es una **compuerta de entrada**, no un vigilante posterior. Corre en tres
+puntos, y el primero es el que importa:
+
+1. **Al armar el plan** (`decidir.py`): una tarea `CREAR` cuyo tema ya tiene dueño se marca
+   `ya_producida` y no se encola. Ahorra la corrida completa del modelo.
+2. **Al principio del cierre** (`pipeline.py`, `EST 0`): antes del QA, de los hechos y de la
+   verificación semántica. Si bloquea, devuelve `6` y avisa a `#ie-col` sin tocar WordPress.
+3. **Lo que NO hace la excepción:** una tarea `ACTUALIZAR` con `wp_post_id` excluye **solo a su
+   propio post** del comparativo. Si otro artículo vivo cubre el tema, bloquea igual. Medido el
+   29-10-2026: `col-pareto-046` (destino 12904) quedó bloqueada por el 225283 con 78,7 puntos, y
+   `col-pareto-100` (destino 23368) por el 23680 con 55,8 — las dos después de escribir el
+   artículo completo. La excepción protege del bucle contra sí mismo, no del cluster.
+
+**Pre-check obligatorio antes de escribir (ahorra la corrida entera).** El digest no sabe si el
+destino de una `ACTUALIZAR` tiene hermanos vivos. Antes de investigar una sola línea:
+
+```
+bin/py scripts/canibalizacion.py --titulo "<título propuesto>" --keyword "<kw>" \
+    --slug "<slug>" --destino <wp_post_id>
+```
+
+Si devuelve `BLOQUEAR`, se anota en `data/tareas_bloqueadas.json` (el digest deja de servirlas),
+se libera el reclamo y se pasa a la siguiente. Si devuelve `ACTUALIZAR`, se escribe tranquilo.
+Un gate que se descubre después del QA ya costó el artículo.
+
+**Puntúa intención, no texto.** El caso que lo motivó (22-10-2026) tenía un Jaccard de shingles de
+1,31 % —redacción completamente distinta— y aun así era el mismo artículo: mismo H1, misma keyword,
+misma entidad, misma audiencia. La similitud literal no habría detectado nada. El puntaje combina
+Jaccard del núcleo del título, Jaccard de la keyword, coincidencia de intención (`calcular`,
+`declarar`, `tramite`, `definicion`…), conceptos en común y slug idéntico salvo sufijo.
+
+**Tres calibraciones que la prueba obligó:**
+- **Segmentos de audiencia** (`restaurantes`, `hoteles`, `pymes`, `independientes`…): si el candidato
+  apunta a un sector que el publicado no menciona, se descuenta 50 %. Sin eso bloqueaba nichos
+  legítimos como «facturación electrónica para restaurantes».
+- **Negaciones**: «cómo emitirla **sin errores**» no comparte la intención «errores» del otro título.
+- Umbrales: `≥45` bloquea, `28–45` marca «revisar» (diferenciar ángulo o actualizar el existente).
+
+`scripts/guardian_duplicados.py` (job `ie-col-guardian`, **cada 30 minutos**, sin modelo) sigue
+existiendo como red de seguridad para lo que ya se escapó: un slug `-revision` vivo al lado de la URL
+que hay que defender, o el mismo título vivo dos veces. **Pero ya no es la única defensa** — y nunca
+debió serlo: corría a las 09:00, después del productor.
+
+### Por tardar a las 8:30, una pieza — y qué pasa los días sin novedad
+
+`scripts/guardia_830.py` (job `ie-col-guardia-830`, 08:30 L-V) verifica que el día se haya atendido:
+un artículo **publicado hoy** o uno **actualizado hoy**. Si no hubo nada, **dispara al productor en
+el acto**.
+
+**La regla que ordena el día:** con novedad → sale un artículo nuevo; sin novedad → **el turno es de
+los paretos del equipo de SEO**.
+
+**Un refresco NO cambia la fecha del post** salvo decisión explícita: la guardia cuenta las dos cosas
+justamente para no confundir "no hubo trabajo" con "hubo trabajo que no cambió una fecha".
+
+### Alternar, no apilar
+
+El orden por cola se **intercala** al final de `decidir.py`: novedad, actualización, novedad, actualización…
+Cuando se acaban las novedades, siguen las actualizaciones de performance. **Por qué:** los dos objetivos importan igual, y
+con un orden fijo uno le tapa el turno al otro.
+
+**Las ya producidas van al final siempre** (no se borran: quedan como registro), y el intercalado no
+las mueve.
+
+### El radar corre y escala en el acto
+
+`ie-col-radar` corre cada hora (05:00–22:00 L-V), porque las fuentes oficiales (DIAN, UGPP,
+Ministerio de Trabajo) **solo se leen por la vía del agente** —devuelven 403 a un cliente directo—,
+así que no se puede hacer un vigilante barato con un script. Su prompt (`deploy/prompt-radar.txt`)
+agrega el **escalado inmediato**: si encuentra una novedad nueva y relevante (peso ≥ 7, normativa, o
+con plazo que vence), corre en el acto `decidir.py` + `hermes cron run <productor>`. Con guardas: una
+vez por corrida, solo si es nueva, y no si ya hay un productor corriendo.
+
+## 14. El caché del sitio
+
+**Guardar un post NO purga el caché.** Medido: se calentó el caché, se guardó el post y la edad
+siguió subiendo en vez de reiniciarse. Un artículo actualizado tarda en verse, y eso se confunde con
+«no se actualizó».
+
+**El purgador:** `scripts/purgar_cache.py`, llamado desde `wp_publish.py` al terminar de crear o de
+aplicar. **Sin credenciales no hace nada y no se queja** — a propósito: el pipeline tiene que funcionar
+igual, solo con la demora del caché. Las credenciales van en el `.env`, nunca en el código ni en el chat.
+
+**Para verificar a mano que una página está fresca**, sin pelear con el caché:
+
+```
+https://blog.alegra.com/colombia/<slug>/?v=1     ← el caché no aplica con querystring nueva
+```

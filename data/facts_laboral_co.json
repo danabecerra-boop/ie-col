@@ -1,0 +1,339 @@
+{
+  "dominio": "laboral",
+  "pais": "CO",
+  "fecha_verificacion": "2026-10-22",
+  "hechos": [
+    {
+      "tema": "Salario mínimo legal mensual 2026",
+      "dato": "El salario mínimo legal mensual vigente (SMMLV) para 2026 es $1.750.905, fijado por el Decreto 1469 del 29 de diciembre de 2025, que representa un incremento del 23% ($327.405) sobre el SMMLV de 2025 ($1.423.500).",
+      "vigente_desde": "2026-01-01",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/decreto_1469_2025.htm",
+      "cita_textual": "ARTÍCULO 1. SALARIO MÍNIMO LEGAL MENSUAL VIGENTE PARA EL AÑO 2026. Fijar a partir del primero (1o) de enero de 2026 como Salario Mínimo Legal Mensual, la suma de UN MILLÓN SETECIENTOS CINCUENTA MIL NOVECIENTOS CINCO PESOS ($1.750.905).",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Salario mínimo 2026 - decreto transitorio (suspensión Consejo de Estado)",
+      "dato": "El Consejo de Estado (Auto del 12 de febrero de 2026, Sección Segunda, Subsección A, rad. 11001-03-25-000-2026-00004-00) suspendió provisionalmente el Decreto 1469 de 2025 y ordenó expedir un decreto transitorio. El Decreto 0159 del 19 de febrero de 2026 fijó transitoriamente el mismo valor de $1.750.905, vigente hasta que se dicte sentencia en ese proceso de nulidad.",
+      "vigente_desde": "2026-02-19",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/decreto_0159_2026.htm",
+      "cita_textual": "ARTÍCULO 1o. SALARIO MÍNIMO LEGAL MENSUAL VIGENTE PARA EL AÑO 2026. Fijar transitoriamente a partir de la fecha de publicación del presente decreto como Salario Mínimo Legal Mensual para el año 2026, la suma de un millón setecientos cincuenta mil novecientos cinco pesos ($1.750.905).",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Auxilio de transporte 2026",
+      "dato": "El auxilio de transporte para 2026 es $249.095, fijado por el Decreto 1470 del 29 de diciembre de 2025, para trabajadores y servidores que devenguen hasta dos (2) SMMLV.",
+      "vigente_desde": "2026-01-01",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/decreto_1470_2025.htm",
+      "cita_textual": "ARTÍCULO 1. AUXILIO DE TRANSPORTE PARA 2026. Fijar a partir del primero (1o) de enero de dos mil veintiséis (2026), el auxilio de transporte a que tienen derecho los servidores públicos y los trabajadores particulares que devengan hasta dos (2) veces el Salario Mínimo Legal Mensual Vigente, en la suma de DOSCIENTOS CUARENTA Y NUEVE MIL NOVENTA Y CINCO PESOS ($249.095).",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Auxilio de conectividad (teletrabajo)",
+      "dato": "La Ley 2466 de 2025 (art. 53) adicionó el art. 6A a la Ley 1221 de 2008: los teletrabajadores que devenguen menos de dos (2) SMMLV tienen derecho a un auxilio de conectividad en reemplazo del auxilio de transporte, equivalente al auxilio de transporte vigente, que no constituye salario pero sí es base de liquidación de prestaciones sociales para quienes devenguen hasta dos (2) SMMLV.",
+      "vigente_desde": "2025-06-25",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_2466_2025.htm",
+      "cita_textual": "El empleador deberá otorgar el reconocimiento de un auxilio de conectividad para teletrabajadores y teletrabajadoras que devenguen menos de dos (2) salarios mínimos legales mensuales vigentes, en reemplazo del auxilio de transporte.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Jornada máxima legal semanal",
+      "dato": "La jornada máxima ordinaria es de 42 horas semanales (8 horas diarias), vigente desde el 15 de julio de 2026 como etapa final de la reducción gradual de la Ley 2101 de 2021 (44h desde 15-jul-2023, 43h desde 15-jul-2024, 42h desde 15-jul-2025... en su texto original; la jornada de 42h quedó incorporada también en el art. 161 CST modificado por la Ley 2466 de 2025).",
+      "vigente_desde": "2026-07-15",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_2466_2025.htm",
+      "cita_textual": "La duración máxima de la jornada ordinaria de trabajo es de ocho (8) horas al día, sin perjuicio de lo establecido en el artículo 3o de la Ley 2101 de 2021 sobre la aplicación gradual, y una jornada máxima de cuarenta y dos (42) horas a la semana.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Jornada diurna y nocturna",
+      "dato": "Trabajo diurno: 6:00 a.m. a 7:00 p.m. Trabajo nocturno: 7:00 p.m. a 6:00 a.m. (art. 160 CST modificado por la Ley 2466 de 2025).",
+      "vigente_desde": "2025-06-25",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_2466_2025.htm",
+      "cita_textual": "Trabajo diurno es el que se realiza en el período comprendido entre las seis horas (6:00 a. m.) y las diecinueve horas (7:00 p. m.). Trabajo nocturno es el que se realiza en el período comprendido entre las diecinueve horas (7:00 p. m.) y las seis horas del día siguiente (6:00 a. m.).",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Recargos: nocturno, extra diurno y extra nocturno",
+      "dato": "Art. 168 CST (modif. Ley 50 de 1990): trabajo nocturno 35%; trabajo extra diurno 25%; trabajo extra nocturno 75%. Los recargos no se acumulan entre sí.",
+      "vigente_desde": "1991-01-01",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/codigo_sustantivo_trabajo.htm",
+      "cita_textual": "1. El trabajo nocturno por el solo hecho de ser nocturno se remunera con un recargo del treinta y cinco por ciento (35%)... 2. El trabajo extra diurno se remunera con un recargo del veinticinco por ciento (25%)... 3. El trabajo extra nocturno se remunera con un recargo del setenta y cinco por ciento (75%).",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Recargo dominical y festivo (día de descanso obligatorio)",
+      "dato": "Art. 179 CST (modif. Ley 2466 de 2025): el trabajo en día de descanso obligatorio o festivo se remunera con recargo del 100% sobre el salario ordinario. Implementación gradual: 80% desde 1-jul-2025, 90% desde 1-jul-2026, y plena aplicación del 100% desde 1-jul-2027.",
+      "vigente_desde": "2025-07-01",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_2466_2025.htm",
+      "cita_textual": "A partir del primero de julio de 2026, se incrementará el recargo por laborar en día de descanso obligatorio a 90%. A partir del primero de julio de 2027, se dará plena aplicación al recargo por laborar día de descanso obligatorio en los términos de este artículo.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Límite de horas extras",
+      "dato": "Art. 22 Ley 50 de 1990 (modif. Ley 2466 de 2025): las horas extras diurnas o nocturnas no pueden exceder dos (2) horas diarias y doce (12) semanales (excepto sector seguridad, Ley 1920 de 2018, y sector salud).",
+      "vigente_desde": "2025-06-25",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_2466_2025.htm",
+      "cita_textual": "En ningún caso las horas extras de trabajo, diurnas o nocturnas, podrán exceder de dos (2) horas diarias y doce (12) semanales.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Cesantías - regla general y consignación",
+      "dato": "Auxilio de cesantía: un (1) mes de salario por cada año de servicios y proporcionalmente por fracción (art. 249 CST). Régimen de Ley 50 de 1990 (art. 99): liquidación definitiva el 31 de diciembre; consignación antes del 15 de febrero del año siguiente en el fondo de cesantías elegido por el trabajador; el incumplimiento genera un día de salario por cada día de retardo.",
+      "vigente_desde": "1991-01-01",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/codigo_sustantivo_trabajo.htm",
+      "cita_textual": "El valor liquidado por concepto de cesantía se consignará antes del 15 de febrero del año siguiente, en cuenta individual a nombre del trabajador en el fondo de cesantía que el mismo elija. El empleador que incumpla el plazo señalado deberá pagar un día de salario por cada día de retardo.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Intereses de cesantías",
+      "dato": "Ley 52 de 1975: 12% anual sobre los saldos de cesantía a 31 de diciembre (o en retiro/liquidación parcial), pagaderos en el mes de enero del año siguiente (o en la fecha de retiro/liquidación parcial). La Ley 2466 de 2025 (parágrafo 2, art. 99 Ley 50) permite pactar por escrito la mensualización pagando el 1% mensual del salario base (salario + auxilio de transporte).",
+      "vigente_desde": "1976-01-26",
+      "fuente_url": "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=87488",
+      "cita_textual": "les reconocerá y pagará intereses del 12% anual sobre los saldos que, en 31 de diciembre de cada año, o en las fechas de retiro del trabajador o de liquidación parcial de cesantía, tenga este a su favor por concepto de cesantía.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Consignación anticipada de cesantías (Ley 2466 de 2025)",
+      "dato": "Parágrafo 1 del art. 99 Ley 50 de 1990 (adicionado por Ley 2466 de 2025, art. 64): el empleador puede aportar mensualmente al fondo de cesantías el 8.33% del salario base de liquidación (salario mensual + auxilio de transporte cuando aplique) como consignación anticipada, vía PILA.",
+      "vigente_desde": "2025-06-25",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0050_1990.htm",
+      "cita_textual": "El empleador podrá aportar mensualmente con destino al fondo de cesantías el 8.33% del salario base de liquidación compuesto por el salario mensual sumado al auxilio de transporte en los casos en que a este hubiere lugar, como consignación anticipada de cesantías.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Prima de servicios",
+      "dato": "Art. 306 CST (modif. Ley 1788 de 2016): prima de servicios equivalente a 30 días de salario por año, pagada en dos partes: la mitad máximo el 30 de junio y la otra mitad a más tardar los primeros 20 días de diciembre; proporcional al tiempo trabajado. Incluye trabajadores del servicio doméstico, choferes de servicio familiar, trabajadores por días y de fincas.",
+      "vigente_desde": "2016-07-07",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/codigo_sustantivo_trabajo.htm",
+      "cita_textual": "El empleador está obligado a pagar a su empleado o empleados, la prestación social denominada prima de servicios que corresponderá a 30 días de salario por año, el cual se reconocerá en dos pagos, así: la mitad máximo el 30 de junio y la otra mitad a más tardar los primeros veinte días de diciembre.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Vacaciones",
+      "dato": "Art. 186 CST: 15 días hábiles consecutivos de vacaciones remuneradas por cada año de servicios. (Art. 189 CST: puede compensarse en dinero hasta la mitad, previo acuerdo escrito y solicitud del trabajador).",
+      "vigente_desde": "1965-01-01",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/codigo_sustantivo_trabajo.htm",
+      "cita_textual": "1. Los trabajadores que hubieren prestado sus servicios durante un año tienen derecho a quince (15) días hábiles consecutivos de vacaciones remuneradas.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Aportes a salud (régimen contributivo)",
+      "dato": "Cotización al régimen contributivo de salud: 12.5% del ingreso base de cotización (IBC): 8.5% a cargo del empleador y 4% a cargo del trabajador (Ley 100 de 1993, art. 204).",
+      "vigente_desde": "2007-01-01",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_0100_1993.htm",
+      "cita_textual": "La cotización al Régimen Contributivo de Salud será, a partir del primero (1°) de enero del año 2007, del 12,5% del ingreso o salario base de cotización, el cual se pagará así: el 8,5% a cargo del empleador y el 4% a cargo del trabajador.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Aportes a pensión",
+      "dato": "Cotización al sistema general de pensiones: 16% del IBC, distribuidos 12% a cargo del empleador y 4% a cargo del trabajador (Ley 100 de 1993; confirmado por UGPP para 2026).",
+      "vigente_desde": "1994-01-01",
+      "fuente_url": "https://www.ugpp.gov.co/wp-content/uploads/2026/02/ABC-Trabajadores-a-Tiempo-Parcial.pdf",
+      "cita_textual": "Pensión: 16% del IBC (12% empleador, 4% trabajador).",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Aportes a riesgos laborales (ARL)",
+      "dato": "El aporte a riesgos laborales (ARL) lo asume 100% el empleador, según la clase de riesgo de la actividad (Decreto 1607 de 2002). La tarifa mínima (riesgo I) es 0.522% del IBC.",
+      "vigente_desde": "2002-01-01",
+      "fuente_url": "https://www.ugpp.gov.co/wp-content/uploads/2026/02/ABC-Trabajadores-a-Tiempo-Parcial.pdf",
+      "cita_textual": "Riesgos Laborales (ARL): El porcentaje lo define el nivel de riesgo de la actividad (desde 0.522% para riesgo I). Lo asume 100% el empleador.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Aportes parafiscales: SENA, ICBF y Caja de Compensación",
+      "dato": "Sobre la nómina mensual: Caja de Compensación Familiar 4% (Ley 21 de 1982, art. 12), SENA 2% (Ley 21 de 1982, art. 12), ICBF 3% (Ley 89 de 1988, art. 1). Total parafiscales: 9% de la nómina.",
+      "vigente_desde": "1989-01-01",
+      "fuente_url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=74814",
+      "cita_textual": "ARTÍCULO 1°. A partir del 1° de enero de 1989 los aportes para el Instituto Colombiano de Bienestar Familiar -ICBF- ordenados por las Leyes 27 de 1974 y 7a de 1979, se aumentan al tres por ciento (3%) del valor de la nómina mensual de salarios.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Exoneración de aportes parafiscales (art. 114-1 ET)",
+      "dato": "Art. 114-1 del Estatuto Tributario (adicionado por Ley 1819 de 2016, art. 65): están exoneradas del pago de aportes a SENA e ICBF y de las cotizaciones al régimen contributivo de salud las sociedades y personas jurídicas contribuyentes declarantes de renta, por los trabajadores que devenguen individualmente menos de diez (10) SMMLV. Las personas naturales empleadoras también están exoneradas, salvo quienes empleen menos de dos (2) trabajadores. La exoneración no aplica a la Caja de Compensación (4%).",
+      "vigente_desde": "2017-01-01",
+      "fuente_url": "https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm",
+      "cita_textual": "Estarán exoneradas del pago de los aportes parafiscales a favor del Servicio Nacional del Aprendizaje (SENA), del Instituto Colombiano de Bienestar Familiar (ICBF) y las cotizaciones al Régimen Contributivo de Salud, las sociedades y personas jurídicas y asimiladas contribuyentes declarantes del impuesto sobre la renta y complementarios, correspondientes a los trabajadores que devenguen, individualmente considerados, menos de diez (10) salarios mínimos mensuales legales vigentes.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "PILA (Planilla Integrada de Liquidación de Aportes)",
+      "dato": "La PILA es el mecanismo para autoliquidar y pagar de forma unificada los aportes a seguridad social y parafiscales, en modalidad electrónica o asistida (Decreto 1990 de 2016, que modifica el Decreto 780 de 2016). Los aportantes con 20 o más cotizantes deben usar planilla electrónica; quienes tienen menos de 3 cotizantes pueden usar planilla asistida o electrónica. El pago se realiza según los dos últimos dígitos del NIT (día hábil 2 al 16 del mes).",
+      "vigente_desde": "2016-12-06",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/decreto_1990_2016.htm",
+      "cita_textual": "La Planilla Integrada de Liquidación de Aportes (PILA), es el mecanismo que permite autoliquidar y pagar todos los aportes al Sistema de Seguridad Social Integral y Aportes Parafiscales, de manera unificada en sus modalidades electrónica o asistida.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Cotización por semanas / trabajadores por días (Decreto 2616 de 2013)",
+      "dato": "Para trabajadores dependientes que laboran por períodos inferiores a un mes (por horas, días o semanas) y devengan menos de un SMMLV, el ingreso base de cotización mínima semanal a pensión es 1/4 del SMMLV ('cotización mínima semanal'). Escala: 1-7 días = 1 semana; 8-14 días = 2; 15-21 días = 3; más de 21 días = 4 semanas (= 1 SMMLV mensual). Para ARL el IBC es el SMMLV. (Compilado en Decreto 1072 de 2015).",
+      "vigente_desde": "2013-11-20",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/decreto_2616_2013.htm",
+      "cita_textual": "En el Sistema de Pensiones, el ingreso base para calcular la cotización mínima mensual... será el correspondiente a una cuarta parte (1/4) del salario mínimo mensual legal vigente, el cual se denominará cotización mínima semanal.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Piso de protección social",
+      "dato": "El Piso de Protección Social (creado por art. 193 de la Ley 1955 de 2019, reglamentado por Decreto 1174 de 2020) cubre a trabajadores dependientes e independientes con ingresos inferiores a un (1) SMMLV, mediante aporte del 15% del ingreso (14% pensión administrada por Colpensiones + 1% seguro de salud preventivo, a cargo del aportante).",
+      "vigente_desde": "2020-08-27",
+      "fuente_url": "https://www.fondoriesgoslaborales.gov.co/documentos/decreto-1174-del-27-de-agosto-de-2020/",
+      "cita_textual": "Piso de protección social... reglamentado por medio del Decreto 1174 de 2020",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Contrato de trabajo - regla general a término indefinido y preaviso",
+      "dato": "Art. 47 CST (modif. Ley 2466 de 2025): la regla general es el contrato a término indefinido; también pueden celebrarse contratos a término fijo, por duración de obra o labor determinada, o para trabajo ocasional/accidental/transitorio. El trabajador puede terminar el indefinido con preaviso de 30 días calendario.",
+      "vigente_desde": "2025-06-25",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_2466_2025.htm",
+      "cita_textual": "Los trabajadores y las trabajadoras serán vinculados mediante contrato de trabajo a término indefinido. Sin perjuicio de lo anterior, podrán celebrarse contratos de trabajo, ya sea a término fijo, por el tiempo que dure la realización de una obra o labor determinada o para ejecutar un trabajo ocasional, accidental o transitorio.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Período de prueba",
+      "dato": "Art. 78 CST (modif. Ley 50 de 1990): el período de prueba no puede exceder dos (2) meses. En contratos a término fijo de duración inferior a un (1) año, no puede superar la quinta parte (1/5) del término inicial pactado, sin exceder dos (2) meses. No es válida su estipulación en contratos sucesivos entre el mismo empleador y trabajador, salvo el primer contrato.",
+      "vigente_desde": "1991-01-01",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/codigo_sustantivo_trabajo.htm",
+      "cita_textual": "El período de prueba no puede exceder de dos (2) meses. En los contratos de trabajo a término fijo cuya duración sea inferior a un (1) año el período de prueba no podrá ser superior a la quinta parte del término inicialmente pactado para el respectivo contrato, sin que pueda exceder de dos meses.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Contrato de aprendizaje",
+      "dato": "Art. 81 CST (modif. Ley 2466 de 2025): contrato laboral especial a término fijo, máximo 3 años. Apoyo de sostenimiento mensual: formación dual 75% de 1 SMMLV el primer año y 100% el segundo; formación tradicional 75% en fase lectiva y 100% en fase práctica. El aprendiz universitario recibe mínimo 1 SMMLV. En fase práctica/dual el aprendiz se afilia a pensiones, salud y ARL como dependiente.",
+      "vigente_desde": "2025-06-25",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/codigo_sustantivo_trabajo.htm",
+      "cita_textual": "Si es formación tradicional, el aprendiz recibirá como mínimo en la fase lectiva el equivalente al setenta y cinco por ciento (75%) de un (1) salario mínimo mensual vigente y en la parte práctica, el apoyo del sostenimiento será equivalente al cien por ciento (100%) de un salario mínimo mensual legal vigente.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Salario base de liquidación de prestaciones (qué entra y qué no)",
+      "dato": "Constituye salario todo lo que recibe el trabajador como contraprestación directa del servicio (art. 127 CST). NO constituyen salario (art. 128 CST, modif. Ley 50 de 1990): las sumas ocasionales por mera liberalidad (primas/bonificaciones ocasionales), participación de utilidades, gastos de representación, medios de transporte, elementos de trabajo, las prestaciones sociales de los Títulos VIII y IX, y los beneficios o auxilios pactados expresamente como no salariales. Para liquidar cesantías/prima, el auxilio de transporte se suma al salario cuando el trabajador devenga hasta 2 SMMLV (parág. 1 art. 99 Ley 50, adicionado por Ley 2466 de 2025).",
+      "vigente_desde": "1991-01-01",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/codigo_sustantivo_trabajo.htm",
+      "cita_textual": "No constituyen salario las sumas que ocasionalmente y por mera liberalidad recibe el trabajador del empleador, como primas, bonificaciones o gratificaciones ocasionales, participación de utilidades... Tampoco las prestaciones sociales de que tratan los títulos VIII y IX.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Indemnización por despido sin justa causa",
+      "dato": "Art. 64 CST (modif. Ley 789 de 2002): contrato a término fijo: salarios del tiempo que falte (mínimo 15 días). Contrato a término indefinido: (a) salario < 10 SMMLV: 30 días de salario si lleva hasta 1 año, más 20 días adicionales por cada año subsiguiente (proporcional por fracción); (b) salario ≥ 10 SMMLV: 20 días si lleva hasta 1 año, más 15 días adicionales por cada año subsiguiente.",
+      "vigente_desde": "2003-01-01",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/codigo_sustantivo_trabajo.htm",
+      "cita_textual": "a) Para trabajadores que devenguen un salario inferior a diez (10) salarios mínimos mensuales legales: 1. Treinta (30) días de salario cuando el trabajador tuviere un tiempo de servicio no mayor de un (1) año. 2. Si el trabajador tuviere más de un (1) año de servicio continuo se le pagarán veinte (20) días adicionales de salario... por cada uno de los años de servicio subsiguientes.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Licencia de maternidad",
+      "dato": "Art. 236 CST (modif. Ley 2114 de 2021): licencia de 18 semanas en la época del parto, remunerada con el salario devengado al inicio. Se distribuye en 1 semana preparto y 17 posparto (ajustable por razón médica). Parto múltiple o hijo con discapacidad: +2 semanas; madre de prematuro: se suma la diferencia gestacional.",
+      "vigente_desde": "2021-07-29",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/codigo_sustantivo_trabajo.htm",
+      "cita_textual": "1. Toda trabajadora en estado de embarazo tiene derecho a una licencia de dieciocho (18) semanas en la época de parto, remunerada con el salario que devengue al momento de iniciar su licencia.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Licencia de paternidad",
+      "dato": "Art. 236 CST, parágrafo 2 (modif. Ley 2114 de 2021): licencia remunerada de paternidad de dos (2) semanas, ampliable una (1) semana adicional por cada punto porcentual de disminución de la tasa de desempleo estructural, sin superar cinco (5) semanas. Existe además licencia parental compartida (últimas 6 semanas de la licencia de la madre distribuibles entre ambos padres).",
+      "vigente_desde": "2021-07-29",
+      "fuente_url": "https://www.cancilleria.gov.co/normograma/compilacion/docs/ley_2114_2021.htm",
+      "cita_textual": "PARÁGRAFO 2o. El padre tendrá derecho a dos (2) semanas de licencia remunerada de paternidad.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Licencia por luto",
+      "dato": "Ley 1280 de 2009 (numeral 10 del art. 57 CST): licencia remunerada por luto de cinco (5) días hábiles por fallecimiento del cónyuge, compañero/a permanente o familiar hasta el segundo grado de consanguinidad, primero de afinidad y primero civil.",
+      "vigente_desde": "2009-01-05",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_1280_2009.htm",
+      "cita_textual": "Conceder al trabajador en caso de fallecimiento de su cónyuge, compañero o compañera permanente o de un familiar hasta el grado segundo de consanguinidad, primero de afinidad y primero civil, una licencia remunerada por luto de cinco (5) días hábiles.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Licencia por grave calamidad doméstica",
+      "dato": "Art. 57 numeral 6 literal c) CST (modif. Ley 2466 de 2025): licencia remunerada por grave calamidad doméstica, entendida como suceso personal o familiar hasta el tercer grado de consanguinidad, segundo de afinidad o primero civil, caso fortuito o fuerza mayor, cuya gravedad afecte el normal desarrollo de las actividades del trabajador.",
+      "vigente_desde": "2025-06-25",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_2466_2025.htm",
+      "cita_textual": "En caso de grave calamidad doméstica debidamente comprobada, entendiéndose como todo suceso personal, familiar, hasta el tercer grado de consanguinidad, segundo de afinidad o primero civil, caso fortuito o fuerza mayor cuya gravedad afecte el normal desarrollo de las actividades del trabajador.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Trabajo doméstico por días (pago proporcional, prestaciones y afiliación)",
+      "dato": "Los trabajadores del servicio doméstico que laboran por días y devengan menos de un SMMLV cotizan por semanas (Decreto 2616 de 2013 / Decreto 1072 de 2015): pensión, ARL y caja de compensación por semanas (IBC pensión = 1/4 SMMLV semanal); no cotizan a salud si están en régimen subsidiado o como beneficiarios. Tienen derecho a cesantías, prima de servicios (art. 306 CST, Ley 1788 de 2016) y vacaciones proporcionales.",
+      "vigente_desde": "2013-11-20",
+      "fuente_url": "https://www.ugpp.gov.co/wp-content/uploads/2026/02/ABC-Trabajadores-a-Tiempo-Parcial.pdf",
+      "cita_textual": "Esta forma de cotización está diseñada para trabajadores que ya tienen cobertura en salud, ya sea a través del Régimen Subsidiado (SISBÉN) o como beneficiarios en el Régimen Contributivo de un familiar... Los aportes se calculan por semanas cotizadas, según el número de días que el trabajador labore en el mes.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Reforma pensional Ley 2381 de 2024 - vigencia",
+      "dato": "La Ley 2381 de 2024 (reforma pensional) NO está en vigor en 2026: la Corte Constitucional (Sentencia C-264 de 2026) declaró exequible el art. 94 y dispuso que las disposiciones declaradas exequibles entrarán en vigencia el 1º de abril de 2027, tras un trámite de subsanación ante la Plenaria de la Cámara de Representantes. En 2026 sigue rigiendo el régimen de la Ley 100 de 1993.",
+      "vigente_desde": "2027-04-01",
+      "fuente_url": "https://www.corteconstitucional.gov.co/relatoria/2026/C-264-26.htm",
+      "cita_textual": "resolutivo cuarto: declarar la exequibilidad del artículo 94 de la Ley 2381 de 2024, en el entendido de que las disposiciones declaradas exequibles en el resolutivo primero entrarán en vigencia a partir del 1º de abril de 2027.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    },
+    {
+      "tema": "Estabilidad laboral reforzada y acoso laboral (Ley 1010 de 2006)",
+      "dato": "Ley 1010 de 2006 define y sanciona el acoso laboral en el ámbito del trabajo (conductas persistentes de hostigamiento que atentan contra la dignidad). La estabilidad laboral reforzada protege, entre otros, a la trabajadora en embarazo, trabajadores en condición de discapacidad y aforados sindicales, quienes no pueden ser despedidos sin autorización de autoridad competente (Ministerio del Trabajo o juez).",
+      "vigente_desde": "2006-01-23",
+      "fuente_url": "https://normativa.colpensiones.gov.co/compilacion/docs/ley_1010_2006.htm",
+      "cita_textual": "LEY 1010 DE 2006: Por medio de la cual se adoptan medidas para prevenir, corregir y sancionar el acoso laboral y otros hostigamientos en el marco de las relaciones de trabajo.",
+      "fecha_verificacion": "2026-10-22",
+      "estado": "CONFIRMADO"
+    }
+  ],
+  "no_verificables": [
+    {
+      "tema": "Valor definitivo del salario mínimo 2026 (sentencia de fondo del Consejo de Estado)",
+      "motivo": "Solo se verificó el Decreto 1469 de 2025 y el Decreto 0159 de 2026 (transitorio, mismo valor $1.750.905). El proceso de nulidad 11001-03-25-000-2026-00004-00 seguía en curso a la fecha de verificación; la sentencia de fondo y un eventual valor definitivo distinto no pudieron confirmarse en fuentes oficiales."
+    },
+    {
+      "tema": "Tabla completa de tarifas ARL por clase de riesgo",
+      "motivo": "Solo se confirmó la tarifa mínima (riesgo I = 0.522%) en documento oficial UGPP. La tabla íntegra del Decreto 1607 de 2002 por clase de riesgo no se verificó en texto oficial en esta sesión."
+    },
+    {
+      "tema": "Ampliación de la licencia de paternidad en 2026",
+      "motivo": "La ampliación (1 semana adicional por punto porcentual de caída del desempleo estructural, hasta 5 semanas) depende de la tasa de desempleo estructural publicada por el DNP/Banco de la República; no se confirmó en fuente oficial si en 2026 la licencia ya superó las 2 semanas base."
+    },
+    {
+      "tema": "Fondo de Solidaridad Pensional (FSP) para salarios no integrales",
+      "motivo": "Se verificó el esquema del FSP (1% a 2% adicional sobre el IBC para salario integral > 4 SMMLV) en el ABC de UGPP, pero los porcentajes exactos por rangos para todo el régimen contributivo (1% entre 4 y 16 SMMLV, etc.) se sustentan en el mismo documento y no se contrastaron con el art. 27 de la Ley 100 de 1993 en texto oficial."
+    },
+    {
+      "tema": "Operadores PILA habilitados y tarifas de convenios vigentes en 2026",
+      "motivo": "El Decreto 1990 de 2016 fija el régimen general, pero el listado actualizado de operadores de información autorizados (Mi Planilla, Aportes en Línea, Simple, Arus, Asopagos, etc.) y las tarifas vigentes a 2026 no se verificaron en una resolución oficial reciente."
+    },
+    {
+      "tema": "Detalle completo de las modificaciones a la Ley 2381 de 2024 tras la subsanación",
+      "motivo": "La sentencia C-264 de 2026 ordenó devolver a la Plenaria de la Cámara artículos con proposiciones modificativas/aditivas válidas para subsanación; el texto final consolidado de la reforma pensional no estaba disponible para verificación de citas puntuales a la fecha."
+    }
+  ]
+}

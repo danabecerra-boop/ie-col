@@ -1,0 +1,117 @@
+{
+  "_leeme": "Productos y landings REALES de Alegra en Colombia, verificadas con curl + User-Agent de navegador el 2026-10-22 (VPS 46.224.56.201). qa.py bloquea cualquier CTA cuya URL no aparezca acá como valida:true. OJO: varias URLs dan 200 y en realidad son una redirección a otra página (soft 404); por eso se guarda la URL final y el número de redirecciones medidas, no solo el código.",
+  "url_base_producto": "https://www.alegra.com/colombia/",
+  "regla": "Solo se enlaza una landing con valida:true y redirects:0. Una landing que redirige a otra se enlaza por su destino final.",
+  "landings_verificadas": [
+    {
+      "slug": "home",
+      "url": "https://www.alegra.com/colombia/",
+      "http": 200,
+      "redirects": 0,
+      "valida": true,
+      "uso": "CTA genérico de cierre"
+    },
+    {
+      "slug": "contabilidad",
+      "url": "https://www.alegra.com/colombia/contabilidad/",
+      "http": 200,
+      "redirects": 0,
+      "valida": true,
+      "uso": "contabilidad, costos, estados financieros, cierre contable, plan contable"
+    },
+    {
+      "slug": "facturacion-electronica",
+      "url": "https://www.alegra.com/colombia/facturacion-electronica/",
+      "http": 200,
+      "redirects": 0,
+      "valida": true,
+      "uso": "facturación electrónica, DIAN, resolución de numeración, notas crédito, documento soporte"
+    },
+    {
+      "slug": "nomina-electronica",
+      "url": "https://www.alegra.com/colombia/nomina-electronica/",
+      "http": 200,
+      "redirects": 0,
+      "valida": true,
+      "uso": "nómina electrónica, PILA, aportes, liquidación de nómina, prestaciones, contrato de trabajo"
+    },
+    {
+      "slug": "pos",
+      "url": "https://www.alegra.com/colombia/pos/",
+      "http": 200,
+      "redirects": 0,
+      "valida": true,
+      "uso": "punto de venta, ventas presenciales, inventario en mostrador"
+    },
+    {
+      "slug": "punto-de-venta",
+      "url": "https://www.alegra.com/colombia/punto-de-venta/",
+      "http": 200,
+      "redirects": 0,
+      "valida": true,
+      "uso": "sinónimo de pos; existe y responde, se prefiere /pos/ por ser la ruta canónica enlazada del blog"
+    },
+    {
+      "slug": "ia",
+      "url": "https://www.alegra.com/colombia/ia/",
+      "http": 200,
+      "redirects": 0,
+      "valida": true,
+      "uso": "inteligencia artificial aplicada a la gestión, automatización"
+    }
+  ],
+  "alias_no_usar": [
+    {
+      "slug": "nomina",
+      "url": "https://www.alegra.com/colombia/nomina/",
+      "http": 301,
+      "destino": "https://www.alegra.com/colombia/nomina-electronica/",
+      "nota": "Responde 200 solo siguiendo la redirección. Se enlaza /nomina-electronica/ directamente."
+    },
+    {
+      "slug": "crm",
+      "url": "https://www.alegra.com/colombia/crm/",
+      "http": 301,
+      "destino": "https://www.alegra.com/colombia/",
+      "nota": "SOFT 404: redirige a la home. NO es una landing de CRM. No enlazar: manda al usuario a la portada y parece enlace roto de marca."
+    }
+  ],
+  "no_existen": [
+    {
+      "url": "https://www.alegra.com/colombia/erp/",
+      "http": 404
+    },
+    {
+      "url": "https://www.alegra.com/colombia/software-contable/",
+      "http": 404
+    },
+    {
+      "url": "https://www.alegra.com/colombia/facturacion/",
+      "http": 404
+    },
+    {
+      "url": "https://www.alegra.com/colombia/inventario/",
+      "http": 404
+    },
+    {
+      "url": "https://www.alegra.com/colombia/plan-contable/",
+      "http": 404
+    },
+    {
+      "url": "https://www.alegra.com/colombia/contabilidad-electronica/",
+      "http": 404
+    },
+    {
+      "url": "https://www.alegra.com/colombia/tienda/",
+      "http": 301,
+      "destino": "https://www.alegra.com/colombia/",
+      "nota": "soft 404 a la home"
+    }
+  ],
+  "utm": {
+    "utm_source": "blog_alegra",
+    "utm_medium": "referral",
+    "utm_campaign": "col-ie-<slug>-tmd_blog",
+    "nota": "Patrón medido en el archivo vivo de IE COL (col-ie-costo-de-ventas-tmd_blog). NO se reutilizan las campañas col-ac-* ni col-af-* de otras líneas."
+  }
+}
