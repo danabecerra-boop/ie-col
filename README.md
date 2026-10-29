@@ -1,52 +1,106 @@
 # Agente editorial IE Colombia
 
-Agente reutilizable para investigar, redactar y preparar contenido de **Inteligencia Empresarial Colombia (IE COL)** para empresarios, gerentes y dueños de pymes.
+Pipeline autónomo que decide **qué** artículo actualizar o crear en el blog de
+**Inteligencia Empresarial Colombia** (`blog.alegra.com/colombia`), lo escribe y lo publica en
+su propia URL, con verificación de fuentes antes de tocar nada.
 
-El repositorio conserva el estándar editorial y visual del agente activo: control de duplicados, verificación de fuentes, HTML responsive bajo el namespace `ie-num`, metadatos SEO/AEO, validación de WordPress y notificación de cierre. No contiene credenciales, webhooks ni identificadores privados.
+Una corrida produce **una pieza**. El criterio no es una lista hecha a mano: sale de lo que el
+blog consigue en Google y de lo que el mes pide.
 
-## Qué incluye
+## Cómo decide qué tocar
 
-- `AGENTS.md`: reglas operativas para agentes que trabajen en este repositorio.
-- `skill/ie-col-editorial-agent/SKILL.md`: skill instalable en Codex.
-- `skill/ie-col-editorial-agent/references/`: estándares editoriales, UX y publicación.
-- `skill/ie-col-editorial-agent/assets/ie-num-template.html`: base visual adaptable para Gutenberg.
-- `.github/copilot-instructions.md`: contexto para GitHub Copilot.
-- `config/queue.example.yaml`: formato de cola editorial sin datos sensibles.
-
-## Resultado esperado
-
-Cada ejecución trabaja una sola pieza y entrega:
-
-1. Tema e intención validados.
-2. Control de duplicados y canibalización.
-3. Artículo profundo para empresarios colombianos.
-4. HTML UX responsive y funcional.
-5. Metadatos SEO, FAQs AEO, fuentes e interlinking real.
-6. Borrador verificado en WordPress cuando el conector esté disponible.
-7. Aviso de cierre, o un bloque `MENSAJE GOOGLE CHAT PENDIENTE` si no puede enviarse.
-
-## Instalación en Codex
-
-Copie la carpeta `skill/ie-col-editorial-agent` dentro de su directorio de skills de Codex. Después invoque:
-
-```text
-Usa $ie-col-editorial-agent para crear o actualizar una pieza de IE Colombia.
+```
+clics_recuperables = impresiones × (CTR del listón de su tramo − CTR real)
+score              = clics_recuperables × valor de negocio (GA4) × obsolescencia
+                     × temporada × tendencia
 ```
 
-La conexión a WordPress IE COL, las herramientas de investigación y el canal de notificación se configuran fuera del repositorio. Nunca guarde tokens o webhooks en Git.
+- **GSC** (`scripts/gsc.py`): impresiones, clics, CTR y posición por URL. El listón de CTR es la
+  **mediana del propio blog por tramo de posición**, no una curva de manual: con un AI Overview
+  comiéndose los clics, este blog rinde ~0,46 % en posiciones 4-10.
+- **GA4** (`scripts/ga4.py`): sesiones, engagement y eventos clave. Una página con tráfico y
+  conversión vale más que otra con las mismas impresiones y nadie dentro.
+- **Ahrefs** (`scripts/ahrefs.py`): keywords, volumen y quick wins.
+- **Temporada** (`scripts/temporada.py`): familias de temas que se buscan cada mes del ciclo
+  tributario y laboral colombiano. Si el artículo existe, sube; si el mes pide un tema que el
+  blog no tiene, se emite una tarea `CREAR`.
+- **Tendencia**: clics de los últimos 28 días contra los 28 anteriores. Lo que venía cayendo
+  pasa delante de lo que está plano.
 
-## Ejecución en la nube
+`scripts/oportunidad.py` cruza todo y escribe `data/oportunidades.json`;
+`scripts/decidir.py` lo fusiona con las novedades normativas del radar y arma el plan del día.
 
-El repositorio incluye una primera prueba manual en GitHub Actions. Esta valida el secreto `OPENAI_API_KEY`, inicia un agente administrado por OpenAI y carga las reglas editoriales en modo lectura. No crea contenido ni se conecta a WordPress.
+## Cómo escribe
 
-Las instrucciones para ejecutarla y los gates de seguridad están en `docs/cloud-deployment.md`. El horario automático permanecerá desactivado hasta validar el OAuth de WordPress, una lectura real del inventario y la creación controlada de un borrador.
+Una tarea `ACTUALIZAR` **escribe en el post que ya existe**, conservando slug, URL, estado,
+autor y portada: respaldo JSON del post antes de tocar nada y después solo contenido, título,
+extracto y SEO. Nunca crea una URL nueva para una actualización — eso deja dos artículos
+compitiendo por la misma keyword.
 
-## Alcance y seguridad
+La revisión local (`data/revisiones/`) queda solo cuando el QA sale **ROJO**.
 
-- Audiencia: empresarios, gerentes y pymes de Colombia; no contadores.
-- Tratamiento: tuteo, lenguaje claro, práctico y orientado a decisiones.
-- Publicación automática: solo `draft`, salvo autorización explícita.
-- Entradas publicadas: no se sobrescriben sin autorización explícita y un mecanismo seguro de revisión.
-- No se crean copias de contenidos existentes ni se inventan URLs, cifras, normas o funcionalidades de Alegra.
+## Compuertas
 
+Ninguna pieza llega a WordPress sin pasar las tres:
 
+1. **QA estructural** (`scripts/qa.py`): un refresh no puede ser más corto que el artículo vivo.
+2. **Hechos** (`scripts/hechos.py`): cada cifra con su fuente.
+3. **Citas literales** (`scripts/citas.py`): la cita debe aparecer **textualmente** en la fuente.
+   Una paráfrasis no es una cita. `scripts/leer_fuente.py` salta los bloqueos de IP de las
+   fuentes oficiales.
+
+Y antes de redactar, la compuerta de canibalización (`scripts/canibalizacion.py`) decide si el
+tema ya tiene dueño. Cuando el destino de una actualización es el que trae los clics del
+clúster, el desempate es por tráfico de GSC, no por parecido de título.
+
+## Puesta en marcha (clon nuevo)
+
+Los datos de trabajo **no se versionan**: se regeneran. Un clon arranca vacío y los scripts lo
+dicen con esas palabras cuando falta algo.
+
+```bash
+cp .env.example .env && chmod 600 .env     # completar credenciales
+git config core.hooksPath .githooks        # candado de secretos (no se hereda)
+bin/py scripts/pre_vuelo.py                # comprueba credenciales y conexiones
+
+bin/py scripts/corpus.py                              # inventario de publicados
+bin/py scripts/gsc.py --paginas --dias 28             # Search Console
+bin/py scripts/ga4.py                                 # Analytics
+bin/py scripts/ahrefs.py --refrescar                  # Ahrefs
+
+bin/py scripts/temporada.py                # temas del mes y qué los cubre
+bin/py scripts/oportunidad.py --escribir   # cola priorizada
+bin/py scripts/decidir.py                  # plan + digest del día
+```
+
+## Scripts
+
+| Script | Para qué |
+|---|---|
+| `oportunidad.py` | Ranking de qué actualizar (GSC + GA4 + Ahrefs + temporada + tendencia) |
+| `temporada.py` | Calendario editorial: temas del mes y cobertura |
+| `decidir.py` | Plan del día y digest |
+| `pipeline.py` | Estaciones 3→6: QA, hechos, citas, escritura |
+| `wp_publish.py` | Cliente WordPress. `--aplicar` refresca un post vivo con respaldo previo |
+| `canibalizacion.py` | ¿El tema ya tiene dueño? Desempate por tráfico |
+| `citas.py` / `leer_fuente.py` | Verificación literal y lectura de fuentes bloqueadas |
+| `qa.py` / `hechos.py` / `medir_vivo.py` | Control de calidad y medición real del artículo vivo |
+| `notificar.py` | Aviso al canal, con reintento y cola si el canal falla |
+| `depurar.py` | Limpia el estado de trabajo (empaqueta antes de borrar) |
+| `vigia.py` / `guardia_830.py` / `guardian_duplicados.py` | Supervisión y duplicados |
+
+## Reglas que un incidente dejó
+
+- **Un `ACTUALIZAR` que no escribe no es una actualización.** Y un aviso que lo anuncia
+  enlazando al artículo viejo es peor que no avisar.
+- **El aviso se calcula con lo que WordPress devolvió**, no con la intención del pipeline.
+- **Autor editorial siempre Dana Becerra (109)**, al crear y al refrescar.
+- **Un channel que nunca se probó no es un canal**: si el webhook falla, el aviso se encola.
+- **Un «0 novedades» sin cobertura es una mentira involuntaria**: el radar reporta cuántas
+  fuentes pudo leer y cuántas no.
+
+## Alcance
+
+- Audiencia: empresarios, gerentes y dueños de pymes de Colombia.
+- Tuteo, lenguaje claro, orientado a decisiones.
+- Nada de cifras, normas o URLs sin fuente verificable.

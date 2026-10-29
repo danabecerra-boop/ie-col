@@ -163,7 +163,11 @@ def evaluar(min_clics=40.0):
     ahrefs = leer(AHREFS, {})
 
     if not gsc:
-        return {"error": "sin data/gsc_por_url.json: no hay performance que medir"}
+        return {"error": ("sin data/gsc_por_url.json: no hay performance que medir.\n"
+                          "  Generalo con:  python3 scripts/gsc.py --paginas --dias 28")}
+    if not corpus:
+        return {"error": ("sin data/corpus_iecol.json: no se puede cruzar con los posts.\n"
+                          "  Generalo con:  python3 scripts/corpus.py")}
 
     # corpus: slug -> {id, titulo, fecha}
     por_slug = {}
@@ -323,7 +327,7 @@ def main():
 
     r = evaluar(a.min_clics)
     if r.get("error"):
-        print(f"✗ {r['error']}")
+        print("✗ " + r["error"])
         return 1
 
     filas = r["filas"]

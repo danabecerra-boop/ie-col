@@ -1,0 +1,16 @@
+#!/bin/sh
+# Candado de secretos: corta el commit si algo con pinta de credencial entra al índice.
+#
+# El intérprete se busca en orden y, si no aparece, se dice: un hook que falla por no encontrar
+# Python bloquea por el motivo equivocado y termina en `--no-verify`, que es peor que no tenerlo.
+#
+# Ojo: `git config core.hooksPath .githooks` NO se hereda con el clon. Cada instalación lo
+# activa una vez. Está documentado en el README.
+for PY in python3 python py; do
+    if command -v "$PY" >/dev/null 2>&1 && "$PY" -c 'import sys' >/dev/null 2>&1; then
+        exec "$PY" "$(dirname "$0")/../scripts/revisar_secretos.py"
+    fi
+done
+
+echo "  xx pre-commit: no hay intérprete de Python; el escáner NO corrió." >&2
+exit 1

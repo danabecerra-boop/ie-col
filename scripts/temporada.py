@@ -126,7 +126,12 @@ def coincide(titulo, slug, tema):
 def cobertura(mes=None, corpus=None):
     """Por cada tema del mes: los posts publicados que lo cubren y si falta el tema."""
     mes = mes or dt.date.today().month
-    corpus = corpus if corpus is not None else json.load(open(CORPUS, encoding="utf-8"))
+    if corpus is None:
+        if not os.path.exists(CORPUS):
+            raise SystemExit(
+                "✗ falta data/corpus_iecol.json (no se versiona: es estado de trabajo).\n"
+                "  Generalo con:  python3 scripts/corpus.py")
+        corpus = json.load(open(CORPUS, encoding="utf-8"))
     posts = corpus if isinstance(corpus, list) else corpus.get("posts", [])
     salida = []
     for tema in temas_del_mes(mes):
