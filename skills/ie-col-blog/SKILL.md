@@ -797,6 +797,62 @@ de una URL que ya posiciona es peor que dejarlo pendiente— y la revisión qued
 `data/revisiones/<task_id>.json` (+ `.html`) con su aviso. `aplicar_revision.py` sobrevive como
 herramienta manual para una revisión vieja o un ROJO ya corregido: no es el camino normal.
 
+### La capa semántica exige cita LITERAL, y una cita con «…» no lo es
+
+`citas.py` comprueba que la `cita_textual` de `_verificacion.json` aparezca tal cual en la
+página descargada. Una cita con puntos suspensivos o que une dos párrafos distintos **no es
+literal** y bloquea la corrida (`CITA_NO_LITERAL`) aunque la frase exista. Medido el 30-10-2026:
+8 de 18 citas cayeron por eso. La salida no es suavizar la cita: es **partir la afirmación** en
+tantas como haga falta y dar a cada una **una sola frase contigua** copiada de la fuente. Así
+30 afirmaciones quedaron `CITA_LITERAL` y la compuerta cerró en verde. Comprobación antes de
+escribir el archivo: `bin/py scripts/citas.py --verificar data/drafts/<task>_verificacion.json`.
+
+### Un BORRADOR hermano también bloquea la compuerta de canibalización
+
+El 30-10-2026 `EST 0` bloqueó un refresh de la sanción mínima (231437) con 58,6 puntos contra
+**233674**, que no está publicado: es un borrador pendiente de otra corrida. Un borrador no
+posiciona todavía, pero el gate lo cuenta como dueño del tema y detiene la escritura. La salida
+es la misma de siempre: **cambiar el H1 y volver a medir** hasta bajar de 45. Medidos en el acto
+para el mismo artículo: 41,0 · 43,8 · 43,8. Se elige el de menor solapamiento y se sigue.
+
+### Una tarea descartada por canibalización conserva su lugar en `plan_editorial.json`
+
+`decidir.py` marca `ya_producida` **después** de ordenar e intercalar, así que el CREAR que la
+compuerta descarta por tema ya cubierto queda con su puesto intacto en `plan_editorial.json` —y hasta
+se cuenta en `resumen.crear`—. El productor no lo ve porque lee `data/plan_del_dia.json`, que sí
+filtra. Al reportar «las tres primeras del día», leer el digest o filtrar por `ya_producida`: un CREAR
+con `bloqueada_por_canibalizacion` no es trabajo pendiente aunque encabece la lista.
+
+### El segundo apply se mide contra el post que ya actualizaste
+
+`pipeline.py` mide el largo del post vivo **antes** de comparar. Si ya aplicaste una vez, el vivo
+es tu propia versión nueva, así que un segundo pase con menos palabras que la primera queda en
+ROJO por «recortar». Consecuencia: **fija el largo final antes del primer `--aplicar`**; si
+necesitas un segundo pase para densidad o meta, el borrador tiene que pesar **igual o más** que
+lo que ya está en WordPress (medido con `medir_vivo.py`, no declarado a mano).
+
+### En una ACTUALIZAR, `--aplicar` no toca portada ni etiquetas
+
+El apply escribe contenido, título, extracto y SEO. La portada la manda el post vivo (por eso
+`verificar.py` muestra la imagen vieja aunque hayas generado una nueva) y las etiquetas quedan
+como estaban (`0` aunque el draft declare `tag_ids`). **No es un fallo**: es la regla de conservar
+metadatos. Se reporta y no se «arregla» por fuera del pipeline.
+
+### El `author_id` del payload NO llega por la ability `update-post`: verificar `author`
+
+El 30-10-2026, con `author_id: 109` en el payload del apply, el post 231437 siguió a nombre del
+usuario 114. La ability `ewpa/update-post` ignora ese campo. El arreglo que sí funciona es un
+`POST /wp-json/wp/v2/posts/<id>` con `{"author": 109}` y la Application Password, y después
+**leer** `author` en `?context=edit`: queda en 109. `post_date` del payload también se ignora,
+lo cual conviene aquí porque un refresco no debe cambiar la fecha.
+
+### El score de Rank Math no se mueve al escribir
+
+Tras el apply, `score_seo.py` sigue leyendo el número guardado (77 en la corrida del 30-10-2026)
+aunque la densidad ya esté en 0,5 %. Rank Math lo recalcula con JavaScript al abrir el editor: la
+lectura inmediata no refleja el cambio. Se reporta el número real y **no** se toca
+`updateSeoScore`.
+
 ### El estado de trabajo NO se versiona
 
 `git` versiona el **código** y los **datos de referencia** (`regulatory-facts.md`, `fuentes.yaml`,
