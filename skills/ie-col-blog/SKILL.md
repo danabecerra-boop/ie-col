@@ -853,6 +853,52 @@ aunque la densidad ya esté en 0,5 %. Rank Math lo recalcula con JavaScript al a
 lectura inmediata no refleja el cambio. Se reporta el número real y **no** se toca
 `updateSeoScore`.
 
+### El slug `-revision` del borrador apaga el desempate por tráfico del gate
+
+`canibalizacion.py` resuelve el empate entre «otro post se parece más al título» y «el destino es
+el dueño del clúster» con `clics_gsc(slug)`, y recibe el slug **del borrador**. Con el sufijo
+`-revision` no encuentra el post en GSC, le asigna 0 clics y bloquea un refresh legítimo. Un
+borrador de ACTUALIZAR lleva el slug **limpio**, sin sufijo: el `--aplicar` conserva el slug vivo
+de todas formas, así que el sufijo no aporta nada y sí rompe la compuerta. Medido el 30-10-2026
+en el post 18391: con `-revision` BLOQUEAR 66,4 pts contra 229259; con el slug limpio, ACTUALIZAR.
+
+### El pre-check no vale si le pasás otra keyword
+
+El veredicto depende del par H1 + keyword. Un pre-check con la keyword de la tarea
+(«topes para declarar renta personas naturales») dio ACTUALIZAR; con la keyword que de verdad
+lleva el artículo («declaración de renta personas naturales») el puntaje subió de 59 a 66. Se
+valida el par **final**, el que se va a publicar, no un borrador del título.
+
+### Toda URL del bloque de fuentes se abre antes de escribirla
+
+Dos URLs «razonables» de `dian.gov.co` escritas de memoria —un PDF del decreto y la ruta del
+micrositio— devolvieron **404**. La ruta real del micrositio de renta es
+`micrositios.dian.gov.co/renta-personas-naturales-ag-2025/…`, y el decreto se cita por el
+normograma. Se comprueba cada enlace con `bin/py scripts/citas.py --fuente <URL> --grep "<algo>"`
+antes de pegarlo: una fuente que no abre es una fuente inventada, y el lector la descubre antes
+que el QA.
+
+### `hechos.py` exige la palabra «artículo» en la fuente de verdad
+
+Citar «artículo 594-3» o «artículo 807» sale como cifra sin respaldo si `regulatory-facts.md`
+solo trae la forma «Art. 807». La fila se escribe como **«artículo N del Estatuto Tributario»**
+para que el matcher la encuentre; con eso las 38 afirmaciones del 30-10-2026 quedaron en verde.
+
+### La compuerta de hechos se respaldaba con su propia lista de dudas
+
+`hechos.py` cargaba como «fuentes de verdad» todo `data/investigacion/*.md`, y esa carpeta incluye
+`_pendientes_*.md` (la lista de lo que todavía no tiene fuente) y `_no_publicable.md` (la lista
+negra). Así, la sola anotación de una afirmación en la lista de pendientes la volvía
+«respaldada»: la compuerta daba VERDE sin que nadie hubiera buscado nada. Medido el 30-10-2026,
+15 afirmaciones de tres borradores pasaron a verde por el hecho de estar listadas.
+
+Los dos archivos quedan fuera del corpus (todo lo que empieza por `_` en esa carpeta es registro,
+no fuente) y `_no_publicable.md` se lee aparte, solo para avisar cuando una cifra del borrador es
+una de las ya declaradas no publicables. Cuando un borrador salga VERDE demasiado rápido, mirar
+**en qué archivo y en qué línea** se respalda cada afirmación (`IE_COL_HECHOS_VERBOSO=1`): un
+respaldo que apunta a `_pendientes_*` es un respaldo falso.
+
+
 ### El estado de trabajo NO se versiona
 
 `git` versiona el **código** y los **datos de referencia** (`regulatory-facts.md`, `fuentes.yaml`,

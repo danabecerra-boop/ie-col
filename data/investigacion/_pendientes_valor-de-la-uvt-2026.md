@@ -1,84 +1,20 @@
-# Fuentes pendientes — UVT 2026: valor de $52.374, tabla en pesos y qué topes cambian
+# Fuentes pendientes — UVT 2026 · CERRADO 2026-10-30
 
 Borrador: `col-perf-valor-de-la-uvt-2026` · slug `valor-de-la-uvt-2026`
-Generado por `scripts/hechos.py` sobre 24 afirmaciones verificables.
+Generado por `scripts/hechos.py`; cerrado por el job `ie-col-fuentes`.
 
-**7 sin respaldo en los archivos del proyecto.** Ninguna se puede
-publicar así. Para cada una: buscar la fuente PRIMARIA (el texto legal, o la institución
-que administra el tema), pegar la frase textual y llenar la casilla. Lo que no se pueda
-respaldar, se quita del artículo — no se deja «por si acaso».
+**2 afirmaciones quedaron respaldadas con fuente primaria. Las otras 5 ya no se publican.**
 
-Cuando esté lleno, mover cada bloque al archivo `data/investigacion/<tema>.md`. Cuando
-ese archivo contenga la cifra, `hechos.py` la reconocerá y esta lista se acortará sola.
+| Afirmación | Veredicto | Cita textual |
+|---|---|---|
+| **artículo 437** — responsabilidad de IVA y el tope de 3.500 UVT para personas naturales | se sostiene | «Deberán registrarse como responsables del IVA quienes realicen actividades gravadas con el impuesto, con excepción de las personas naturales comerciantes y los artesanos, que sean minoristas o detallistas, los pequeños agricultores y los ganaderos, así como quienes presten servicios, siempre y cuando cumplan la totalidad de las siguientes condiciones: 1. Que en el año anterior o en el año en curso hubieren obtenido ingresos brutos totales provenientes de la actividad, inferiores a 3.500 UVT.» (parágrafo 3, mod. art. 4 Ley 2010 de 2019) |
+| **artículo 905** — tope de 100.000 UVT del régimen SIMPLE | se sostiene | «Que en el año gravable anterior hubieren obtenido ingresos brutos, ordinarios o extraordinarios, inferiores a 100.000 UVT.» (num. 2, mod. art. 41 Ley 2155 de 2021) |
+| **`1,97 %` · `10,97 %` · `11,60 %` · `4,67 %` · `5,81 %`** — variación anual de la UVT | quitar | Era la tabla de siete años (2020-2024) y **el borrador ya no la trae**. Los valores de 2020 a 2024 solo están en fuentes secundarias (gerencie.com, azclegal, Orbitax); no hay acto final legible por año. Queda registrado en `_no_publicable.md` #12: se publica el valor del año y la comparación con el año anterior, no la serie. |
 
----
+Fuente de las dos primeras: https://estatuto.co/437 y https://estatuto.co/905, cotejadas con el
+texto compilado del normograma
+(https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm).
+Consolidado en `data/regulatory-facts.md` §4-bis.3.
 
-## `artículo 437`  (articulo)
-
-> …tope de 100.000 UVT para el régimen SIMPLE. · Estatuto Tributario, artículo 437 — responsabilidad de IVA y tope de 3.500 UVT para personas naturale…
-
-- **Fuente oficial**:
-- **URL**:
-- **Frase textual**:
-- **¿Se sostiene tal como está escrito?** (sí / matizar / corregir / quitar):
-- **Nota**:
-
-## `artículo 905`  (articulo)
-
-> …retención en la fuente por pagos laborales. · Estatuto Tributario, artículo 905 — tope de 100.000 UVT para el régimen SIMPLE. · Estatuto Tributario…
-
-- **Fuente oficial**:
-- **URL**:
-- **Frase textual**:
-- **¿Se sostiene tal como está escrito?** (sí / matizar / corregir / quitar):
-- **Nota**:
-
-## `1,97 %`  (porcentaje)
-
-> …23 · $42.412 · 11,60 % · 2022 · $38.004 · 4,67 % · 2021 · $36.308 · 1,97 % · 2020 · $35.607 · — · Regla de trabajo: cada obligación se liquida…
-
-- **Fuente oficial**:
-- **URL**:
-- **Frase textual**:
-- **¿Se sostiene tal como está escrito?** (sí / matizar / corregir / quitar):
-- **Nota**:
-
-## `10,97 %`  (porcentaje)
-
-> …026 · $52.374 · 5,17 % · 2025 · $49.799 · 5,81 % · 2024 · $47.065 · 10,97 % · 2023 · $42.412 · 11,60 % · 2022 · $38.004 · 4,67 % · 2021 · $36.3…
-
-- **Fuente oficial**:
-- **URL**:
-- **Frase textual**:
-- **¿Se sostiene tal como está escrito?** (sí / matizar / corregir / quitar):
-- **Nota**:
-
-## `11,60 %`  (porcentaje)
-
-> …25 · $49.799 · 5,81 % · 2024 · $47.065 · 10,97 % · 2023 · $42.412 · 11,60 % · 2022 · $38.004 · 4,67 % · 2021 · $36.308 · 1,97 % · 2020 · $35.60…
-
-- **Fuente oficial**:
-- **URL**:
-- **Frase textual**:
-- **¿Se sostiene tal como está escrito?** (sí / matizar / corregir / quitar):
-- **Nota**:
-
-## `4,67 %`  (porcentaje)
-
-> …4 · $47.065 · 10,97 % · 2023 · $42.412 · 11,60 % · 2022 · $38.004 · 4,67 % · 2021 · $36.308 · 1,97 % · 2020 · $35.607 · — · Regla de trabajo:…
-
-- **Fuente oficial**:
-- **URL**:
-- **Frase textual**:
-- **¿Se sostiene tal como está escrito?** (sí / matizar / corregir / quitar):
-- **Nota**:
-
-## `5,81 %`  (porcentaje)
-
-> …frente al año anterior · 2026 · $52.374 · 5,17 % · 2025 · $49.799 · 5,81 % · 2024 · $47.065 · 10,97 % · 2023 · $42.412 · 11,60 % · 2022 · $38.…
-
-- **Fuente oficial**:
-- **URL**:
-- **Frase textual**:
-- **¿Se sostiene tal como está escrito?** (sí / matizar / corregir / quitar):
-- **Nota**:
+> Este archivo ya **no** forma parte de las fuentes de verdad de `hechos.py`: una lista de dudas no
+> respalda nada. Se conserva como registro de qué se verificó y con qué frase textual.

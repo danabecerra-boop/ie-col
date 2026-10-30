@@ -25,10 +25,20 @@ HOME = os.environ.get("IE_COL_HOME") or os.path.dirname(os.path.dirname(os.path.
 
 # Archivos que constituyen la fuente de verdad. Si una cifra no está acá, no está
 # respaldada: o se agrega la fuente, o se corrige el artículo.
+#
+# `_pendientes_*.md` y `_no_publicable.md` viven en la misma carpeta pero NO son fuentes:
+# la primera es la lista de trabajo de lo que todavía no tiene respaldo, la segunda es la
+# lista negra. Incluirlas en el corpus hacía que anotar una duda la «respaldara»: el
+# 30-10-2026 quince afirmaciones salieron en verde por el solo hecho de haber sido
+# listadas, sin que nadie hubiera buscado una fuente. La fuente es el archivo del tema,
+# con la cita textual.
 FUENTES_DE_VERDAD = [
     "data/regulatory-facts.md",
     "data/fuentes.yaml",
-] + sorted(glob.glob("data/investigacion/*.md"))
+] + [f for f in sorted(glob.glob("data/investigacion/*.md"))
+     if not os.path.basename(f).startswith("_")]
+
+LISTA_NEGRA = os.path.join(HOME, "data", "investigacion", "_no_publicable.md")
 
 OK, ALERTA, INFO = "  ✓", "  ⚠", "  ·"
 
@@ -82,6 +92,27 @@ def cargar_corpus():
                 por_linea.append((normalizar(linea), rel, n))
         completo.append((normalizar(open(ruta, encoding="utf-8", errors="ignore").read()), rel, 0))
     return por_linea, completo
+
+
+def cargar_lista_negra() -> list[str]:
+    """Frases de `_no_publicable.md`, normalizadas.
+
+    No respaldan nada: sirven para avisar cuando una afirmación del borrador coincide con
+    algo que ya se declaró no publicable. Es un aviso, no una compuerta, porque la misma
+    cifra puede ser legítima en otro contexto («alrededor de $100.000» está permitido
+    aunque la cifra exacta no lo esté).
+    """
+    if not os.path.exists(LISTA_NEGRA):
+        return []
+    frases = []
+    for linea in open(LISTA_NEGRA, encoding="utf-8", errors="ignore"):
+        if linea.strip():
+            frases.append(normalizar(linea))
+    return frases
+
+
+def en_lista_negra(valor_norm: str, frases: list[str]) -> bool:
+    return bool(valor_norm) and any(valor_norm in f for f in frases)
 
 
 # --------------------------------------------------------------------------- #
@@ -181,14 +212,15 @@ def revisar(draft: dict, verbose: bool = True) -> dict:
         return {"error": "no hay fuentes de verdad legibles", "afirmaciones": []}
 
     afirma = extraer(draft.get("html", ""))
+    negra = cargar_lista_negra()
     con, sin = [], []
     for a in afirma:
-        r = respaldo(a["normalizado"] if "normalizado" in a else normalizar(a["afirmacion"]),
-                     por_linea, completo)
+        valor = a["normalizado"] if "normalizado" in a else normalizar(a["afirmacion"])
+        r = respaldo(valor, por_linea, completo)
         if r:
             con.append({**a, "archivo": r[0], "linea": r[1]})
         else:
-            sin.append(a)
+            sin.append({**a, "lista_negra": en_lista_negra(valor, negra)})
 
     informe = {
         "tarea_id": draft.get("tarea_id"),
@@ -199,6 +231,7 @@ def revisar(draft: dict, verbose: bool = True) -> dict:
         "sin_respaldo": len(sin),
         "detalle_sin_respaldo": sin,
         "detalle_respaldadas": con,
+        "en_lista_negra": sum(1 for a in sin if a.get("lista_negra")),
         "veredicto": "VERDE" if not sin else "ROJO",
     }
 
@@ -217,6 +250,8 @@ def revisar(draft: dict, verbose: bool = True) -> dict:
             for a in sorted(sin, key=lambda x: x["tipo"]):
                 print(f"{ALERTA} [{a['tipo']}] «{a['afirmacion']}»"
                       + (f"  (×{a['veces']})" if a["veces"] > 1 else ""))
+                if a.get("lista_negra"):
+                    print("      ↑ ya está en _no_publicable.md: no se respalda, se saca del artículo")
                 print(f"      …{a['contexto'][:150]}…")
             print()
         else:

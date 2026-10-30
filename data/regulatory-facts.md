@@ -49,6 +49,18 @@ es tan grave como un dato falso.
   Un artículo que afirma "el IVA se vence el 12 de marzo" para todos los contribuyentes
   está mal por diseño: las fechas dependen del último dígito del NIT.
 
+### 1.2 Artículos del Estatuto Tributario usados en la renta de personas naturales
+
+| Hecho | Valor | Norma | Verificado |
+|---|---|---|---|
+| **Tope de ingresos y patrimonio para no declarar** | Ingresos brutos inferiores a **1.400 UVT** y patrimonio bruto no superior a **4.500 UVT**, siempre que no sea responsable de IVA | artículo 592 del Estatuto Tributario | 2026-10-30 |
+| **Requisitos adicionales para no declarar** | Consumos con tarjeta de crédito, compras y consumos totales y consignaciones bancarias: cada uno sin exceder **1.400 UVT** | artículo 594-3 del Estatuto Tributario | 2026-10-30 |
+| **Límite conjunto de rentas exentas y deducciones de la cédula general** | **40 %** del ingreso neto y máximo **1.340 UVT** anuales; más **72 UVT por dependiente** hasta 4 | artículo 336 del Estatuto Tributario (num. 3) | 2026-10-30 |
+| **Renta exenta del 25 % del ingreso laboral** | Limitada a **790 UVT anuales** (Ley 2277 de 2022, art. 2) | artículo 206 del Estatuto Tributario (num. 10) | 2026-10-30 |
+| **Deducción de intereses de vivienda** | Hasta **1.200 UVT** anuales; préstamos educativos del Icetex hasta **100 UVT** | artículo 119 del Estatuto Tributario | 2026-10-30 |
+| **Deducción del 1 % de compras con factura electrónica** | Sin exceder **240 UVT** en el año gravable; exige factura electrónica validada y pago electrónico | artículo 336 del Estatuto Tributario (num. 5) | 2026-10-30 |
+| **Anticipo de renta** | **75 %** del impuesto de la liquidación privada; **25 %** el primer año y **50 %** el segundo | artículo 807 del Estatuto Tributario | 2026-10-30 |
+
 ---
 
 ## 2. Anclas laborales
@@ -229,6 +241,40 @@ Decreto 1625 de 2016. Un artículo que diga un porcentaje distinto a este cuadro
 |---|---|---|
 | **Mega-inversiones** | **Derogadas.** No están vigentes | Estatuto Tributario, arts. 235-3 y 235-4, derogados por el art. 96 de la Ley 2277 de 2022 |
 | **Zona franca — tarifa del 20 %** | Vigente, pero los tres numerales del art. 240-1 están declarados **CONDICIONALMENTE exequibles**: la tarifa diferencial no se aplica en automático sin revisar la sentencia | Estatuto Tributario, art. 240-1 (mod. art. 11 Ley 2277 de 2022) |
+
+---
+
+### 4-bis.2 Régimen sancionatorio y UVT (artículos 639 a 642 y 868 del ET)
+
+Verificado artículo por artículo el 2026-10-30 contra el texto compilado de la Secretaría del
+Senado (`estatuto_tributario_pr026.html` para sanciones, `pr035.html` para la UVT). Las citas
+son textuales: sirven para la compuerta de hechos y para la capa semántica.
+
+| Hecho | Valor | Norma | Cita textual |
+|---|---|---|---|
+| **Sanción mínima** | **10 UVT** = **$523.740** con la UVT de 2026 (la DIAN la aproxima a **$524.000**) | artículo 639 del Estatuto Tributario | «El valor mínimo de cualquier sanción, incluidas las sanciones reducidas, ya sea que deba liquidarla la persona o entidad sometida a ella, o la Administración de Impuestos, será equivalente a la suma de 10 uvt.» |
+| **Reducción de sanciones** | **50 %** si no se cometió la misma falta en los **2 años** anteriores · **75 %** si no se cometió en el **año** anterior. En ambos casos la reducción se pierde si la DIAN ya profirió **pliego de cargos, requerimiento especial o emplazamiento previo por no declarar** | artículo 640 del Estatuto Tributario | «1. La sanción se reducirá al cincuenta por ciento (50%) del monto previsto en la ley, en tanto concurran las siguientes condiciones: a) Que dentro de los dos (2) años anteriores a la fecha de la comisión de la conducta sancionable no se hubiere cometido la misma; y b) Siempre que la Administración Tributaria no haya proferido pliego de cargos, requerimiento especial o emplazamiento previo por no declarar, según el caso.» |
+| **Extemporaneidad (regla general)** | **5 %** del impuesto o retención **por cada mes o fracción** de retardo, **sin exceder el 100 %** | artículo 641 del Estatuto Tributario | «deberán liquidar y pagar una sanción por cada mes o fracción de mes calendario de retardo, equivalente al cinco por ciento (5%) del total del impuesto a cargo o retención objeto de la declaración tributaria, sin exceder del ciento por ciento (100%) del impuesto o retención, según el caso.» |
+| **Extemporaneidad con emplazamiento previo** | **10 %** por cada mes o fracción, **sin exceder el 200 %** — no es que «se duplique» la sanción, es una tarifa distinta con otro techo | artículo 642 del Estatuto Tributario | «que presente la declaración con posterioridad al emplazamiento, deberá liquidar y pagar una sanción por extemporaneidad por cada mes o fracción de mes calendario de retardo, equivalente al diez por ciento (10%) del total del impuesto a cargo o retención objeto de la declaración tributaria, sin exceder del doscientos por ciento (200%) del impuesto o retención, según el caso.» |
+| **UVT: qué es y cómo se reajusta** | La UVT es la medida que ajusta los valores del ET; se reajusta con la **variación del IPC para ingresos medios** entre el **1 de octubre** del año anterior y la misma fecha del año previo; la DIAN la publica **por resolución antes del 1 de enero** | artículo 868 del Estatuto Tributario | «El valor de la unidad de valor tributario se reajustará anualmente en la variación del índice de precios al consumidor para ingresos medios, certificado por el Departamento Administrativo Nacional de Estadística, en el período comprendido entre el primero (1) de octubre del año anterior al gravable y la misma fecha del año inmediatamente anterior a este.» |
+| **UVT: aproximación al convertir a pesos** | Hasta **$100**: entero más próximo · entre **$100 y $10.000**: múltiplo de **100** · **más de $10.000**: múltiplo de **1.000** | artículo 868 del Estatuto Tributario (incisos finales) | «a) Se prescindirá de las fracciones de peso, tomando el número entero más próximo cuando el resultado sea de cien pesos ($100) o menos; b) Se aproximará al múltiplo de cien más cercano, si el resultado estuviere entre cien pesos ($100) y diez mil pesos ($10.000); c) Se aproximará al múltiplo de mil más cercano, cuando el resultado fuere superior a diez mil pesos ($10.000).» |
+
+> La aproximación del **artículo 868** es la que se aplica al convertir una cifra expresada en UVT
+> a pesos; el **artículo 577** es la que se aplica a los valores diligenciados en los formularios
+> de las declaraciones («deberán aproximarse al múltiplo de mil (1000) más cercano»). No se
+> intercambian: la del 577 no se cita como regla de conversión de UVT.
+
+Fuentes: http://www.secretariasenado.gov.co/senado/basedoc/estatuto_tributario_pr026.html (639, 640, 641, 642, 577) ·
+http://www.secretariasenado.gov.co/senado/basedoc/estatuto_tributario_pr035.html (868) ·
+texto compilado en el normograma: https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm
+
+### 4-bis.3 Topes del SIMPLE y responsabilidad de IVA que se leen con la UVT
+
+| Hecho | Valor | Norma |
+|---|---|---|
+| **SIMPLE — tope de ingresos brutos del año anterior** | **inferiores a 100.000 UVT** | artículo 905 del Estatuto Tributario (num. 2, mod. art. 41 Ley 2155 de 2021) |
+| **IVA — personas naturales que no se registran como responsables** | ingresos brutos totales de la actividad **inferiores a 3.500 UVT** (más: un solo establecimiento, sin franquicia, no usuario aduanero, sin contratos individuales ≥ 3.500 UVT, consignaciones ≤ 3.500 UVT) | artículo 437 del Estatuto Tributario (parágrafo 3, mod. art. 4 Ley 2010 de 2019) |
+| **IVA — personas naturales del SIMPLE** | ingresos brutos **inferiores a 3.500 UVT** no son responsables de IVA | artículo 437 del Estatuto Tributario (parágrafo 4) |
 
 ---
 

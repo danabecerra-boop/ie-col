@@ -1,64 +1,21 @@
-# Fuentes pendientes — Sanción por extemporaneidad 2026: cómo se calcula, sanción mínima y cómo reducirla
+# Fuentes pendientes — Sanción por extemporaneidad 2026 · CERRADO 2026-10-30
 
-Borrador: `col-cola3-014` · slug `sancion-por-extemporaneidad`
-Generado por `scripts/hechos.py` sobre 13 afirmaciones verificables.
+Borrador: `col-cola3-014` (archivo `task_col-cola3-014.json`) · slug `sancion-por-extemporaneidad`
+Generado por `scripts/hechos.py`; cerrado por el job `ie-col-fuentes`.
 
-**5 sin respaldo en los archivos del proyecto.** Ninguna se puede
-publicar así. Para cada una: buscar la fuente PRIMARIA (el texto legal, o la institución
-que administra el tema), pegar la frase textual y llenar la casilla. Lo que no se pueda
-respaldar, se quita del artículo — no se deja «por si acaso».
+**5 afirmaciones quedaron respaldadas con fuente primaria. Ninguna pendiente.**
 
-Cuando esté lleno, mover cada bloque al archivo `data/investigacion/<tema>.md`. Cuando
-ese archivo contenga la cifra, `hechos.py` la reconocerá y esta lista se acortará sola.
+Fuente única de las cinco: texto compilado del Estatuto Tributario,
+http://www.secretariasenado.gov.co/senado/basedoc/estatuto_tributario_pr026.html (639 a 642) y
+`.../estatuto_tributario_pr035.html` (868). Consolidado en `data/regulatory-facts.md` §4-bis.2.
 
----
+| Afirmación | Veredicto | Cita textual |
+|---|---|---|
+| **artículo 639** — sanción mínima de 10 UVT | se sostiene | «El valor mínimo de cualquier sanción, incluidas las sanciones reducidas, ya sea que deba liquidarla la persona o entidad sometida a ella, o la Administración de Impuestos, será equivalente a la suma de 10 uvt.» |
+| **artículo 640** — las reducciones se pierden con el emplazamiento | se sostiene | «1. La sanción se reducirá al cincuenta por ciento (50%) del monto previsto en la ley, en tanto concurran las siguientes condiciones: a) Que dentro de los dos (2) años anteriores a la fecha de la comisión de la conducta sancionable no se hubiere cometido la misma; y b) Siempre que la Administración Tributaria no haya proferido pliego de cargos, requerimiento especial o emplazamiento previo por no declarar, según el caso.» (num. 2: 75 % con un año) |
+| **artículo 641** — regla general 5 % por mes o fracción, tope 100 % | se sostiene | «deberán liquidar y pagar una sanción por cada mes o fracción de mes calendario de retardo, equivalente al cinco por ciento (5%) del total del impuesto a cargo o retención objeto de la declaración tributaria, sin exceder del ciento por ciento (100%) del impuesto o retención, según el caso.» |
+| **artículo 642** — después del emplazamiento | matizar | Son **10 % por mes o fracción con tope del 200 %**: «equivalente al diez por ciento (10%) del total del impuesto a cargo o retención objeto de la declaración tributaria, sin exceder del doscientos por ciento (200%) del impuesto o retención, según el caso.» No es «el doble»: es otra tarifa con otro techo. |
+| **artículo 868** — aproximación de $523.740 a $524.000 | se sostiene | «c) Se aproximará al múltiplo de mil más cercano, cuando el resultado fuere superior a diez mil pesos ($10.000).» El art. 868 es el artículo de la UVT (definición, reajuste por IPC y reglas de aproximación); la aproximación de los formularios es la del art. 577. |
 
-## `artículo 639`  (articulo, ×2)
-
-> …, ninguna sanción puede quedar por debajo de la sanción mínima . El artículo 639 del Estatuto Tributario la fija en 10 UVT , y con la UVT de 2026 ($…
-
-- **Fuente oficial**:
-- **URL**:
-- **Frase textual**:
-- **¿Se sostiene tal como está escrito?** (sí / matizar / corregir / quitar):
-- **Nota**:
-
-## `artículo 640`  (articulo, ×4)
-
-> …en el escenario del artículo 642 ya no aplican las reducciones del artículo 640. La ventana para pagar menos se cierra cuando la DIAN te notifica e…
-
-- **Fuente oficial**:
-- **URL**:
-- **Frase textual**:
-- **¿Se sostiene tal como está escrito?** (sí / matizar / corregir / quitar):
-- **Nota**:
-
-## `artículo 641`  (articulo, ×3)
-
-> …o de presentar la declaración tardía, y su regla general está en el artículo 641 del Estatuto Tributario . · Se causa en el instante en que dejas pa…
-
-- **Fuente oficial**:
-- **URL**:
-- **Frase textual**:
-- **¿Se sostiene tal como está escrito?** (sí / matizar / corregir / quitar):
-- **Nota**:
-
-## `artículo 642`  (articulo, ×3)
-
-> …xime de la sanción mínima. · ¿Qué pasa si la DIAN ya te emplazó? El artículo 642 · Si presentas la declaración después del emplazamiento previo por…
-
-- **Fuente oficial**:
-- **URL**:
-- **Frase textual**:
-- **¿Se sostiene tal como está escrito?** (sí / matizar / corregir / quitar):
-- **Nota**:
-
-## `artículo 868`  (articulo)
-
-> …2.374) equivale a $523.740 , valor que la DIAN aproxima a $524.000 (artículo 868 del ET). · Ejemplo: una retención de $2.000.000 presentada un día t…
-
-- **Fuente oficial**:
-- **URL**:
-- **Frase textual**:
-- **¿Se sostiene tal como está escrito?** (sí / matizar / corregir / quitar):
-- **Nota**:
+> Este archivo ya **no** forma parte de las fuentes de verdad de `hechos.py`: una lista de dudas no
+> respalda nada. Se conserva como registro de qué se verificó y con qué frase textual.

@@ -5,7 +5,7 @@ estable** y que, por lo tanto, **no deben aparecer en los artículos**. Si una d
 está en un borrador o en un artículo vivo, hay que sacarla o reformularla como remisión a la
 fuente oficial sin cifra inventada.
 
-Última actualización: 2026-10-23 (job `ie-col-fuentes`).
+Última actualización: 2026-10-30 (job `ie-col-fuentes`).
 
 ---
 
@@ -50,3 +50,14 @@ fuente oficial sin cifra inventada.
     solo fija la preferencial del 4,5 % anual. No se publica una tasa ordinaria para comparar.
 11. **Número exacto de municipios afectados** — depende del Decreto 1261 de 2026 y sus
     modificaciones; se remite a la casilla 12 del RUT (domicilio fiscal).
+
+## UVT e inflación
+
+12. **Serie histórica de la UVT con la variación año a año (2020-2025)** — los valores de 2020 a
+    2024 están tomados de fuentes secundarias (gerencie.com, azclegal, Orbitax); solo **2026**
+    (Resolución 000238 de 2025) y **2025** (Resolución 000193 de 2024) tienen acto final legible.
+    Una tabla de siete años se cae entera en la capa semántica: se publica el valor del año, la
+    comparación con el año anterior y, si hace falta, una frase con el valor previo — no la serie.
+13. **«Se aproxima igual que en los formularios»** — el art. 868 ET (conversión de UVT a pesos) y
+    el art. 577 ET (valores diligenciados en los formularios de declaración) son reglas distintas.
+    No se citan de forma intercambiable: la conversión de UVT es la del 868.
