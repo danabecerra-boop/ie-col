@@ -877,19 +877,41 @@ def decidir():
 
     # Orden global de §3 de la skill:
     # --- Qué ya se produjo ----------------------------------------------------------------
-    # Cruce de estado.json y los borradores en disco. Se guardan los slugs TAL CUAL, sin
-    # normalizar, porque el cruce tiene una sutileza que casi me come 136 tareas: un pareto es
-    # ACTUALIZAR una URL que YA EXISTE en el blog. Si se comparara contra los posts publicados,
-    # todos los paretos aparecerían como «ya producidos» y ninguno se haría nunca.
-    #   · una tarea de CREAR   -> ya está hecha si existe el slug pelado
-    #   · una tarea de ACTUALIZAR -> ya está hecha si existe <slug>-revision
+    # Cruce de estado.json y los borradores en disco.
+    #
+    # El slug de `estado.json` se guarda como URL completa («https://blog.alegra.com/colombia/x/») y
+    # el de la tarea es pelado («x»). Compararlos tal cual hacía que esa mitad del cruce no
+    # encontrara NUNCA nada: solo funcionaba la mitad de los borradores, y como `depurar.py` borra
+    # los drafts a los 4 días, un refresh aplicado el 29-10-2026 volvió a encabezar el plan el
+    # 02-11-2026 (uvt y seguridad social, los dos primeros turnos del día) sin que nadie lo hubiera
+    # pedido. Se normaliza a slug pelado.
+    #
+    # Y el cruce con `estado.json` NO vuelve permanente la tarea: un pareto/refresh es ACTUALIZAR
+    # una URL que ya existe, así que marcar como «ya producida» todo slug publicado mataría todas
+    # las actualizaciones (la trampa de las 136 tareas). Se usa con ventana: mientras la evidencia
+    # que justificó el refresh (GSC y GA4, 28 días) sea anterior al cambio, repetirlo es churn y
+    # choca con la compuerta «un refresh no puede recortar».
+    VENTANA_REFRESH_DIAS = 28
+
+    def _slug_pelado(_s):
+        _s = str(_s or "").strip().rstrip("/")
+        if "://" in _s:
+            _s = _s.split("://", 1)[1]
+            _s = _s.split("/", 1)[1] if "/" in _s else ""
+        _s = _s.strip("/")
+        return _s.split("/")[-1] if "/" in _s else _s
+
     _PRODUCIDAS = set()
+    _PRODUCIDAS_FECHA = {}
     try:
         _est = json.load(open(os.path.join(HOME, "data", "estado.json"), encoding="utf-8"))
         for _p in _est.get("publicaciones", []):
-            _s = str(_p.get("slug") or "").strip()
-            if _s:
-                _PRODUCIDAS.add(_s)
+            _s = _slug_pelado(_p.get("slug"))
+            if not _s:
+                continue
+            _f = str(_p.get("fecha") or "")[:10]
+            if _f:
+                _PRODUCIDAS_FECHA.setdefault(_s, set()).add(_f)
     except (OSError, ValueError):
         pass
     _dir_d = os.path.join(HOME, "data", "drafts")
@@ -898,7 +920,7 @@ def decidir():
             if _f.endswith(".json") and not any(x in _f for x in ("_qa", "_hechos", "_verificacion")):
                 try:
                     _d = json.load(open(os.path.join(_dir_d, _f), encoding="utf-8"))
-                    _s = str(_d.get("slug") or "").strip()
+                    _s = _slug_pelado(_d.get("slug"))
                     if _s:
                         _PRODUCIDAS.add(_s)
                 except (OSError, ValueError):
@@ -952,11 +974,24 @@ def decidir():
         borradores del mismo tema (posts 231182 y 231184) compitiendo en Google, y el plan de hoy
         encabezaba con «precios de transferencia» y «pago de liquidacion», que ya estaban hechos.
         El cruce se hace por slug: una tarea de ACTUALIZAR produce <slug>-revision.
+
+        Desde el 02-11-2026 tambien cuenta lo que dice estado.json (con slug normalizado) dentro de
+        la ventana de la evidencia: un refresh aplicado hace cuatro dias no se repite.
         """
-        s = str(t.get("slug") or "")
+        s = _slug_pelado(t.get("slug"))
         if not s:
             return False
-        return (s in _PRODUCIDAS) or (f"{s}-revision" in _PRODUCIDAS)
+        if (s in _PRODUCIDAS) or (f"{s}-revision" in _PRODUCIDAS):
+            return True
+        _fs = _PRODUCIDAS_FECHA.get(s)
+        if _fs:
+            try:
+                _ult = max(datetime.strptime(f, "%Y-%m-%d") for f in _fs)
+                if (datetime.now() - _ult).days <= VENTANA_REFRESH_DIAS:
+                    return True
+            except ValueError:
+                pass
+        return False
 
     def peso(t):
         # El valor de una tarea no se mide igual en cada cola:

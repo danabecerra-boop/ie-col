@@ -899,6 +899,27 @@ una de las ya declaradas no publicables. Cuando un borrador salga VERDE demasiad
 respaldo que apunta a `_pendientes_*` es un respaldo falso.
 
 
+### El Estatuto compilado trae la norma vieja primero: mirar el rótulo «Legislación Anterior»
+
+En la página compilada del Estatuto Tributario conviven el texto vigente y los textos sustituidos.
+El 2-11-2026, al verificar los intereses moratorios, la primera coincidencia de «usura» era la del
+art. 635 según la Ley 1066 de 2006 —«la tasa efectiva de usura … para el respectivo mes de mora»—,
+que la página marca como **«Legislación Anterior»**. El texto vigente (inciso sustituido por el art.
+279 de la Ley 1819 de 2016) es «el interés moratorio se liquidará diariamente a la tasa de interés
+diario que sea equivalente a la tasa de usura vigente … para las modalidades de crédito de consumo,
+menos dos (2) puntos». Regla: antes de copiar una cita del Estatuto compilado, leer qué rótulo la
+precede; y si `citas.py --verificar` la rechaza mientras el archivo local la contiene, es que hay
+dos versiones de la norma, no un fallo del script.
+
+### La tarifa del 6 % al no declarante no está en el DUR compilado
+
+El art. 1.2.4.4.14 del Decreto 1625 de 2016 fija **una** tarifa para servicios —4 %— y extiende ese
+4 % al no declarante solo cuando el contrato o los pagos de un mismo agente superan 3.300 UVT. La
+tarifa del 6 % que usan las tablas de retención y los sistemas contables para el no declarante por
+debajo de ese umbral no aparece en el texto compilado. Se publica así, con esa precisión, y se cita
+la tabla de referencia como fuente de la práctica: presentar el 6 % como «lo que dice el decreto»
+es una afirmación que la fuente no respalda.
+
 ### El estado de trabajo NO se versiona
 
 `git` versiona el **código** y los **datos de referencia** (`regulatory-facts.md`, `fuentes.yaml`,
@@ -909,6 +930,21 @@ produce cada corrida —`estado.json`, `plan_editorial.json`, `radar_latest.json
 **Regla para desplegar en el servidor:** `git pull` y nada más. **Nunca `git checkout -- .`** — si
 git se queja de cambios locales, mirar qué cambió antes de descartarlo. El respaldo de los datos del
 servidor se hace aparte (`/root/respaldos/`), no con git.
+
+### El cruce con `estado.json` comparaba una URL contra un slug pelado
+
+`_ya_producida()` de `decidir.py` cruzaba el `slug` de `estado.json` —que se guarda como URL
+completa— contra el slug pelado de la tarea: esa mitad del cruce no encontraba nunca nada. Solo
+funcionaba la mitad de los borradores en disco, y `depurar.py` los borra a los 4 días. Medido el
+2-11-2026: los refrescos de UVT (231156) y seguridad social (231164), aplicados el 29-10, volvieron
+a encabezar el plan y habrían ocupado los dos turnos del día. Se normaliza a slug pelado.
+
+La ventana importa: el cruce con `estado.json` no puede volver permanente la tarea —un ACTUALIZAR
+apunta a una URL que ya existe, y marcar como producido todo slug publicado mata las
+actualizaciones (la trampa de las 136 tareas)—. Se usa con ventana de 28 días, la misma de GSC y
+GA4: dentro de ella la evidencia que justificó el refresh es anterior al cambio, así que repetirlo
+es churn y choca con la compuerta «un refresh no puede recortar». Pasada la ventana, la página
+vuelve a ser candidata.
 
 ---
 
