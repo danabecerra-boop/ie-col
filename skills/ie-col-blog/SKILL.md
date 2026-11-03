@@ -263,6 +263,14 @@ fechas viven en los artículos y las verifica la compuerta de citas contra la fu
 alguien pide «que el calendario diga el vencimiento», eso se resuelve citando la resolución, no
 escribiendo la fecha en el código.
 
+**Un CREAR de temporada llega al plan SIN `slug` ni `keyword_principal`** —`oportunidad.py` los deja
+en `None`, y `decidir.py` le agrega encima las razones de performance del camino genérico («0
+impresiones … 0 sesiones GA4»), que en un artículo que todavía no existe son ruido, no evidencia—.
+No es un plan roto: `qa.py` lee keyword y slug del **borrador**, no de la tarea, y `pipeline.py`
+imprime la tarea con `slug or keyword_principal` sin exigirlos. El productor decide el par final;
+lo que sí manda la tarea es `motivo`, `palanca` («ARTÍCULO NUEVO») y el tema del mes. No «arreglar»
+el plan a mano ni inventarle un slug a la tarea: se sobrescribe en la siguiente corrida de `decidir.py`.
+
 ### El autor es siempre Dana Becerra (109)
 
 `wp_publish` lo fuerza en **las dos rutas**: al crear (`cmd_draft`) y al refrescar
