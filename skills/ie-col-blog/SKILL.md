@@ -854,6 +854,36 @@ usuario 114. La ability `ewpa/update-post` ignora ese campo. El arreglo que sí 
 **leer** `author` en `?context=edit`: queda en 109. `post_date` del payload también se ignora,
 lo cual conviene aquí porque un refresco no debe cambiar la fecha.
 
+### El bloque FAQ de Rank Math sin atributos se guarda, pero NO se ve en la página
+
+Un `<!-- wp:rank-math/faq-block -->` escrito a mano, sin el JSON de `questions` en los
+atributos, pasa el QA (que solo busca el comentario) y se guarda en el contenido —las
+preguntas cuentan en el conteo de palabras del post vivo— pero el front-end no lo renderiza:
+Rank Math lo arma desde los atributos y, si están vacíos, devuelve nada. Medido el 3-11-2026
+en el post 228349: el FAQ completo quedó en el HTML guardado y en el schema, invisible para el
+lector. La salida es escribir el FAQ como `wp:heading {"level":3}` + `wp:paragraph`: se ve
+siempre y el schema FAQPage lo sigue escribiendo `wp_publish` por `update-rankmath-schema`.
+El QA queda en AMARILLO por ese aviso; es preferible a un FAQ invisible.
+
+### Un PDF escaneado de la DIAN se puede citar: OCR + caché de citas
+
+La Resolución 000033 de 2026 se publicó como PDF escaneado (39 páginas, sin capa de texto):
+`pdftotext` devuelve 39 bytes. La vía que funcionó: `pdftoppm -r 200 -png` + `tesseract -l spa`
+(instalado en el VPS), y después **pre-poblar `data/cache_fuentes/<clave>.txt`** con ese texto
+—clave = `re.sub(r"[^a-zA-Z0-9]+", "_", url)[-110:]` y un archivo `.pdf` marcador al lado— para
+que `citas.py` lo use en vez de re-descargar y declare el PDF «no contrastable». Con eso las
+citas se validan como literales y no como aviso. El OCR mete erratas en tablas y numeraciones
+(`1.3.4,1.3.`), así que se cita texto corrido, nunca una fila de tabla.
+
+### La capa semántica necesita `veredicto: "VERDE"` y `resumen` en el JSON
+
+`pipeline.py` no deduce el veredicto de las afirmaciones: lee `veredicto` y `resumen` de la
+raíz de `<task>_verificacion.json`. Con las 33 afirmaciones en CONFIRMADO y las citas
+literales, el pipeline igual se detuvo con «verificación semántica: None · confirmadas 0» y
+«hay 0 afirmaciones sin confirmar». Se escribe el bloque `{"veredicto": "VERDE", "resumen":
+{"total": n, "confirmadas": n, "matizadas": 0, "contradichas": 0, "no_verificables": 0}}` y
+recién ahí pasa la compuerta 3.
+
 ### El score de Rank Math no se mueve al escribir
 
 Tras el apply, `score_seo.py` sigue leyendo el número guardado (77 en la corrida del 30-10-2026)
