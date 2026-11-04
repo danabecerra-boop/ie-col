@@ -235,6 +235,39 @@ Decreto 1625 de 2016. Un artículo que diga un porcentaje distinto a este cuadro
 > artículo 401.** Ese artículo solo habilita al Gobierno a fijar retenciones; no establece una
 > tarifa. La afirmación circula en blogs y no se sostiene en el texto — no se usa.
 
+### 4-bis.4 Artículos del Estatuto Tributario que se citan en retención en la fuente
+
+Verificado artículo por artículo el 2026-11-02 contra el texto compilado del Estatuto Tributario
+en el normograma de la DIAN. Las citas son textuales: sirven para la compuerta de hechos.
+
+| Hecho | Norma | Cita textual |
+|---|---|---|
+| **Facultad del Gobierno para fijar retenciones** | artículo 365 del Estatuto Tributario | «El Gobierno nacional podrá establecer retenciones en la fuente con el fin de facilitar, acelerar y asegurar el recaudo del impuesto sobre la renta y sus complementarios, y determinará los porcentajes tomando en cuenta la cuantía de los pagos o abonos y las tarifas del impuesto vigentes» |
+| **Pagos sujetos a retención** | artículo 392 del Estatuto Tributario | «Están sujetos a retención en la fuente los pagos o abonos en cuenta que hagan las personas jurídicas y sociedades de hecho por concepto de honorarios, comisiones, servicios y arrendamientos.» |
+| **Certificados de retención** | artículo 381 del Estatuto Tributario | «Los certificados de retenciones en la fuente por conceptos distintos a pagos originados en la relación laboral o legal y reglamentaria, a que se refiere el artículo 381 del Estatuto Tributario» (remisión del art. 1.6.1.13.2.40 del DUR) |
+| **Base especial del AIU (vigilancia, aseo, temporales)** | artículo 462-1 del Estatuto Tributario | «la tarifa será del 16%* en la parte correspondiente al AIU (Administración, Imprevistos y Utilidad), que no podrá ser inferior al diez por ciento (10%) del valor del contrato» |
+| **Régimen SIMPLE: no es sujeto de retención** | artículo 911 del Estatuto Tributario (mod. art. 74 Ley 2010 de 2019) | «Los contribuyentes del impuesto unificado bajo el régimen simple de tributación – SIMPLE no estarán sujetos a retención en la fuente y tampoco estarán obligados a practicar retenciones y autorretenciones en la fuente, con excepción de las correspondientes a pagos laborales.» |
+| **Declaración de retenciones: no obligatoria sin operaciones** | artículo 606 del Estatuto Tributario, parágrafo 2 | «La presentación de esta declaración no será obligatoria en los periodos en los cuales no se hayan realizado operaciones sujetas a retención en la fuente (parágrafo 2 del artículo 606 del Estatuto Tributario)» (instructivo DIAN del Formulario 350 de 2026) |
+
+Fuente: https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm ·
+instructivo del Formulario 350 de 2026: https://www.dian.gov.co/atencionciudadano/formulariosinstructivos/Formularios/2026/Formulario_350_2026.pdf
+
+### 4-bis.5 Retención por servicios: base mínima y tarifas (DUR 1625 de 2016)
+
+| Hecho | Dato 2026 | Norma | Cita textual |
+|---|---|---|---|
+| **Base mínima para servicios** | **2 UVT = $104.748** | artículo 1.2.4.4.1 del DUR, sustituido por el art. 2 del Decreto 572 de 2025 | «No se hará retención en la fuente sobre los pagos o abonos en cuenta por prestación de servicios cuya cuantía individual sea inferior a dos (2) UVT» |
+| **Tarifa general de servicios** | **4 %** para declarantes; el 4 % aplica al no declarante cuando contrato o pagos de un mismo agente superan **3.300 UVT** | artículo 1.2.4.4.14 del DUR | «es el cuatro por ciento (4%) del respectivo pago o abono en cuenta» · «deberá practicarse la retención a la tarifa aquí prevista, cuando se presente cualquiera de las siguientes situaciones: a) Cuando del contrato se desprenda que los ingresos que obtendrá la persona natural beneficiaria del pago o abono en cuenta superan en el año gravable tres mil trescientos (3.300) UVT» |
+| **Servicios temporales de empleo** | **1 %** | artículo 1.2.4.4.10 del DUR | «sobre los pagos o abonos en cuenta que se realicen a las empresas de servicios temporales de empleo, es del uno por ciento (1%) del valor total del respectivo pago o abono en cuenta» |
+| **Vigilancia y aseo** | **2 %** sobre el AIU | artículo 1.2.4.4.10 del DUR | «La tarifa de retención en la fuente para los servicios prestados por las empresas de aseo y/o vigilancia es del dos por ciento (2%)» |
+| **Transporte terrestre de carga** | **1 %** | artículo 1.2.4.4.8 del DUR | «la retención en la fuente se aplicará sobre el valor bruto de los pagos o abonos en cuenta que hagan las personas jurídicas o sociedades de hecho, a la tarifa del uno por ciento (1%)» |
+| **Transporte aéreo o marítimo nacional** | **1 %** | artículo 1.2.4.4.6 del DUR | «por concepto de los servicios de transporte nacional prestados por las empresas colombianas de transporte aéreo o marítimo se someterán a una retención en la fuente del uno por ciento (1%)» |
+| **Certificado de retenciones** | último día hábil de marzo del año siguiente | artículo 1.6.1.13.2.40 del DUR, sustituido por el Decreto 2229 de 2023 | «deberán expedir los siguientes certificados, a más tardar el último día hábil del mes de marzo por el año gravable que corresponda» |
+
+> La base de servicios volvió a 2 UVT el **1-jul-2026**, después de que el Consejo de Estado
+> revocara la suspensión provisional de los arts. 2 a 8 del Decreto 572 de 2025 (auto 30229 del
+> 2-jun-2026, con modulación de efectos). El proceso de nulidad sigue en trámite.
+
 ### Lo que ya NO existe (y por eso no se puede presentar como beneficio)
 
 | Beneficio | Estado real | Norma |

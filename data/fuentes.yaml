@@ -62,8 +62,8 @@ fuentes:
       peso: 9
       cadencia: diaria
       grupo: oficial
-      estado_medido: CAPTCHA para la IP del VPS (30-10-2026)
-      nota: "30-10-2026: el sitio pasó a un captcha BOTDEFENSE ('Validacion / El acceso a la URL fue denegado') para la IP del VPS. El navegador cae en el captcha, el lector devuelve la cáscara JS y el listado /prensa/noticias no se sirve sin JavaScript. El 29-10 sí se leyó con navegador, así que es un bloqueo reciente y variable: reintentar con navegador y, si aparece el captcha, declarar la fuente FALLIDA con ese motivo — NUNCA reportar 'sin novedad'. Mientras esté ciego, una ley o decreto sancionado solo se detecta por prensa (Actualícese) o por el normograma de la DIAN."
+      estado_medido: OK con navegador (02-11-2026); captcha intermitente el 30-10-2026
+      nota: "Estado variable: el 29-10 y el 02-11-2026 se leyó completa con navegador (portada y /prensa/noticias traen titulares y fechas), pero el 30-10 devolvió un captcha BOTDEFENSE ('Validacion / El acceso a la URL fue denegado') en las cuatro corridas del día, y por acceso directo solo sirve cáscara JS. Conclusión: NO es un bloqueo permanente ni una fuente caída. Se intenta siempre con navegador; si aparece el captcha se declara FALLIDA con ese motivo — NUNCA 'sin novedad' — y se reintenta en la corrida siguiente. Mientras esté ciego, una ley o decreto sancionado solo se detecta por prensa (Actualícese) o por el normograma de la DIAN."
 
     - nombre: Ministerio de Salud y Proteccion Social
       url: https://www.minsalud.gov.co

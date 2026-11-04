@@ -372,17 +372,34 @@ def cola1_normativa(posts):
         else:
             urgencia = "MEDIA"
 
+        # La novedad puede declarar la URL VIVA del tema. El emparejamiento por palabras falla
+        # con plurales, siglas y números de resolución: «formatos de información exógena» contra
+        # `formatos-de-informacion-exogena` no siempre coincide, y el planificador proponía CREAR
+        # una URL nueva al lado de la que hay que defender. Si el radar la declara, manda.
+        url_viva = str(n.get("url_viva_relacionada") or "").strip()
+        if url_viva and not existente:
+            existente = url_viva.rstrip("/").rsplit("/", 1)[-1]
+
+        wp_id = None
+        if existente:
+            wp_id = int((slugs.get(existente) or {}).get("id") or 0) or None
+            if not wp_id and n.get("wp_post_id_viva"):
+                wp_id = int(n["wp_post_id_viva"]) or None
+
         tareas.append({
             "task_id": f"col-cola1-{len(tareas) + 1:03d}",
             "origen": "radar",
             "accion": "ACTUALIZAR" if existente else "CREAR",
+            "modo": "ACTUALIZAR" if existente else "CREAR",
+            "url_objetivo": f"{BASE}/{existente}/" if existente else None,
             "cola": "Cola 1 · Normativa",
             "urgencia": urgencia,
             "impacto": impacto,
             # El id del post que hay que actualizar. Antes solo se guardaba el slug y la red
             # de seguridad de EST 5 detenía la tarea con exit 5 («dice ACTUALIZAR pero no
             # trae wp_post_id»): la novedad normativa nunca llegaba a aplicarse.
-            "wp_post_id": int(slugs[existente].get("id") or 0) or None if existente else None,
+            "wp_post_id": wp_id,
+
             # ¿Le gana el turno al plan de paretos? Solo si caduca o si la fuente es de peso 9-10.
             # El resto de las novedades espera su turno detrás del equipo de SEO (ver _pase()).
             "al_frente": bool(con_plazo or peso >= 9),

@@ -875,6 +875,17 @@ que `citas.py` lo use en vez de re-descargar y declare el PDF «no contrastable�
 citas se validan como literales y no como aviso. El OCR mete erratas en tablas y numeraciones
 (`1.3.4,1.3.`), así que se cita texto corrido, nunca una fila de tabla.
 
+### El caché de fuentes también caduca: una cita literal que falla puede ser caché viejo
+
+`data/cache_fuentes/<clave>.txt` guarda la página tal como estaba el día que se bajó, y el
+normograma **edita sus notas de jurisprudencia después**. En el refresh de retención por compras
+(4-11-2026) tres citas del DUR salieron `CITA_NO_LITERAL` mientras el archivo local descargado en
+la misma corrida sí las contenía: el caché era del 29-10 y no traía ni el bloque «Legislación
+Anterior» con la base de 27 UVT ni la nota «LEVANTADA la suspensión provisional mediante Auto de
+02/06/2026». Borrar el `.txt` de esa URL y volver a correr `citas.py --verificar` las dejó en
+`CITA_LITERAL` sin tocar la redacción. Antes de reescribir una cita que falla, comparar la fecha
+del caché con la del cambio que se está citando.
+
 ### La capa semántica necesita `veredicto: "VERDE"` y `resumen` en el JSON
 
 `pipeline.py` no deduce el veredicto de las afirmaciones: lee `veredicto` y `resumen` de la
