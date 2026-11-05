@@ -69,7 +69,7 @@ es tan grave como un dato falso.
 |---|---|---|---|
 | **Salario mínimo mensual (SMLMV)** | **$1.750.905** | **Decreto 159 del 19 de febrero de 2026** (transitorio) | 2026-10-22 |
 | **Auxilio de transporte** | **$249.095** | Decreto 1470 del 29 de diciembre de 2025 | 2026-10-22 |
-| Jornada ordinaria máxima | **42 horas semanales** | Ley 2466 de 2025 (art. 3, que modifica el art. 161 del CST) | 2026-10-22 |
+| Jornada ordinaria máxima | **42 horas semanales** (8 horas diarias) | artículo 161 del CST, modificado por el **artículo 11** de la Ley 2466 de 2025 (que a su vez recogió la reducción gradual del art. 3 de la Ley 2101 de 2021) | 2026-11-05 |
 | **Trabajo nocturno** | De **7:00 p. m. a 6:00 a. m.** | Ley 2466 de 2025 (art. 10, que modifica el art. 160 del CST) | 2026-10-22 |
 | **Recargo nocturno** | **35 %** sobre el valor del trabajo diurno | CST, art. 168 (num. 1) | 2026-10-22 |
 | **Recargo extra diurno** | **25 %** | CST, art. 168 (num. 2) | 2026-10-22 |

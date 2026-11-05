@@ -1276,3 +1276,33 @@ si la página necesita refresco, lo trae la Cola 0 por su CTR.
 **Temporada**: `temporada.py` exigía `["cierre contable", "estados financieros"]` para noviembre, así
 que el post 22040 (que cubre el tema) no contaba y el plan emitía un CREAR. Con una clave decisiva
 basta; al agregar familias de temas, la clave debe ser una que el título de un artículo real llevaría.
+
+---
+
+## 22. Tres cosas que el refresh de la jornada de 42 horas dejó (5-11-2026)
+
+### `cerrar_draft.py` ya no inyecta el bloque related: lo escribe el productor
+
+El script solo agrega el `faq_schema_jsonld`; la parte que inyectaba el bloque `.related` está
+desactivada (`ya_tiene_related` / `ya_tiene_cierre` se calculan y no se usan). Si el productor espera
+que «el remate» aparezca solo, el QA cae en el importante «no hay bloque de enlaces relacionados al
+cierre». El bloque se escribe **dentro del HTML**, antes de «Fuentes oficiales», con el encabezado
+«También puede interesarle» y enlaces reales del clúster.
+
+### La jornada de 42 horas no se cita solo con la Ley 2101 de 2021
+
+El artículo 161 del CST fue reescrito **dos veces**: por el art. 2 de la Ley 2101 de 2021 y por el
+**art. 11 de la Ley 2466 de 2025**, que es el texto vigente («ocho (8) horas al día … y una jornada
+máxima de cuarenta y dos (42) horas a la semana», con remisión al art. 3 de la Ley 2101 sobre la
+aplicación gradual). Un artículo que atribuye todo el cambio a la Ley 2101 está citando la norma que
+ya fue modificada; la 2101 aporta el cronograma (art. 3), la no reducción salarial (art. 4) y la
+exoneración de la jornada familiar (art. 6). `data/regulatory-facts.md` traía el artículo equivocado
+(decía art. 3) y se corrigió.
+
+### El divisor de horas del mes no es el mismo número que las horas efectivas
+
+Con 42 horas semanales, el mes **se liquida con 210 horas** (42 ÷ 6 × 30, la fórmula del Ministerio
+del Trabajo, Circular Externa 101 de 2025) y un empleado de tiempo completo **trabaja unas 182 horas
+efectivas** (42 × 52 ÷ 12). Las dos cifras son correctas y responden a preguntas distintas; el artículo
+las separa explícitamente porque las consultas que traen la masa de impresiones («cuántas horas se
+trabajan al mes») se responden con la tabla, no con prosa.
