@@ -694,6 +694,20 @@ revisa nombres **y contenido**, y corta el commit si encuentra algo.
 
 ## 12. Reglas que un incidente dejó
 
+### Una novedad que el matcher empareja por una sola palabra del título se queda sin tarea
+
+El emparejamiento novedad → artículo existente busca palabras del título, y una basta para errar el
+destino: la Resolución DIAN 000034 de 2026 («inventario … y declaración de importación de mercancías
+que ingresaron como auxilio») cayó en `/como-hacer-un-inventario/` (post 427, inventario de pyme de
+2015, 347 palabras). Producción hizo lo correcto —la bloqueó por destino equivocado— y la novedad de
+peso 10 con plazo al 31-12-2026 quedó **sin tarea servible**: la tarea bloqueada se marca
+`ya_producida`, el digest deja de servirla y `pendientes_humano` no la recoge.
+
+Al cerrar la Estación 2, comprobar que toda novedad de peso ≥9 conserva una tarea utilizable. Si su
+destino era equivocado, la salida es un **CREAR del tema real** (o dejarlo anotado en
+`tareas_bloqueadas.json` y avisar a #ie-col para decisión humana), nunca borrar el bloqueo para que
+vuelva a apuntar al post equivocado.
+
 ### La compuerta de canibalización marca hermanos de tema: se diferencia el H1, no se abandona la tarea
 
 `canibalizacion.py` puntúa intención y título, y confunde un refresco legítimo con un artículo vecino del
@@ -902,6 +916,26 @@ aunque la densidad ya esté en 0,5 %. Rank Math lo recalcula con JavaScript al a
 lectura inmediata no refleja el cambio. Se reporta el número real y **no** se toca
 `updateSeoScore`.
 
+### El reclamo se puede perder a mitad de corrida: verificar de nuevo antes de escribir
+
+El 4-11-2026 `reclamar.py --ver` respondió RECLAMADA sobre `col-perf-salario-minimo-en-colombia-2026`
+y, minutos después, otro proceso (`ie-cri:<pid>`) había tomado la misma tarea y escrito
+`data/drafts/<task>.json` con otro artículo —el productor recuperó el archivo y reusó el `task_id`—.
+La corrida ya tenía dos tandas escritas en ese archivo y hubo que descartarlas.
+
+Regla: además del reclamo inicial, **volver a preguntar `reclamar.py --ver <task_id>` justo antes de
+`qa.py`** y desconfiar si el borrador no coincide con lo último que se escribió (comparar el tamaño
+o el `h1` con lo propio). Si el archivo cambió de dueño, se suelta la tarea **sin borrar ni
+sobrescribir el borrador del otro** y se toma la siguiente del digest. `reclamar.py` no es un lock
+atómico: dos procesos pueden creer que la tarea es suya.
+
+**Pero el aviso de «OCUPADA» también es falso positivo contra tu propio reclamo.** El archivo guarda
+`"por": "<hostname>:<pid>"` con el pid de la invocación de `reclamar.py`, que muere al terminar: la
+segunda consulta —la obligatoria antes de `qa.py`— siempre ve un pid inexistente y responde OCUPADA.
+Antes de abandonar una tarea por eso, mirar `data/reclamos/<task_id>.json`: si la hora del reclamo es
+la de tu propia llamada y ese pid ya no existe (`ps -p <pid>`), la tarea es tuya y sigues. Abandonarla
+ahí cuesta la corrida entera, porque la tarea queda reclamada seis horas.
+
 ### El slug `-revision` del borrador apaga el desempate por tráfico del gate
 
 `canibalizacion.py` resuelve el empate entre «otro post se parece más al título» y «el destino es
@@ -917,6 +951,34 @@ El veredicto depende del par H1 + keyword. Un pre-check con la keyword de la tar
 («topes para declarar renta personas naturales») dio ACTUALIZAR; con la keyword que de verdad
 lleva el artículo («declaración de renta personas naturales») el puntaje subió de 59 a 66. Se
 valida el par **final**, el que se va a publicar, no un borrador del título.
+
+### El gate no ve la sigla ni el título corto: un CREAR puede repetir un artículo vivo y salir LIBRE
+
+El 5-11-2026, 13 de los 30 CREAR «utilizables» del plan repetían un tema ya publicado, y
+`canibalizacion.py` los puntuó muy por debajo del umbral de 45:
+
+- «Devolución del IVA» contra «Devolución del IVA 2026 en Colombia: Consulta con cédula, fechas
+  de pago y proceso DIAN» → **10 pts**. El Jaccard del título se diluye cuando el título vivo es
+  largo y descriptivo, y la intención no coincide porque el candidato no trae verbo.
+- «Impuesto al valor agregado» contra «IVA en Colombia 2026: Guía completa…» → **0 pts**: el gate
+  no cruza la sigla con su nombre largo.
+
+Esa página es `/devolucion-de-iva` (231351) con **88.862 impresiones y 1.810 clics en 28 días**:
+crearle un vecino es tirar el clúster. Regla al cerrar la Estación 2: para cada CREAR de Cola 3,
+buscar en el catálogo por el **sustantivo** y por la **sigla** (`devolucion`, `iva`, `impuesto al
+valor agregado`) y, si hay página viva del tema, la tarea es ACTUALIZAR ese post. La compuerta
+EST 0 dice LIBRE con el mismo criterio, así que no frena nada: el control es en el plan.
+
+### Los `task_id` de Cola 1 y 3 se reciclan y arrastran bloqueos de novedades viejas
+
+`decidir.py` numera las tareas por posición (`col-cola1-{n}`), así que la tercera novedad de hoy
+lleva el mismo id que la tercera de hace una semana. `tareas_bloqueadas.json` se consulta **por
+`task_id`**, no por la novedad: el 5-11-2026 las tres novedades del radar salieron
+`ya_producida` con `bloqueada_antes` por motivos que pertenecían a «el captcha de Presidencia», al
+PL 477 y a la Resolución 000034 — y la de peso 9 (CGT / salario mínimo 2027) quedó fuera del día
+por eso, no por criterio. Consecuencia: **la lista de bloqueadas solo sirve mientras los ids no se
+reciclen**; antes de anotar o de confiar en un bloqueo, mirar el motivo y comprobar que habla de la
+misma novedad.
 
 ### Toda URL del bloque de fuentes se abre antes de escribirla
 
@@ -1107,3 +1169,59 @@ igual, solo con la demora del caché. Las credenciales van en el `.env`, nunca e
 ```
 https://blog.alegra.com/colombia/<slug>/?v=1     ← el caché no aplica con querystring nueva
 ```
+
+---
+
+## 15. Fuentes legales: qué dominio sí abre desde el VPS
+
+`funcionpublica.gov.co` y `apps.procuraduria.gov.co` **fallan por SSL desde
+el VPS** (URLError). `citas.py` las marca «no se pudo abrir» y la compuerta se queda sin cita literal
+aunque la norma sea correcta. `secretariasenado.gov.co` **sí abre** (verificado el 4-11-2026 con la
+Ley 820 de 2003): es la mejor vía para citar leyes cuando existe allí. Los dominios que sí responden y traen texto limpio:
+
+| Documento | URL que abre |
+|---|---|
+| Decretos y leyes (texto compilado) | `https://cancilleria.gov.co/normograma/compilacion/docs/<tipo>_<numero>_<año>.htm` (sin `www.`) |
+| Estatuto Tributario por artículo | `https://estatuto.co/<numero-de-articulo>` (p. ej. `estatuto.co/114-1`) |
+| Leyes (texto vigente) | `http://secretariasenado.gov.co/senado/basedoc/ley_<numero>_<año>.html` |
+| Decretos de salario mínimo y auxilio | `https://dapre.presidencia.gov.co/normativa/normativa/DECRETO%20<...>.pdf` |
+
+Dos detalles que cuestan una corrida:
+
+- **El PDF del decreto trae los acentos rotos** (`m\355nimo`): una cita literal de ese PDF sale
+  `PDF_NO_CONTRASTABLE`. Cita desde la compilación de la Cancillería, que es HTML limpio, y deja el PDF
+  solo como enlace del bloque de fuentes.
+- **Un fallo judicial se cita por el PDF de la relatoría**, y si el VPS no lo alcanza se copia el texto
+  extraído a `data/cache_fuentes/<clave>.txt` + marca `.pdf`, como con los PDF escaneados de la DIAN.
+- **`dane.gov.co` y `mineducacion.gov.co` dan 403/URLError a `urllib` desde el VPS** (Cloudflare), incluso
+  con User-Agent de navegador. El extractor del navegador **sí** los abre. Ruta que funcionó el 4-11-2026
+  para citar el boletín del IPC y el comunicado del MEN: extraer con el navegador, guardar ese texto en
+  `data/cache_fuentes/<clave>.txt` (clave = `re.sub(r"[^a-zA-Z0-9]+","_",url)[-110:]`, más `.pdf` si es PDF)
+  y recién entonces `citas.py --verificar` valida literal. Sin el caché, la compuerta declara la fuente
+  «no contrastable» aunque la cita sea exacta.
+
+## 16. En una ACTUALIZAR, el borrador lleva la categoría REAL del post vivo
+
+`wp_publish --aplicar` conserva la categoría del post de destino, así que si el borrador declara otra
+(p. ej. `2920` cuando el post vive en `7896`) `verificar.py` cierra con «1 discrepancia» y parece un
+fallo de escritura. No lo es: es un dato del registro. Se lee la categoría con
+`GET /wp/v2/posts/<id>?context=edit` y se escribe **esa** en el borrador antes de verificar.
+
+## 17. La masa de impresiones de una calculadora no se arregla con prosa
+
+El artículo de salario mínimo acumulaba 12.928 impresiones con 5 clics porque Google lo mostraba para
+consultas de conversión («135 salarios minimos 2026», «14 salarios minimos», «1.750.905*2») que el texto
+no respondía. Antes de reescribir una página con CTR ridículo, se miran las consultas
+(`gsc.py --top-queries --prefijo <url>`): si son de cálculo, lo que falta es **la tabla y la fórmula**,
+no más párrafos. La tabla se genera con un script y se pegan los valores calculados, nunca de memoria.
+
+La misma lectura sirve para el IPC: las consultas que traen la masa son «cómo va el ipc 2026» y
+«acumulado ipc 2026», o sea **el dato corriente del año**, no la explicación de qué es el índice. Un
+artículo anual que solo publica el cierre del año anterior deja esas consultas sin responder.
+
+## 18. El semáforo que queda en `estado.json` sale del borrador, no del QA
+
+El 4-11-2026 el registro guardó `"semaforo": "verde"` para una pieza que el QA había cerrado en
+AMARILLO: `pipeline.py` escribe el `semaforo` que declara el borrador, mientras el informe real vive en
+`data/drafts/<task>_qa.json`. Al reportar, se lee el informe; y si el registro quedó desalineado se
+corrige el campo antes de cerrar, porque es el que consulta la guardia del día siguiente.
