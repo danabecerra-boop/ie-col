@@ -1225,3 +1225,54 @@ El 4-11-2026 el registro guardó `"semaforo": "verde"` para una pieza que el QA 
 AMARILLO: `pipeline.py` escribe el `semaforo` que declara el borrador, mientras el informe real vive en
 `data/drafts/<task>_qa.json`. Al reportar, se lee el informe; y si el registro quedó desalineado se
 corrige el campo antes de cerrar, porque es el que consulta la guardia del día siguiente.
+
+---
+
+## 19. La cita se copia de `citas.py --fuente`, no de otro lector
+
+`web_extract` devuelve texto limpio que no coincide carácter por carácter con el HTML de la fuente: en
+el artículo 772-1 mostró «en el articulo 4 de la Ley 1314» y el texto real de la página dice «en el
+artículo 4o de la Ley 1314 de 2009». Esa cita salió `CITA_NO_LITERAL` y detuvo la corrida, aunque la
+frase existía. La `cita_textual` se copia del bloque que imprime
+`bin/py scripts/citas.py --fuente <URL> --grep "<palabra>"` —el mismo texto contra el que compara
+después el verificador—, nunca de lo que devolvió otro lector ni de memoria.
+
+## 20. Una tarea de temporada puede tener ya su URL viva
+
+`oportunidad.py` emite CREAR cuando el tema del mes «no tiene artículo propio», pero esa búsqueda no
+recorre todo el catálogo: el 5-11-2026 emitió «cierre contable del año» cuando el post 22040
+(`/cierre-contable-fiscal/`, 1.339 palabras visibles, título con año 2025) ya cubría el tema. Antes de
+escribir un CREAR de temporada, buscar el sustantivo del tema en `data/corpus_iecol.json`; si hay URL
+viva, la pieza es un ACTUALIZAR sobre ese post —y el año vencido en el título es la señal de que toca
+refresco, no de que falte un artículo nuevo—.
+
+## 21. La Estación 2 también es una compuerta (lo que se corrigió el 5-11-2026)
+
+Tres defectos del plan salieron el mismo día y los tres se pagaban en la corrida del productor, no
+en la del plan. Quedaron corregidos en `decidir.py` y `temporada.py`:
+
+- **Un bloqueo por `task_id` reciclado mata la novedad de hoy.** `col-cola1-N` se numera por posición:
+  la novedad de peso 9 de MinTrabajo (CGT / concertación del salario mínimo 2027) salió
+  `bloqueada_antes` con el motivo de la Resolución 000034 y el post de inventarios. `_bloqueo_vigente()`
+  ahora exige que el bloqueo comparta al menos dos conceptos con el título de la tarea; si no, la
+  novedad se vuelve a evaluar. Al anotar un bloqueo, guardar también el `titulo`.
+- **`radar_latest.json` es la última pasada, no el día.** Una novedad conservada a las 05:05 desaparece
+  del archivo a las 08:00 si esa pasada no encontró nada nuevo, y el plan corre después. `decidir.py`
+  completa las novedades conservadas del día desde `radar_history.jsonl` (dedupe por título).
+- **Una novedad que el radar descartó no puede volver como URGENTE.** La Resolución 001409 (horario de
+  la seccional Montería, acto interno de personal) entraba con peso 10 y apuntaba al artículo de jornada
+  laboral de 42 horas por compartir la palabra «jornada». Se descartan las que traen
+  `conservada: false` o `motivo_descarte`.
+
+Y la compuerta de propiedad que faltaba en el plan: `canibalizacion.py` no cruza la sigla con su nombre
+largo («Impuesto al valor agregado» contra «IVA en Colombia 2026» dio **0 puntos**) ni ve el título vivo
+largo y descriptivo («Devolución del IVA» contra «Devolución del IVA 2026 en Colombia: consulta con
+cédula…» dio **10**). `decidir.py` marca esos CREAR con `dueno_vivo` cuando la frase nuclear de la
+keyword ya vive en el título o el slug de un post publicado. Es heurística: solo frases de dos palabras
+o más (un sustantivo suelto descarta huecos reales) y las siglas van en `_SIGLAS`. El dueño nombrado en
+la razón puede ser un post del clúster y no la guía principal: lo que vale es que no se cree el vecino;
+si la página necesita refresco, lo trae la Cola 0 por su CTR.
+
+**Temporada**: `temporada.py` exigía `["cierre contable", "estados financieros"]` para noviembre, así
+que el post 22040 (que cubre el tema) no contaba y el plan emitía un CREAR. Con una clave decisiva
+basta; al agregar familias de temas, la clave debe ser una que el título de un artículo real llevaría.

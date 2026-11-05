@@ -90,7 +90,10 @@ TEMPORADA = {
     ],
     11: [
         {"tema": "IVA", "claves": ["iva"]},
-        {"tema": "cierre contable del año", "claves": ["cierre contable", "estados financieros"]},
+        # «cierre contable» solo: exigir además «estados financieros» dejaba fuera el post 22040
+        # («Cierre contable 2025 en Colombia: guía práctica») aunque el tema sí está cubierto —
+        # y el plan emitía un CREAR para una familia que ya tenía dueño (05-11-2026).
+        {"tema": "cierre contable del año", "claves": ["cierre contable"]},
         {"tema": "preparación de información exógena", "claves": ["exogena"]},
         {"tema": "RUB", "claves": ["registro unico de beneficiarios", "rub"]},
     ],

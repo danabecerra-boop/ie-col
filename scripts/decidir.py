@@ -292,6 +292,35 @@ def cola1_normativa(posts):
         print(f"  ⚠ radar_latest.json ilegible: {e}")
         return []
 
+    # `radar_latest.json` es la ÚLTIMA pasada, no el día. El radar corre cada hora: una
+    # novedad conservada a las 05:05 desaparece del archivo a las 08:00 si esa pasada no
+    # encontró nada nuevo, y el plan de la mañana (que corre después) ya no la ve. El
+    # 05-11-2026 la novedad de peso 9 (CGT / concertación del salario mínimo 2027) se quedó
+    # sin tarea por eso. Se completan las novedades conservadas de hoy desde el histórico,
+    # deduplicando por título.
+    _hoy = datetime.now().date().isoformat()
+    _vistos = {str(n.get("titulo") or "").strip().lower() for n in (d.get("novedades") or [])}
+    try:
+        for _linea in open(os.path.join(HOME, "data", "radar_history.jsonl"), encoding="utf-8"):
+            _linea = _linea.strip()
+            if not _linea:
+                continue
+            try:
+                _r = json.loads(_linea)
+            except ValueError:
+                continue
+            if not str(_r.get("corrida") or "").startswith(_hoy):
+                continue
+            for _n in (_r.get("novedades") or []):
+                if not _n.get("conservada"):
+                    continue
+                _k = str(_n.get("titulo") or "").strip().lower()
+                if _k and _k not in _vistos:
+                    _vistos.add(_k)
+                    d.setdefault("novedades", []).append(_n)
+    except OSError:
+        pass
+
     slugs = {p.get("slug"): p for p in posts if p.get("slug")}
     tareas = []
     for n in (d.get("novedades") or []):
@@ -316,6 +345,13 @@ def cola1_normativa(posts):
             if peso < 5:
                 continue
         elif peso < 6:
+            continue
+        # El radar ya la descartó: `conservada: false` es su veredicto, con motivo escrito.
+        # Si el plan la vuelve a tomar, el digest encabeza con un URGENTE que no es noticia
+        # editorial — el 05-11-2026 la Resolución 001409 (horario de la seccional Montería,
+        # acto interno de personal) entró como URGENTE peso 10 y apuntaba a un artículo de
+        # jornada laboral de 42 horas solo por compartir la palabra «jornada».
+        if n.get("conservada") is False or str(n.get("motivo_descarte") or "").strip():
             continue
         titulo = str(n.get("titulo") or "").strip()
         if not titulo:
@@ -1110,23 +1146,134 @@ def decidir():
         # a entrar al digest todos los días y el productor quema una corrida entera
         # redescubriendo lo mismo: el 28-10-2026 col-pareto-021 (canibalización con el post
         # 23227) apareció, se reclamó y se bloqueó otra vez, gastando ~20 llamadas al modelo.
-        _bloqueadas = set()
+        _bk_all = {}
         try:
-            _bk = json.load(open(os.path.join(HOME, "data", "tareas_bloqueadas.json"),
-                                 encoding="utf-8"))
-            _bloqueadas = set((_bk.get("tareas") or {}).keys())
+            _bk_all = json.load(open(os.path.join(HOME, "data", "tareas_bloqueadas.json"),
+                                     encoding="utf-8")) or {}
         except (OSError, ValueError):
             pass
         _descartadas = 0
+        # --- Dueño vivo por keyword (lo que el gate de intención no ve) -------------------
+        # `canibalizacion.evaluar` puntúa intención y título, y con un título vivo largo y
+        # descriptivo el Jaccard se diluye; con una sigla, ni cruza. Medido el 05-11-2026:
+        # «Devolución del IVA» contra «Devolución del IVA 2026 en Colombia: consulta con
+        # cédula…» dio 10 puntos e «Impuesto al valor agregado» contra «IVA en Colombia
+        # 2026: guía completa» dio 0 — las dos apuntaban a páginas vivas con tráfico
+        # (/devolucion-de-iva: 88.862 impresiones y 1.810 clics en 28 días).
+        # Regla: si la frase nuclear de la keyword ya vive en el título o el slug de un post
+        # publicado, la tarea no es CREAR. Si esa página necesita refresco, lo trae la Cola 0
+        # por su CTR medido; no se le inventa un vecino.
+        _STOP = {"de", "del", "la", "el", "los", "las", "en", "para", "por", "con", "y",
+                 "un", "una", "que", "como", "al", "se", "su", "sus", "lo", "a"}
+        # Sigla ↔ nombre largo: el gate nunca cruza las dos formas.
+        _SIGLAS = {"impuesto valor agregado": "iva",
+                   "impuesto sobre valor agregado": "iva",
+                   "retencion fuente": "retefuente",
+                   "registro unico tributario": "rut"}
+
+        def _plano(x):
+            x = str(x or "").translate(
+                str.maketrans("áéíóúüñÁÉÍÓÚÜÑ", "aeiouunAEIOUUN")).lower()
+            return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", x)).strip()
+
+        def _nucleo(x):
+            return " ".join(w for w in _plano(x).split()
+                            if w not in _STOP and not re.fullmatch(r"20\d\d", w))
+
+        def _toks(x):
+            return _nucleo(x).split()
+
+        def _igual(a, b):
+            """Misma palabra por prefijo: «retencion»/«retenciones», «consultar»/«consulta»."""
+            n = max(5, min(len(a), len(b)) - 2)
+            return a[:n] == b[:n]
+
+        def _contiene(tx, kw):
+            """¿La frase kw aparece, en orden, dentro de tx? (comparando por prefijo)"""
+            if not kw or not tx:
+                return False
+            k = len(kw)
+            for i in range(len(tx) - k + 1):
+                if all(_igual(kw[j], tx[i + j]) for j in range(k)):
+                    return True
+            return False
+
+        def _impresiones(slug):
+            for _u, _d in (metricas_gsc or {}).items():
+                if str(_u).rstrip("/").endswith("/" + str(slug)):
+                    return (_d or {}).get("impresiones") or 0
+            return 0
+
+        def _dueno_vivo(t):
+            kw = _toks(t.get("keyword_principal") or t.get("titulo") or "")
+            if not kw:
+                return None
+            sigla = _SIGLAS.get(" ".join(kw))
+            if sigla:
+                # La sigla identifica el tema en el slug. Manda la que la lleva en la cabeza
+                # («iva-en-colombia-2026» antes que «devolucion-de-iva» o «iva-a-compras…»);
+                # entre iguales, la que más impresiona es la guía del clúster.
+                _cand = [_p for _p in posts
+                         if sigla in (_p.get("slug") or "").lower().split("-")]
+                _cab = [_p for _p in _cand
+                        if (_p.get("slug") or "").lower().split("-")[0] == sigla]
+                return max(_cab or _cand, key=lambda p: _impresiones(p.get("slug")),
+                           default=None)
+            # Solo frases de dos palabras o más: un sustantivo suelto («liquidación»,
+            # «devolución») aparece de paso en cualquier artículo y descartaría huecos reales.
+            if len(kw) < 2 or len(" ".join(kw)) < 9:
+                return None
+            _cand = []
+            for _p in posts:
+                _tx = _toks(f"{_p.get('titulo') or (_p.get('title') or {}).get('rendered') or ''} "
+                            f"{_p.get('slug') or ''}")
+                if _contiene(_tx, kw):
+                    _cand.append(_p)
+            # Entre varios que contienen la frase, el que más impresiona es el dueño del tema.
+            return max(_cand, key=lambda p: _impresiones(p.get("slug")), default=None)
+
+        def _bloqueo_vigente(_t):
+            """El bloqueo solo vale si habla de ESTA novedad.
+
+            `decidir.py` numera las tareas por posición (col-cola1-N), así que el bloqueo de
+            una novedad vieja cae sobre una de hoy: el 05-11-2026 la novedad de peso 9 de
+            MinTrabajo (CGT / concertación del salario mínimo 2027) salió `bloqueada_antes`
+            por un motivo que hablaba de la Resolución DIAN 000034 y del post de inventarios.
+            Se compara el bloqueo contra el título: si no comparte al menos dos conceptos, no
+            aplica y la novedad se vuelve a evaluar.
+            """
+            e = _bk_all.get(str(_t.get("task_id")))
+            if not e:
+                return None
+            if _t.get("origen") != "radar":
+                return e
+            _a = _toks(_t.get("titulo") or "")
+            _b = _toks(f"{e.get('titulo') or ''} {e.get('motivo') or ''}")
+            _n = sum(1 for x in set(_a) for y in set(_b) if _igual(x, y))
+            return e if _n >= 2 else None
+
         for _t in tareas:
             if _t.get("ya_producida"):
                 continue
             # Lo que ya está bloqueado no se vuelve a servir, sea CREAR o ACTUALIZAR.
-            if str(_t.get("task_id")) in _bloqueadas:
+            if _bloqueo_vigente(_t) is not None:
                 _t["ya_producida"] = True
                 _t["bloqueada_antes"] = True
                 continue
             if str(_t.get("accion", "")).upper() != "CREAR":
+                continue
+            _dueno = _dueno_vivo(_t)
+            if _dueno:
+                _t["ya_producida"] = True
+                _t["dueno_vivo"] = {"id": _dueno.get("id"), "slug": _dueno.get("slug")}
+                _tit_dueno = (_dueno.get("titulo")
+                              or (_dueno.get("title") or {}).get("rendered")
+                              or _dueno.get("slug"))
+                _t["razones"] = list(_t.get("razones") or []) + [
+                    f"DESCARTADA: el tema ya tiene dueño vivo — «{_tit_dueno}» "
+                    f"(/{_dueno.get('slug')}/). No se crea un vecino; el refresco, si hace "
+                    f"falta, lo pide la cola de performance por su CTR."]
+                _descartadas += 1
                 continue
             _v = _canib.evaluar(_t.get("titulo") or _t.get("keyword_principal") or "",
                                 _t.get("keyword_principal") or "",
