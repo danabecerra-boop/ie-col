@@ -1164,7 +1164,11 @@ def decidir():
         # publicado, la tarea no es CREAR. Si esa página necesita refresco, lo trae la Cola 0
         # por su CTR medido; no se le inventa un vecino.
         _STOP = {"de", "del", "la", "el", "los", "las", "en", "para", "por", "con", "y",
-                 "un", "una", "que", "como", "al", "se", "su", "sus", "lo", "a"}
+                 "un", "una", "que", "como", "al", "se", "su", "sus", "lo", "a",
+                 # El verbo copulativo no es tema: «QUE SON los parafiscales», «AIU QUE ES».
+                 # Sin esto la keyword quedaba con dos tokens y no entraba al caso de una
+                 # sola palabra del dueño por sustantivo (medido el 06-11-2026).
+                 "son", "es", "ser", "esta", "estan", "hay"}
         # Sigla ↔ nombre largo: el gate nunca cruza las dos formas.
         _SIGLAS = {"impuesto valor agregado": "iva",
                    "impuesto sobre valor agregado": "iva",
@@ -1204,6 +1208,76 @@ def decidir():
                     return (_d or {}).get("impresiones") or 0
             return 0
 
+        # Modificadores de consulta y de cantidad («base», «topes», «consultar», «verificar»,
+        # «mes», país): acompañan a cualquier keyword y no identifican el tema.
+        _MODS = {"base", "bases", "tope", "topes", "monto", "montos", "valor", "valores",
+                 "tabla", "tablas", "guia", "consultar", "consulta", "consultas",
+                 "verificar", "calcular", "calculo", "tiempo", "cuando", "cuanto",
+                 "cuanta", "cuantos", "cuantas", "pasos", "requisitos", "mes", "anual",
+                 "mensual", "actualizado", "colombia",
+                 # Sustantivos de cantidad: «tasa de desempleo» es desempleo, «incremento del
+                 # ipc» es el IPC. Sin esto el token acompaña y el tema se pierde (06-11-2026).
+                 "tasa", "tasas", "incremento", "incrementos", "variacion",
+                 # Ruido de dominio en las consultas: «debolucion del iva .COM», «WWW …».
+                 "com", "www", "net", "org"}
+
+        def _parecido(a, b):
+            """Typos y variantes de consulta: «debolucion» por «devolucion»."""
+            if len(a) < 6 or len(b) < 6:
+                return False
+            import difflib
+            return difflib.SequenceMatcher(None, a, b).ratio() >= 0.85
+
+        def _misma(a, b):
+            """Misma palabra de verdad: igual, plural, o typo de una letra.
+
+            `_igual` compara por prefijo y sirve para frases, pero en el sustantivo confunde
+            «responsabilidad» con «responsable» (y mandaba «responsabilidad 49» a
+            /responsable-de-iva/ en vez del post de códigos del RUT, medido el 06-11-2026).
+            """
+            if a == b:
+                return True
+            for x, y in ((a, b), (b, a)):
+                if (x == y + "s" or x == y + "es") and len(x) - len(y) <= 2:
+                    return True
+            return abs(len(a) - len(b)) <= 1 and _parecido(a, b)
+
+        def _dueno_sustantivo(toks_):
+            """Dueño por el SUSTANTIVO del tema, no por la frase contigua.
+
+            El gate compara frases y se le escapan las variantes de consulta. Medido el
+            06-11-2026: los 9 CREAR que quedaban «utilizables» eran variantes de páginas vivas
+            (/devolucion-de-iva 97.824 impresiones, /todo-sobre-el-iva 30.605,
+            /aportes-parafiscales 14.345, /ipc-2026-colombia 16.316,
+            /conoce-los-nuevos-codigos-de-responsabilidades-dispuestos-en-el-rut 19.607):
+            «debolucion del iva .com», «consultar el iva», «que son los parafiscales»,
+            «incremento del ipc para el 2026», «tasa de desempleo», «aiu que es».
+
+            Un post solo es dueño si cubre TODOS los tokens con carga. Con uno suelto,
+            «liquidación» o «topes» caerían en cualquier artículo y se descartarían huecos reales.
+            Los códigos numéricos («responsabilidad 49») no identifican el tema por sí solos.
+            """
+            carga = [w for w in toks_
+                     if w not in _MODS and not re.fullmatch(r"\d{1,4}", w)]
+            if not carga:
+                return None
+            _mej = []
+            for _p in posts:
+                _slug = (_p.get("slug") or "").lower()
+                _segs = [x for x in _slug.split("-") if x]
+                _tx = _toks(f"{_p.get('titulo') or (_p.get('title') or {}).get('rendered') or ''} "
+                            f"{_p.get('slug') or ''}")
+                _cubre = 0
+                for _w in carga:
+                    if (any(_misma(_w, _z) for _z in _tx)
+                            or any(_misma(_w, _z) for _z in _segs)):
+                        _cubre += 1
+                if _cubre == len(carga):
+                    _mej.append((_impresiones(_p.get("slug")), _p))
+            if not _mej:
+                return None
+            return max(_mej, key=lambda m: m[0])[1]
+
         def _dueno_vivo(t):
             kw = _toks(t.get("keyword_principal") or t.get("titulo") or "")
             if not kw:
@@ -1232,22 +1306,11 @@ def decidir():
                     if _contiene(_tx, _lt) or kw[0] in (_p.get("slug") or "").lower().split("-"):
                         _cand.append(_p)
                 return max(_cand, key=lambda p: _impresiones(p.get("slug")), default=None)
-            # Solo frases de dos palabras o más: un sustantivo suelto («liquidación»,
-            # «devolución») aparece de paso en cualquier artículo y descartaría huecos reales.
+            # Un sustantivo suelto («parafiscales», «desempleo», «aiu») no basta para comparar
+            # frases, pero sí para preguntar si ya hay un post del tema: lo resuelve
+            # _dueno_sustantivo, que exige que UN post cubra todos los tokens con carga.
             if len(kw) < 2 or len(" ".join(kw)) < 9:
-                return None
-            # Modificadores de consulta y de cantidad («base», «topes», «consultar»,
-            # «verificar», «mes», país): acompañan a cualquier keyword y no identifican el
-            # tema. Si los tokens CON CARGA (dos o más) ya viven en el título o el slug de un
-            # post publicado, ese post es el dueño aunque el orden no coincida: «base
-            # retención compras» contra «Retención en la fuente por compras 2026» (229236) y
-            # «consulta devolución del iva» contra «Devolución del IVA … Consulta con cédula»
-            # (231351) daban LIBRE/REVISAR con la comparación de frase contigua.
-            _MODS = {"base", "bases", "tope", "topes", "monto", "montos", "valor", "valores",
-                     "tabla", "tablas", "guia", "consultar", "consulta", "consultas",
-                     "verificar", "calcular", "calculo", "tiempo", "cuando", "cuanto",
-                     "cuanta", "cuantos", "cuantas", "pasos", "requisitos", "mes", "anual",
-                     "mensual", "actualizado", "colombia"}
+                return _dueno_sustantivo(kw)
             _carga = [w for w in kw if w not in _MODS]
             if len(_carga) >= 2:
                 # Guarda del artículo anual: «salario mínimo 2027», «UVT 2027» y sus hermanos
@@ -1289,7 +1352,8 @@ def decidir():
                 if _contiene(_tx, kw) or _contiene(_tx, _cab):
                     _cand.append(_p)
             # Entre varios que contienen la frase, el que más impresiona es el dueño del tema.
-            return max(_cand, key=lambda p: _impresiones(p.get("slug")), default=None)
+            return (max(_cand, key=lambda p: _impresiones(p.get("slug")), default=None)
+                    or _dueno_sustantivo(kw))
 
         def _bloqueo_vigente(_t):
             """El bloqueo solo vale si habla de ESTA novedad.
