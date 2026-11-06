@@ -1376,3 +1376,27 @@ Tres detalles que hicieron falta y no son obvios:
 
 Al cambiar este gate, comprobar que el número de utilizables se mueve **solo** por los casos buscados:
 la corrida del 06-11 pasó de 9 a 0 y ninguna otra tarea cambió de estado.
+
+---
+
+## 24. Cierre de fuentes: el `_hechos.json` viejo no prueba nada (6-11-2026)
+
+Los `data/drafts/*_hechos.json` son una **foto** del día en que se corrió `hechos.py`, y las piezas
+nuevas ni siquiera lo tienen (el cierre miraba nueve archivos de entre el 30-10 y el 4-11 y se
+declaraba al día mientras había cuatro artículos publicados después sin revisar). Un cierre honesto
+**re-corre `hechos.py --task <borrador>`** sobre todo borrador más nuevo que el último cierre —seis
+en la pasada del 06-11, 153 afirmaciones, todas VERDE— y no se limita a leer el JSON guardado.
+
+La otra mitad del trabajo es mirar el **sitio vivo**, no los borradores: se baja `?context=edit` de
+cada `wp_post_id` de `estado.json` y se buscan los patrones de `_no_publicable.md` (Formato 1220,
+«$500.000» como si fuera la devolución del IVA, «quedó en firme», tabla de UVT 2020-2024, siglas de
+otros países). 27 posts, 0 hallazgos en la pasada del 06-11: los contextos que aparecen —«ronda los
+$100.000 por ciclo», «los hasta $500.000 de Renta Ciudadana», «no escribas que quedó en firme»— son
+justamente las formas permitidas. Se reporta el resultado aunque sea «nada afectado»: es la prueba
+de que la lista negra se cumple.
+
+**Cuidado al consolidar citas que traen una cifra vieja.** La Circular Externa 101 de 2025 del
+MinTrabajo divide entre **230** horas porque su ejemplo es de la etapa de 46 h; al copiarla en
+`regulatory-facts.md` para documentar el divisor de 210, ese «230» queda en el corpus y `hechos.py`
+lo daría por respaldado. Se acompaña siempre de la fila que fija el valor vigente (210 divisor · 182
+efectivas) y de una línea en el checklist de §7.
