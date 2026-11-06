@@ -170,6 +170,52 @@ https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=72173
 - Fuente: https://www.ugpp.gov.co/parafiscales/esquema-presuncion-de-costos/ y
   https://normativa.colpensiones.gov.co/compilacion/docs/decreto_0379_2026.htm
 
+### 2.3 Jornada de 42 horas: divisor del mes y horas efectivas
+
+Dos cifras que se confunden y responden a preguntas distintas; no se usan como sinónimos.
+
+| Dato | Valor | Cómo se obtiene | Fuente |
+|---|---|---|---|
+| **Divisor para liquidar el valor de la hora** | **210 horas al mes** | jornada semanal ÷ 6 días × 30 días (42 ÷ 6 × 30) | Ministerio del Trabajo, Circular Externa 101 de 2025 |
+| **Horas efectivamente trabajadas al mes** | **≈ 182 horas** | jornada semanal × 52 semanas ÷ 12 meses (42 × 52 ÷ 12) | cálculo propio sobre la jornada del artículo 161 del CST |
+| Horas ordinarias al día | **7 horas** | 42 ÷ 6 | artículo 161 del CST, modificado por el art. 11 de la Ley 2466 de 2025 |
+
+Cita textual de la Circular Externa 101 de 2025 —el ejemplo está escrito para la etapa de 46 horas
+(230 = 46 ÷ 6 × 30) y la fórmula es la misma que se aplica a la jornada vigente—:
+«Por tanto, para cálculo valor hora se toma el valor del salario devengado por el trabajador y se
+divide entre 230 horas al mes, obteniendo como resultado el valor hora del trabajador según cada
+caso particular y concreto.»
+
+Fuente: https://cancilleria.gov.co/normograma/compilacion/docs/circular_mintra_0101_2025.htm
+
+> Con la jornada de 42 horas el divisor es **210**. Quien siga dividiendo entre 220, 230 o 240
+> liquida la hora por debajo de su valor real. La pregunta «cuántas horas se trabajan al mes» se
+> responde con las **182 efectivas**; la pregunta «en cuánto se divide el salario» se responde con
+> **210**. Mezclarlas produce una tabla de nómina mal liquidada.
+
+### 2.4 Calendario legal del salario mínimo (aplica cada año)
+
+| Hito | Fecha | Norma |
+|---|---|---|
+| La Comisión de Concertación debe decidir | **a más tardar el 15 de diciembre** | Ley 278 de 1996, artículo 8, parágrafo |
+| Salvedades por escrito de quien no concerta | dentro de las **48 horas** siguientes, y respuesta en otras **48 horas** | Ley 278 de 1996, artículo 8, parágrafo |
+| Nueva reunión para buscar consenso | antes del **30 de diciembre** | Ley 278 de 1996, artículo 8, parágrafo |
+| Si no hay concertación, el Gobierno fija el salario por decreto | **a más tardar el 30 de diciembre** | Ley 278 de 1996, artículo 8 |
+
+Parámetros que la ley obliga a tener en cuenta cuando decide el Gobierno: meta de inflación del año
+siguiente fijada por la Junta del Banco de la República, productividad acordada por el comité
+tripartito, contribución de los salarios al ingreso nacional, incremento del PIB e IPC.
+
+Cita textual: «Cuando definitivamente no se logre el consenso en la fijación del salario mínimo,
+para el año inmediatamente siguiente, a más tardar el treinta (30) de diciembre de cada año, el
+Gobierno lo determinará teniendo en cuenta como parámetros la meta de inflación del siguiente año
+fijada por la Junta del Banco de la República y la productividad acordada por el comité tripartito
+de productividad que coordina el Ministerio de Trabajo y Seguridad Social; además, la contribución
+de los salarios al ingreso nacional, el incremento del producto interno bruto (PIB) y el índice de
+precios al consumidor (IPC).»
+
+Fuente: http://secretariasenado.gov.co/senado/basedoc/ley_0278_1996.html
+
 ---
 
 ## 3. Facturación electrónica
@@ -182,6 +228,10 @@ https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=72173
 | Numeración | Se autoriza por resolución y por rango; el prefijo y el rango son propios de cada contribuyente | Resolución DIAN de numeración vigente |
 | Notas crédito y débito | Se emiten referenciando la factura que modifican | Estatuto Tributario, art. 616-1 |
 | Calendario de implementación | Se consulta **por resolución y por fecha**, no de memoria: la DIAN ha fijado fechas por grupos sucesivos | Resoluciones DIAN de implementación |
+| **CUFE** (Código Único de Factura Electrónica) | Identificador único de la factura electrónica de venta con validación previa; es un valor alfanumérico obtenido con los datos del documento | Resolución 227 de 2025, num. 8 y art. 1.5.1.5.2.2 (compila la Resolución 165 de 2023) |
+| **CUDE** (Código Único de Documento Electrónico) | Identificador de las notas crédito, notas débito, documento equivalente electrónico y sus notas de ajuste | Resolución 227 de 2025, num. 9 |
+| **Consulta del CUFE** | Se hace en el servicio de consulta de documentos electrónicos de la DIAN, en la opción «Documento», con el CUFE o el UUID | DIAN, nota de prensa del 26-10-2026 y micrositio de facturación electrónica |
+| **QR de la representación gráfica** | Obligatorio; la dirección de internet que lleva dentro es la de la DIAN | Resolución 000165 de 2023 |
 
 > ⚠️ **No se inventan fechas de obligatoriedad.** La DIAN ha fijado habilitaciones por
 > grupos y las ha prorrogado varias veces. Antes de afirmar una fecha se lee la resolución
@@ -218,6 +268,9 @@ Decreto 1625 de 2016. Un artículo que diga un porcentaje distinto a este cuadro
 | **Sanción por corrección** | **10 %** del mayor valor a pagar o del menor saldo a favor, si se corrige después del vencimiento y antes del emplazamiento para corregir | Estatuto Tributario, art. 644 |
 | **Sanción por inexactitud** | **100 %** de la diferencia entre el saldo oficial y el declarado · **200 %** si se omiten activos o se incluyen pasivos inexistentes · **160 %** si viene de abuso en materia tributaria | Estatuto Tributario, art. 648 |
 | **Sanción por no declarar** | **20 %** de las consignaciones o ingresos brutos (renta) · **10 %** (IVA y retención) | Estatuto Tributario, art. 643 |
+| **Tarifa general de renta — personas jurídicas** | **35 %** | artículo 240 del Estatuto Tributario (mod. art. 10 Ley 2277 de 2022) — cita: «La tarifa general del impuesto sobre la renta aplicable a las sociedades nacionales y sus asimiladas, los establecimientos permanentes de entidades del exterior y las personas jurídicas extranjeras con o sin residencia en el pais, obligadas a presentar la declaración anual del impuesto sobre la renta y complementarios, será del treinta y cinco por ciento (35%).» |
+| **Conciliación fiscal** | Obligatoria para quien lleva contabilidad: sistema de control o de conciliaciones entre los marcos técnicos NIIF y el Estatuto. Incumplirla se tiene como **irregularidad en la contabilidad** para efectos sancionatorios | artículo 772-1 del Estatuto Tributario (adicionado por el art. 137 de la Ley 1819 de 2016) — cita: «Sin perjuicio de lo previsto en el artículo 4o de la Ley 1314 de 2009, los contribuyentes obligados a llevar contabilidad deberán llevar un sistema de control o de conciliaciones de las diferencias que surjan entre la aplicación de los nuevos marcos técnicos normativos contables y las disposiciones de este Estatuto.» |
+| **Sanción por libros de contabilidad** | **0,5 %** del mayor valor entre patrimonio líquido e ingresos netos del año anterior, **sin exceder 20.000 UVT** | artículo 655 del Estatuto Tributario — cita: «la sanción por libros de contabilidad será del medio por ciento (0.5%) del mayor valor entre el patrimonio líquido y los ingresos netos del año anterior al de su imposición, sin exceder de 20.000 UVT.» |
 
 ### 4-bis.1 Sanciones de la UGPP (aportes parafiscales, Ley 1607 de 2012 art. 179)
 
@@ -360,6 +413,7 @@ una afirmación normativa. Se usan para **detectar** el tema; la cita va al acto
 - [ ] Los topes en UVT se convirtieron con la UVT de **2026** ($52.374).
 - [ ] Si es plata, dice **pesos colombianos** (nunca RD$, ₡ ni otra moneda).
 - [ ] Si es salario mínimo, **menciono que es transitorio** (Decreto 159 de 2026).
+- [ ] Si es valor de la hora o horas del mes, el divisor es **210** (jornada de 42 h) y las horas efectivas **182**; nunca 220, 230 ni 240.
 - [ ] Si es una reforma en trámite, está escrito como **propuesta**, no como ley.
 - [ ] No hay ninguna tarifa patronal única presentada como "la carga patronal".
 - [ ] La institución es **DIAN** (no SAT, no DGII, no SUNAT, no TRIBU).
