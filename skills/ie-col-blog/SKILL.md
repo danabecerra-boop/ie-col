@@ -1349,3 +1349,30 @@ carga son dos o más, exige que ambos vivan en el título o el slug **ignorando 
 **Regla de cierre:** si el día queda sin ACTUALIZAR, antes de dejar dos CREAR en el digest, buscar el
 sustantivo en `data/corpus_iecol.json` **y** su fila en `data/gsc_por_url.json`. Página viva con
 impresiones = el trabajo es refresco; sin impresiones ni título propio = hueco real.
+
+### El dueño por sustantivo exige que UN post cubra todos los tokens (6-11-2026)
+
+`_dueno_vivo()` ya compara la frase nuclear, pero seguía sirviendo nueve CREAR que eran variantes de
+consulta de páginas vivas: «debolucion del iva .com» (con typo) contra `/devolucion-de-iva` (97.824
+impresiones), «consultar el iva» y «consultar iva 2026» contra la misma, «que son los parafiscales»
+contra `/aportes-parafiscales` (14.345), «incremento del ipc para el 2026» contra `/ipc-2026-colombia`,
+«tasa de desempleo» contra `/desempleo-en-colombia`, «aiu que es», «que son los ingresos» y
+«responsabilidad 49» contra el post de códigos del RUT. Los nueve habrían consumido los dos turnos del
+día creando vecinos de clústeres con tráfico.
+
+El fallback `_dueno_sustantivo()` descarta el CREAR solo si **un mismo post** cubre **todos** los
+tokens con carga (modificadores y códigos numéricos fuera): con uno suelto, «liquidación» o «topes»
+caen en cualquier artículo y se matan huecos reales. Verificado contra un hueco legítimo
+(«nómina electrónica para restaurantes» sigue siendo CREAR porque ningún post cubre los tres tokens).
+
+Tres detalles que hicieron falta y no son obvios:
+- **`son` y `es` faltaban en `_STOP`**, así que «qué son los parafiscales» entraba con dos tokens y
+  nunca llegaba al caso de una sola palabra. Se agregan también `ser`, `esta`, `estan`, `hay`.
+- **La igualdad por prefijo de `_igual` confunde sustantivos distintos**: mandaba «responsabilidad 49»
+  a `/responsable-de-iva/` (47.309 impresiones) en vez del post de códigos del RUT. El fallback usa
+  `_misma` (igual, plural, o typo de una letra) y `_igual` queda para comparar frases.
+- **`.com`/`www` son ruido de consulta**, no tema: van a `_MODS`. Y los tokens de cantidad (`tasa`,
+  `incremento`) también, para que «tasa de desempleo» quede en `desempleo`.
+
+Al cambiar este gate, comprobar que el número de utilizables se mueve **solo** por los casos buscados:
+la corrida del 06-11 pasó de 9 a 0 y ninguna otra tarea cambió de estado.
