@@ -1219,15 +1219,74 @@ def decidir():
                         if (_p.get("slug") or "").lower().split("-")[0] == sigla]
                 return max(_cab or _cand, key=lambda p: _impresiones(p.get("slug")),
                            default=None)
+            # La keyword ES la sigla («retefuente 2026», «consultar iva 2026»): el gate tampoco
+            # cruza al revés. Se busca el nombre largo en el título o la sigla en la cabeza del
+            # slug, y entre iguales manda la que más impresiona.
+            _largos = [k for k, v in _SIGLAS.items() if kw[0] == v]
+            if _largos:
+                _lt = _largos[0].split()
+                _cand = []
+                for _p in posts:
+                    _tx = _toks(f"{_p.get('titulo') or (_p.get('title') or {}).get('rendered') or ''} "
+                                f"{_p.get('slug') or ''}")
+                    if _contiene(_tx, _lt) or kw[0] in (_p.get("slug") or "").lower().split("-"):
+                        _cand.append(_p)
+                return max(_cand, key=lambda p: _impresiones(p.get("slug")), default=None)
             # Solo frases de dos palabras o más: un sustantivo suelto («liquidación»,
             # «devolución») aparece de paso en cualquier artículo y descartaría huecos reales.
             if len(kw) < 2 or len(" ".join(kw)) < 9:
                 return None
+            # Modificadores de consulta y de cantidad («base», «topes», «consultar»,
+            # «verificar», «mes», país): acompañan a cualquier keyword y no identifican el
+            # tema. Si los tokens CON CARGA (dos o más) ya viven en el título o el slug de un
+            # post publicado, ese post es el dueño aunque el orden no coincida: «base
+            # retención compras» contra «Retención en la fuente por compras 2026» (229236) y
+            # «consulta devolución del iva» contra «Devolución del IVA … Consulta con cédula»
+            # (231351) daban LIBRE/REVISAR con la comparación de frase contigua.
+            _MODS = {"base", "bases", "tope", "topes", "monto", "montos", "valor", "valores",
+                     "tabla", "tablas", "guia", "consultar", "consulta", "consultas",
+                     "verificar", "calcular", "calculo", "tiempo", "cuando", "cuanto",
+                     "cuanta", "cuantos", "cuantas", "pasos", "requisitos", "mes", "anual",
+                     "mensual", "actualizado", "colombia"}
+            _carga = [w for w in kw if w not in _MODS]
+            if len(_carga) >= 2:
+                # Guarda del artículo anual: «salario mínimo 2027», «UVT 2027» y sus hermanos
+                # son piezas nuevas cada año aunque el título del año anterior comparta todas
+                # las palabras. Si la keyword trae año y el candidato trae otro, no es el dueño.
+                _anio_kw = re.search(r"\b(20\d\d)\b", str(t.get("keyword_principal") or t.get("titulo") or ""))
+                _anio_kw = _anio_kw.group(1) if _anio_kw else None
+                _mejores = []
+                for _p in posts:
+                    if _anio_kw:
+                        _txt_p = f"{_p.get('titulo') or ''} {_p.get('slug') or ''}"
+                        _anio_p = re.search(r"\b(20\d\d)\b", _txt_p)
+                        if _anio_p and _anio_p.group(1) != _anio_kw:
+                            continue
+                    _tx = _toks(f"{_p.get('titulo') or (_p.get('title') or {}).get('rendered') or ''} "
+                                f"{_p.get('slug') or ''}")
+                    _n = sum(1 for w in _carga if any(_igual(w, z) for z in _tx))
+                    if _n >= 2:
+                        _mejores.append((_n, _impresiones(_p.get("slug")), _p))
+                if _mejores:
+                    return max(_mejores, key=lambda m: (m[0], m[1]))[2]
+            # Se compara la frase nuclear (las dos primeras palabras con carga) además de la
+            # frase completa: el título vivo intercala palabras («devolución del iva 2026 en
+            # colombia: consulta CON cédula…») y la frase entera deja de ser contigua. El
+            # 06-11-2026 eso dejó pasar cinco variantes de «devolución del iva consultar
+            # cédula» contra el post 231351 (88.862 impresiones), que el gate puntuó 34,4 —
+            # por debajo del umbral, o sea que tampoco frenaba en la compuerta.
+            _cab = kw[:2]
             _cand = []
+            _anio_kw2 = re.search(r"\b(20\d\d)\b", str(t.get("keyword_principal") or t.get("titulo") or ""))
+            _anio_kw2 = _anio_kw2.group(1) if _anio_kw2 else None
             for _p in posts:
+                if _anio_kw2:
+                    _anio_p2 = re.search(r"\b(20\d\d)\b", f"{_p.get('titulo') or ''} {_p.get('slug') or ''}")
+                    if _anio_p2 and _anio_p2.group(1) != _anio_kw2:
+                        continue
                 _tx = _toks(f"{_p.get('titulo') or (_p.get('title') or {}).get('rendered') or ''} "
                             f"{_p.get('slug') or ''}")
-                if _contiene(_tx, kw):
+                if _contiene(_tx, kw) or _contiene(_tx, _cab):
                     _cand.append(_p)
             # Entre varios que contienen la frase, el que más impresiona es el dueño del tema.
             return max(_cand, key=lambda p: _impresiones(p.get("slug")), default=None)

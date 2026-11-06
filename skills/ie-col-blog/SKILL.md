@@ -1200,6 +1200,20 @@ Dos detalles que cuestan una corrida:
   y recién entonces `citas.py --verificar` valida literal. Sin el caché, la compuerta declara la fuente
   «no contrastable» aunque la cita sea exacta.
 
+### Una cáscara JS no es una ruta retirada
+
+La sala de prensa de la DIAN (`/Prensa/Paginas/Noticias.aspx`) se leyó estática, salió vacía y el radar
+la declaró «ruta retirada — 404» durante una corrida entera; al día siguiente el navegador la mostró
+completa y con una nota nueva del 05-11 que se había perdido. Igual pasa con la tabla de
+`/normatividad/Paginas/Resoluciones.aspx` (encabezado sin filas) y con `/prensa/` de Presidencia.
+Regla: **antes de escribir «404» o «ruta retirada», abrir la URL en navegador**; si el HTML estático
+solo trae «Parece que el explorador no tiene JavaScript habilitado», la fuente no está caída, está
+renderizada por JS. Un 404 de verdad se comprueba, no se deduce.
+
+`minhacienda.gov.co` es el caso inverso: su raíz entra en bucle (303 en directo,
+`ERR_TOO_MANY_REDIRECTS` en navegador) y la ruta que sí sirve es
+`/prensa/boletines-y-comunicados/boletines-2026`, una lista fechada de boletines.
+
 ## 16. En una ACTUALIZAR, el borrador lleva la categoría REAL del post vivo
 
 `wp_publish --aplicar` conserva la categoría del post de destino, así que si el borrador declara otra
@@ -1306,3 +1320,32 @@ del Trabajo, Circular Externa 101 de 2025) y un empleado de tiempo completo **tr
 efectivas** (42 × 52 ÷ 12). Las dos cifras son correctas y responden a preguntas distintas; el artículo
 las separa explícitamente porque las consultas que traen la masa de impresiones («cuántas horas se
 trabajan al mes») se responden con la tabla, no con prosa.
+
+## 23. Cuando la Cola 0 se agota, la Cola 3 es ruido de consulta (6-11-2026)
+
+Los 13 leads de performance estaban todos refrescados entre el 29-10 y el 5-11, así que la ventana de
+28 días dejó el día **sin un solo ACTUALIZAR**: la única cola era Cola 3, y sus primeros puestos eran
+variantes de consulta de páginas vivas («devolución del iva **consultar cédula**», 9.700 búsquedas,
+contra el post 231351 con 85.815 impresiones; «base retención compras» contra 229236, que se llama
+igual; «horas laborales al mes» contra la jornada de 42 horas refrescada el día anterior).
+
+**`_dueno_vivo()` pedía la keyword completa contigua en el título**, y un título vivo intercala
+palabras: «devolución del IVA 2026 en Colombia: consulta CON cédula…» no contiene la secuencia
+`devolucion iva consultar cedula`. El gate de intención tampoco frenaba (34,4 puntos, umbral 45). Ahora
+compara también **la frase nuclear** (las dos primeras palabras con carga) y, cuando los tokens con
+carga son dos o más, exige que ambos vivan en el título o el slug **ignorando modificadores** («base»,
+«topes», «consultar», «verificar», «mes», país…). Resultado medido: utilizables 22 → 10.
+
+**Dos guardas que la regla necesita o hace daño:**
+- **Año distinto = no es el dueño.** «Salario mínimo 2027» comparte todas las palabras con el título de
+  2026 y es una pieza nueva. Con keyword con año, se descartan los candidatos que traen otro año.
+- **Un sustantivo suelto no alcanza.** Probar la regla sobre el sustantivo solo produjo dueños absurdos
+  («liquidación» → el artículo de IVA en la importación de gasolina; «topes renta» → uno de envío gratis).
+  Los CREAR de una sola palabra (`parafiscales`, `cufe`, `desempleo`, `aiu`) siguen pasando la
+  heurística y **hay que mirarlos a mano**: en el corpus, `aportes-parafiscales` tiene 13.285
+  impresiones y 0,30 % de CTR, así que «qué son los parafiscales» es un **refresco de esa URL**, no un
+  artículo nuevo.
+
+**Regla de cierre:** si el día queda sin ACTUALIZAR, antes de dejar dos CREAR en el digest, buscar el
+sustantivo en `data/corpus_iecol.json` **y** su fila en `data/gsc_por_url.json`. Página viva con
+impresiones = el trabajo es refresco; sin impresiones ni título propio = hueco real.
