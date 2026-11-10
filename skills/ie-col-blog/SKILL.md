@@ -1240,6 +1240,51 @@ AMARILLO: `pipeline.py` escribe el `semaforo` que declara el borrador, mientras 
 `data/drafts/<task>_qa.json`. Al reportar, se lee el informe; y si el registro quedó desalineado se
 corrige el campo antes de cerrar, porque es el que consulta la guardia del día siguiente.
 
+**Y el campo `estado` también envejece: para el reporte semanal se lee WordPress, no el registro.**
+El 9-11-2026 `estado.json` declaraba 10 piezas en `draft` desde entre el 22 y el 28 de octubre; al
+consultar `/posts/<id>?context=edit` resultó que **4 estaban en papelera y 4 publicadas**, y solo 2
+seguían realmente en borrador. El registro nunca se corrige cuando Dana publica o descarta desde
+WordPress, así que «borradores esperando revisión» se cuenta con
+`GET /wp/v2/posts?status=draft&per_page=100&context=edit`, cruzando los IDs del registro —y de paso
+aparecen las piezas que el pipeline dejó y **no** anotó (`233744` y `233750` publicadas el 7-11, más
+`233754`/`233755` en borrador y `233756`/`233785` programadas): esas también son trabajo del día y su
+ausencia en `estado.json` es un hueco de registro, no una pieza que no exista.
+
+---
+
+## 18.1 Un borrador huérfano bloquea su tarea hasta que `depurar.py` lo borra
+
+`_ya_producida()` de `decidir.py` marca la tarea por la **existencia del archivo** en `data/drafts/`,
+sin mirar si pasó el QA ni si entró en `estado.json`. Un borrador que quedó a medias —reclamo perdido
+por otro proceso, corrida muerta antes del QA— sigue contando como «producida» durante los cuatro días
+que tarda `depurar.py` en borrarlo, y si coincide con la ventana de 28 días de la Cola 0, el plan sale
+con menos piezas de las que el blog puede hacer.
+
+Medido el 9-11-2026: el plan salió con **0 utilizables**; el borrador
+`col-perf-conoce-los-nuevos-codigos-…-rut.json` del 3-11 (reclamado por `ie-cri`, sin `_qa.json`, sin
+entrada en `estado.json`) bloqueaba un refresco de 19.607 impresiones y 58 clics/mes sobre un post de
+2019. Tras `depurar.py --ok` y `decidir.py`, la tarea volvió a la cola.
+
+Regla antes de reportar «el plan quedó vacío»: listar los borradores **sin** `_qa.json` ni fila en
+`estado.json` (son huérfanos, no trabajo hecho), correr el lunes `depurar.py --ok` —empaqueta antes de
+borrar— y recién entonces volver a correr `decidir.py`. Un borrador sin QA no es una pieza: es un
+archivo.
+
+**Pero un plan en 0 también puede ser correcto.** El 9-11-2026, con 0 huérfanos y nada que purgar,
+el plan volvió a salir en 0 por otra razón: las diez candidatas de la Cola 0 se habían refrescado
+entre el 29-10 y el 9-11, así que la ventana de 28 días de `_ya_producida()` las bloqueaba hasta el
+27-11, los 52 CREAR tenían dueño vivo y el radar no traía novedades. Antes de buscar un defecto,
+comprobar las tres causas en este orden: huérfanos → ventana de refresco (última fecha por slug en
+`estado.json`) → dueño vivo de los CREAR. Si las tres explican el vacío, se reporta como agotamiento
+del día —la cola vuelve sola cuando la ventana libera páginas— y no se inventa una tarea para llenar
+el turno.
+
+**Y al reportar ese vacío, dar el horizonte: última fecha por slug en `estado.json` + 28 días.** Una
+racha de refrescos —los once de la Cola 0 se aplicaron entre el 29-10 y el 9-11— deja la cola seca
+unas tres semanas, así que el plan en 0 se repite varios días seguidos aunque el pipeline esté sano.
+La fecha de desbloqueo por artículo (`valor-de-la-uvt-2026` el 26-11, los refrescados el 4-11 el
+2-12) convierte «no hay nada» en una decisión: esperar, elegir tema a mano o acortar la ventana.
+
 ---
 
 ## 19. La cita se copia de `citas.py --fuente`, no de otro lector
