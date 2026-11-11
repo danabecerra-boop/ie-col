@@ -1557,3 +1557,44 @@ con la cifra ($11.255,81 con el salario mínimo), la tabla por nivel de salario 
 vista. Mismo patrón que el salario mínimo y el IPC: cuando la masa es de consulta numérica, gana la
 tabla.
 
+
+---
+
+## 27. Lo que dejó el refresh de intereses de cesantías (11-11-2026)
+
+### `_req()` ya lleva `/wp-json/wp/v2`: pasarle la ruta completa da 404
+
+Para corregir el autor de un post ya aplicado, `wp._req("POST", "/wp-json/wp/v2/posts/22485", …)`
+devuelve **404** aunque el GET por `get_post_rest()` funcione, porque `_req()` concatena
+`{base}/wp-json/wp/v2` + la ruta que recibe. La forma correcta es
+`wp._req("POST", "/posts/22485", {"author": 109})`. Ante un 404 que no se explica, leer el prefijo
+del método antes de culpar a la base o al permalink.
+
+### `hechos.py` no reconoce «art. 249»: la fila se escribe «artículo N»
+
+La compuerta busca el token `articulo N` y la fila del corpus decía «CST, art. 249», así que dos
+afirmaciones correctas salieron **sin respaldo** por la forma, no por el fondo. La fila se agrega
+como «Código Sustantivo del Trabajo, artículo 249» (y su equivalente para el 253). Vale para el CST
+lo que ya estaba documentado para el Estatuto Tributario.
+
+### Una keyword de 6-7 palabras hace inalcanzable el 0,5 % de densidad: se cumple en los 6 lugares y se reporta el score real
+
+«cuanto son los intereses de las cesantias» es la consulta que trae la masa (328 impresiones con
+0,6 % de CTR), pero como frase exacta en 2.700 palabras da **0,18 %** de densidad, muy lejos del
+0,5 % que Rank Math premia. Escribirla catorce veces sería relleno. Se cumple en los seis lugares
+estratégicos (H1, primeros párrafos, H2, meta título, meta descripción y slug), el QA pasa en
+31/31, y el score se reporta **como está** (77). No se sube con `updateSeoScore`.
+
+### Ley 52 de 1975 no tiene texto limpio en un dominio oficial alcanzable
+
+`funcionpublica.gov.co` bloquea la IP del VPS (403 del WAF, también con navegador) y el PDF del
+Consejo de Estado que transcribe el artículo 1 sale con los caracteres **espaciados** («i n t e r e
+s e s»), así que no es citable literal. Vía que funcionó: el numeral 3 por **Actualícese** (trae el
+texto entre comillas) y el plazo y los casos de retiro por **Ámbito Jurídico**. La ley en sí se cita
+para la tasa por el **art. 99 de la Ley 50 de 1990**, que sí está en el normograma de la Cancillería.
+
+### Un «antes del 15 de febrero» mal copiado produce dos fechas en el mismo artículo
+
+El texto vivo decía «14 de febrero» en la tabla y «antes del 14» en el ejemplo, y en otra línea
+«15 de febrero». La norma dice «antes del 15 de febrero», o sea que el último día es el 14. Se
+escribe la fórmula de la ley y se aclara la equivalencia, no una de las dos formas sueltas.
