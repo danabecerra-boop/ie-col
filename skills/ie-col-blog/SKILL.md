@@ -1200,6 +1200,12 @@ Dos detalles que cuestan una corrida:
   y recién entonces `citas.py --verificar` valida literal. Sin el caché, la compuerta declara la fuente
   «no contrastable» aunque la cita sea exacta.
 
+- **La lista de noticias de Presidencia no está en `/noticias`**: esa ruta devuelve
+  `PageNotFoundError` (medido el 10-11-2026; también falla en el navegador, no es bloqueo). El bloque
+  «ÚLTIMAS NOTICIAS» se lee en la **portada** `https://www.presidencia.gov.co` con navegador; por
+  acceso directo solo llega la cáscara JS (~5.600 caracteres). Cada nota trae su ciudad y su fecha en
+  la propia lista, así que la ausencia se cierra comparando esas fechas con la pasada anterior.
+
 ### Una cáscara JS no es una ruta retirada
 
 La sala de prensa de la DIAN (`/Prensa/Paginas/Noticias.aspx`) se leyó estática, salió vacía y el radar
@@ -1445,3 +1451,109 @@ MinTrabajo divide entre **230** horas porque su ejemplo es de la etapa de 46 h; 
 `regulatory-facts.md` para documentar el divisor de 210, ese «230» queda en el corpus y `hechos.py`
 lo daría por respaldado. Se acompaña siempre de la fila que fija el valor vigente (210 divisor · 182
 efectivas) y de una línea en el checklist de §7.
+
+---
+
+## 25. El plan en 0 puede ser un corte numérico, no agotamiento (10-11-2026)
+
+El corte por defecto de `oportunidad.py` es `--min-clics 40`. Con la Cola 0 refrescada entre el 29-10 y
+el 09-11, la ventana de 28 días dejó **0 utilizables** en el digest del 10-11, pero el mismo cálculo a
+`--min-clics 30` devolvía **7 elegibles** con evidencia sólida: `salario-integral` (34.289 impresiones,
+pos 5.5, CTR 0,39 % frente a 0,48 % del tramo, 301 días sin tocarse y venía cayendo 187→133 clics),
+`seguridad-social`, `intereses-de-cesantias`, `cambios-clasificacion-de-actividades-rut` y tres más.
+
+Regla: cuando el digest sale en 0 y las tres causas de §18.1 están descartadas, **mirar el corte antes
+de declarar agotamiento**. Un plan vacío con páginas de 10.000-34.000 impresiones bajo el umbral no es
+una cola seca: es un filtro. Se rearma con `oportunidad.py --escribir --min-clics 30` y `decidir.py`
+(el umbral queda escrito en `data/oportunidades.json`, así que la decisión es visible), y se reporta a
+Dana para que confirme el valor permanente.
+
+### `citas.py` exige citas de 25 caracteres o más, y una sola frase contigua
+
+Dos fallos que se pagan en la capa semántica:
+
+- **Una cifra suelta no es una cita.** `"$15.933.235"` (11 caracteres) y `"16%"` (3) salen `SIN_CITA`
+  aunque estén literalmente en la fuente. La cita útil es la frase que contiene la cifra.
+- **Una cita que une dos tramos no contiguos sale `CITA_NO_LITERAL`.** Pegar el inciso del artículo 1
+  con el considerando del mismo decreto rompe la comprobación. Se cita un solo bloque.
+
+Para cifras derivadas (13 × SMMLV, 70 % del mínimo) la salida honesta no es inventar una cita del
+número: se cita **la norma que manda el cálculo** y se deja en `nota` que la cifra es aritmética sobre
+un dato verificado, indicando el documento que publica el mismo resultado.
+
+### Un PDF con la capa de texto partida se cachea con `pdftotext -layout`
+
+El ABC de la UGPP sobre salario integral (`ugpp.gov.co/.../ABC-Trabajadores-...pdf`) tiene las cifras
+correctas, pero el extractor del pipeline lee `P ensi\363n` y `13 SMML V`: ninguna fila de su tabla es
+citable literal, y con eso se cae la tarifa de pensión (16 %: 12 % empleador, 4 % trabajador).
+
+La vía que funciona —la misma de §15, pero con otra herramienta— es:
+
+```bash
+pdftotext -layout <archivo>.pdf - > data/cache_fuentes/<clave>.txt   # clave = re.sub(r"[^a-zA-Z0-9]+","_",url)[-110:]
+```
+
+Con `-layout` la fila queda como `Pensión           16%                 12%              4%` y `citas.py`
+la valida literal. Sin ese caché, el pipeline declara la fuente «no contrastable» y la tarifa se
+publica sin respaldo o no se publica.
+
+### En una ACTUALIZAR, `wp_publish --aplicar` no deja el autor en 109
+
+Ya está documentado que la ability `update-post` ignora `author_id` (§12). En el refresh de
+`salario-integral` (10-11-2026) el post quedó a nombre del usuario 95 y hubo que corregirlo después
+con `POST /wp-json/wp/v2/posts/<id>` y `{"author": 109}`, releyendo `author` en `?context=edit`. Como
+el pipeline no lo hace solo, **la comprobación de autor va en la verificación de cierre de toda
+ACTUALIZAR**, no solo cuando alguien se acuerda.
+
+---
+
+## 26. La base REST es la del subsitio `/colombia`, y el bloque calculadora cambia el presupuesto (11-11-2026)
+
+### Un script auxiliar contra la raíz del dominio lee OTRO sitio
+
+`wp_publish.py` toma la base de `WP_SITE_URL` (por defecto `https://blog.alegra.com/colombia`). Un
+script de apoyo que escribe `https://blog.alegra.com` a mano no ve el mismo WordPress: el post 233236
+(recargo nocturno) responde **404** por la raíz y **200** por `/colombia`, y el 227183 existe en las dos
+bases como **posts distintos** (uno en borrador de 2024, otro publicado de 2026). Antes de creer un
+«404» o un «se aplicó», comprobar la base: `WordPress(env.get("WP_SITE_URL", "https://blog.alegra.com/colombia"), …)`
+y recordar que `_req()` devuelve `(status, body)` — desempaquetarlo, o el error se lee como un dict raro.
+
+### Los bloqueos de `tareas_bloqueadas.json` no se aplicaban
+
+El archivo guarda los bloqueos dentro de `{"nota": …, "tareas": {…}}` y `decidir.py` buscaba el
+`task_id` en la raíz, así que `_bloqueo_vigente()` no encontraba nunca nada y una tarea bloqueada volvía
+al digest todos los días. Medido el 11-11-2026: el plan volvió a ofrecer dos ACTUALIZAR ya anotadas
+como bloqueadas. Se desanida al cargar (`_bk_all = _bk_all["tareas"]`) y el digest bajó de 4 a 1
+utilizable sin tocar ninguna otra tarea. Al anotar un bloqueo, guardar también el `titulo` — la
+comparación por conceptos lo necesita.
+
+### Un ACTUALIZAR sobre un slug de año vencido puede ser un duplicado que el gate no ve
+
+El desempate por tráfico de `canibalizacion.py` compara contra el candidato **más parecido del
+título**, no contra el dueño real del tema. `col-perf-salario-minimo-colombia-2025` (9.393 impresiones,
+12 clics) salió ACTUALIZAR porque el vecino más parecido era el post de 2023 (0 clics) — mientras que
+`/salario-minimo-en-colombia-2026/` (post 231075, 14.622 impresiones, 16 clics) cubre el mismo tema y el
+mismo año. Refrescar el slug de 2025 con datos de 2026 habría dejado dos páginas de salario mínimo 2026.
+Regla: en una tarea de ACTUALIZAR con año en el slug, buscar en el corpus el **mismo tema con el año
+vigente** antes de escribir; si existe, la tarea es duplicado → bloquear y anotar para decisión humana
+(301 o archivo histórico), nunca refrescar.
+
+### El bloque `calculadora` cuenta en el presupuesto de palabras y de H2
+
+El post de recargo nocturno trae un widget incrustado (documento HTML completo con su propio `<style>`
+y JS, ~47.000 caracteres) que aporta **~590 palabras visibles y un H2 propio** («Calcula el recargo
+nocturno…»). Al refrescar hay que descontarlos: si el texto propio apunta a 2.900 palabras, el total
+pasa de 3.000 y el QA lo marca; y si el artículo lleva 13 H2 propios, el widget lo deja en 14. Dos
+consecuencias operativas: el presupuesto de prosa baja a ~2.400 palabras y el tope de H2 propios a 12.
+Y como ese widget ya trae la única hoja `<style>` permitida, **el resto del artículo se escribe con
+estilos en línea** dentro del wrapper `ie-num` — que es exactamente lo que el blog vivo hace.
+
+### La tabla de valores en pesos es lo que responde la consulta
+
+Las consultas que traían 13.085 impresiones («a cómo está el recargo nocturno», «cuánto vale una hora
+de recargo nocturno», «de qué hora a qué hora») no se responden con prosa: el artículo vivo explicaba
+la fórmula con horas inventadas de $10.000 y $12.000 y nunca daba el valor real. La versión nueva abre
+con la cifra ($11.255,81 con el salario mínimo), la tabla por nivel de salario y el divisor de 210 a la
+vista. Mismo patrón que el salario mínimo y el IPC: cuando la masa es de consulta numérica, gana la
+tabla.
+

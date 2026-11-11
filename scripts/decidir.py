@@ -1152,6 +1152,12 @@ def decidir():
                                      encoding="utf-8")) or {}
         except (OSError, ValueError):
             pass
+        # El archivo guarda los bloqueos dentro de {"nota":…, "tareas":{…}}. Sin desanidar,
+        # `_bloqueo_vigente` buscaba el task_id en la raíz y no encontraba nunca nada: las
+        # tareas bloqueadas volvían al digest todos los días (medido el 11-11-2026: el plan
+        # volvió a ofrecer los refrescos de salario mínimo 2025 y renta 2025 ya bloqueados).
+        if isinstance(_bk_all, dict) and isinstance(_bk_all.get("tareas"), dict):
+            _bk_all = _bk_all["tareas"]
         _descartadas = 0
         # --- Dueño vivo por keyword (lo que el gate de intención no ve) -------------------
         # `canibalizacion.evaluar` puntúa intención y título, y con un título vivo largo y
