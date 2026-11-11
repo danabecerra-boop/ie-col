@@ -77,6 +77,8 @@ es tan grave como un dato falso.
 | **Recargo dominical / festivo** | **90 % desde el 1 de julio de 2026**; 100 % desde el 1 de julio de 2027 | Ley 2466 de 2025 (art. 14, parágrafo transitorio: 80 % desde jul-2025, 90 % desde jul-2026, 100 % desde jul-2027) | 2026-10-22 |
 | Recargos acumulables | **No se acumulan entre sí**: cada recargo se liquida de forma exclusiva | CST, art. 168 (num. 4) | 2026-10-22 |
 | Cesantías | 1 salario mensual por año trabajado | CST, art. 249 | 2026-10-22 |
+| Cesantías (artículo) | Un salario mensual por año trabajado; la liquidación definitiva se hace al 31 de diciembre de cada año o al terminar el contrato | Código Sustantivo del Trabajo, artículo 249 · Ley 50 de 1990, artículo 99 | 2026-11-11 |
+| Base de liquidación de cesantías (artículo) | Último salario mensual devengado; si varió en los 3 últimos meses o es variable, promedio de lo devengado en el último año | Código Sustantivo del Trabajo, artículo 253 | 2026-11-11 |
 | **Consignación de cesantías** | **Antes del 15 de febrero** del año siguiente, al fondo que elija el trabajador. El retardo genera **un día de salario por cada día de atraso** | Ley 50 de 1990, art. 99 | 2026-10-22 |
 | Intereses sobre cesantías | 12 % anual | Ley 50 de 1990, art. 99 | 2026-10-22 |
 | Prima de servicios | 30 días de salario por año, pagadera en dos cuotas | CST, art. 306 | 2026-10-22 |
@@ -215,6 +217,28 @@ de los salarios al ingreso nacional, el incremento del producto interno bruto (P
 precios al consumidor (IPC).»
 
 Fuente: http://secretariasenado.gov.co/senado/basedoc/ley_0278_1996.html
+
+### 2.5 Salario integral (corte 2026-11-10)
+
+| Hecho | Valor 2026 | Norma | Verificado |
+|---|---|---|---|
+| **Salario integral mínimo** | **13 SMMLV = $22.761.765** (10 salariales + 30 % de factor prestacional) | artículo 132 del Código Sustantivo del Trabajo, modificado por el artículo 18 de la Ley 50 de 1990 | 2026-11-10 |
+| **Factor salarial (70 %)** | **$15.933.235** sobre el mínimo | artículo 18 de la Ley 100 de 1993 | 2026-11-10 |
+| **Factor prestacional (30 %)** | **$6.828.530** sobre el mínimo | artículo 132 del Código Sustantivo del Trabajo | 2026-11-10 |
+| **IBC de salud, pensión y ARL** | **70 % del salario integral** | artículo 18 de la Ley 100 de 1993 | 2026-11-10 |
+| **Tope máximo de la base de cotización** | **25 SMMLV = $43.772.625** | artículo 18 de la Ley 100 de 1993, modificado por la Ley 797 de 2003 | 2026-11-10 |
+| **Parafiscales (SENA, ICBF, caja)** | se liquidan **sobre el 70 %**, no sobre el 100 % | artículo 18 de la Ley 50 de 1990, num. 3; Sentencia C-988 de 1999 | 2026-11-10 |
+| **Retención en la fuente** | el **30 %** del valor total de los pagos laborales se considera **exento** | artículo 206 del Estatuto Tributario, num. 10 (adicionado por el artículo 96 de la Ley 223 de 1995) | 2026-11-10 |
+| **Exoneración del artículo 114-1 ET** | **no aplica**: cobija a quienes devengan **menos de 10 SMMLV** y el integral mínimo es 13 | artículo 114-1 del Estatuto Tributario | 2026-11-10 |
+| **Vacaciones** | 15 días hábiles remunerados por año, además del salario integral | artículo 186 del Código Sustantivo del Trabajo | 2026-11-10 |
+
+Fuentes: `https://ugpp.gov.co/wp-content/uploads/2026/02/ABC-Trabajadores-dependientes-que-devengan-salario-integral.pdf`
+(cifras 2026 y ejemplo de IBC), `http://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo_pr004.html` (art. 132),
+`http://www.secretariasenado.gov.co/senado/basedoc/c-315_2009.html` (texto del art. 18 de la Ley 100),
+`https://estatuto.co/206`, `https://estatuto.co/114-1`.
+
+> ⚠️ El salario mínimo 2026 es **transitorio** (Decreto 159 del 19 de febrero de 2026) y tiene demanda
+> de nulidad en curso: todo cálculo de salario integral 2026 lleva esa advertencia en el cuerpo (§2.1).
 
 ---
 
