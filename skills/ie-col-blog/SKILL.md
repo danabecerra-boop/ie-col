@@ -1154,6 +1154,15 @@ agrega el **escalado inmediato**: si encuentra una novedad nueva y relevante (pe
 con plazo que vence), corre en el acto `decidir.py` + `hermes cron run <productor>`. Con guardas: una
 vez por corrida, solo si es nueva, y no si ya hay un productor corriendo.
 
+**La tabla de resoluciones de la DIAN se lee sin navegador** pidiendo HTML al lector público:
+`curl -H 'x-respond-with: html' https://r.jina.ai/https://www.dian.gov.co/normatividad/Paginas/Resoluciones.aspx`
+devuelve las filas reales (≈79 KB, con «Resolución 002119 de 11-11-2026.pdf» y su fecha), mientras el
+markdown del mismo lector solo trae la cáscara del ASP.NET (≈3 KB). **Por qué:** la tabla se pinta por JS
+y el markdown la descarta; el HTML no. Así se evita abrir navegador en cada pasada del radar.
+El histórico de comunicados (`/Prensa/Paginas/HistoricoComunicadosPrensa.aspx`) sí necesita navegador:
+por el lector no se abre el acordeón del año y no hay forma de contar las entradas.
+
+
 ## 14. El caché del sitio
 
 **Guardar un post NO purga el caché.** Medido: se calentó el caché, se guardó el post y la edad
@@ -1468,6 +1477,18 @@ una cola seca: es un filtro. Se rearma con `oportunidad.py --escribir --min-clic
 (el umbral queda escrito en `data/oportunidades.json`, así que la decisión es visible), y se reporta a
 Dana para que confirme el valor permanente.
 
+**A 30 la cola también se agota rápido.** El 12-11-2026 el corte de 30 devolvió **3** utilizables
+(`nota-credito`, `seguridad-social`, `cambios-clasificacion-de-actividades-rut`): un día y medio de
+capacidad, y mañana el plan vuelve a salir en 0. A 20 aparecían 12 candidatas sin refrescar
+(certificados de retención de IVA 23.127 impresiones, todo sobre el IVA 33.907, aportes parafiscales
+16.901, qué es un egreso 27.017), o sea ~6 días de cola. Al reportar el rearme, dar ese segundo número:
+bajar el umbral no resuelve la semana si solo se baja a 30.
+
+**Comparar la ventana por slug exacto, no por subcadena.** `seguridad-social` «coincidía» con el
+registro de `pago-de-seguridad-social-2026` (3-11) y parecía recién refrescada; el cruce exacto mostró
+que nunca se tocó. Un `slug in url` da falsos «dentro de ventana» con todos los slugs que son sufijo
+de otro (`iva`, `renta`, `seguridad-social`).
+
 ### `citas.py` exige citas de 25 caracteres o más, y una sola frase contigua
 
 Dos fallos que se pagan en la capa semántica:
@@ -1598,3 +1619,48 @@ para la tasa por el **art. 99 de la Ley 50 de 1990**, que sí está en el normog
 El texto vivo decía «14 de febrero» en la tabla y «antes del 14» en el ejemplo, y en otra línea
 «15 de febrero». La norma dice «antes del 15 de febrero», o sea que el último día es el 14. Se
 escribe la fórmula de la ley y se aclara la equivalencia, no una de las dos formas sueltas.
+
+---
+
+## 28. Lo que dejó el refresh de la nota crédito (12-11-2026)
+
+### `qa.py` mide la densidad en OCURRENCIAS, no en ocurrencias × palabras
+
+`densidad = len(pat.findall(txt)) / palabras * 100`, y `patron_kw` exige la **frase contigua**
+(`HUECOS = 0`). Con una keyword de 5 palabras y 2.900 palabras de artículo, el piso de 0,15 %
+significa **al menos 5 apariciones exactas de la frase**, no «0,15 % de las palabras». Calcularlo
+a mano como «ocurrencias × palabras de la keyword» da un número cinco veces mayor y hace creer que
+se cumple cuando no. Medido: 4 apariciones → 0,14 % (falla), 5 → 0,17 % (pasa).
+
+Y como el techo también existe (1,2 % para keywords de 4+ palabras, 2,0 % para dos), una keyword
+corta heredada del plan puede pasarse por arriba: «nota credito» habría quedado en 3,3 % con el
+texto natural del artículo. La ventana útil es estrecha y se comprueba antes de escribir el H1.
+
+### La keyword del plan que no cabe en el slug ya está en §12, pero hay que mirar las TRES compuertas
+
+Cambiar la keyword a la que el slug soporta no basta: `qa.py` exige además que la keyword aparezca
+**como subcadena literal** en `meta_title` y `meta_description` (`sin_acentos(kw) in sin_acentos(...)`),
+y que esté contigua en H1 y en los primeros 110 palabras del texto visible. Las cuatro se cumplen
+solo si la frase elegida se usa tal cual en los cuatro sitios. En este refresh la keyword final fue
+«que es una nota credito» —la que el slug `nota-credito` soporta y la que traen las consultas de GSC
+(207 y 193 impresiones)—, con la variante larga cubierta en el texto y en el H2.
+
+### Una portada de 1,2 MB rebota con HTTP 413 al subirla
+
+`scripts/wp_publish.py --image` con un PNG de 1.185 KB devuelve `✗ fallo (413)` y un cuerpo vacío:
+es el límite de subida del sitio, no un fallo del Gateway. La imagen es correcta; lo que no pasa es
+el tamaño. Se convierte a JPG antes de subirla:
+
+```bash
+ffmpeg -y -loglevel error -i data/img-<slug>.png -vf scale=1536:-2 -q:v 4 data/img-<slug>.jpg
+```
+
+Queda en ~118 KB, sube con 200 y sirve igual como destacada. El PNG original se conserva en `data/`
+por si hay que reencuadrar.
+
+### `get_post_rest()` devuelve `(status, body)`, igual que `_req()`
+
+Un script propio que hace `post = wp.get_post_rest(pid)` y luego `post.get("content")` revienta con
+`AttributeError: 'tuple' object has no attribute 'get'`. Se desempaqueta: `st, post = ...`. Es la
+misma trampa de `_req()` documentada en §26, en otro método.
+
