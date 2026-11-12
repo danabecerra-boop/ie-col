@@ -1675,3 +1675,60 @@ Un script propio que hace `post = wp.get_post_rest(pid)` y luego `post.get("cont
 `AttributeError: 'tuple' object has no attribute 'get'`. Se desempaqueta: `st, post = ...`. Es la
 misma trampa de `_req()` documentada en §26, en otro método.
 
+---
+
+## 29. Lo que dejó el refresh de seguridad social (12-11-2026)
+
+### El H1 que dice «en Colombia» o «fechas de pago» cae en el clúster de los vecinos
+
+En un ACTUALIZAR de `/seguridad-social` los hermanos del tema son `231164` («¿Cómo calcular el pago de
+seguridad social…? IBC, porcentajes y ejemplos»), `231180` («Pago de seguridad social 2026: fechas y
+nueva reglamentación») y `22723`. Medidos con `canibalizacion.py --titulo`: si el H1 lleva **«en
+Colombia»** el puntaje sube a 53,3 y bloquea; si lleva **«fechas de pago»** sube a 67,4 y bloquea
+también. El título que pasó fue el que apunta al hueco real de consulta sin tocar el tema del vecino:
+«Seguridad social 2026: porcentaje ARL riesgo 3, descuentos y aportes por subsistema» (máximo 42,0).
+Regla: en este clúster, el H1 se diferencia por **la cifra que se responde**, no por el país ni por las
+fechas; el calendario se enlaza al post que lo tiene.
+
+### La masa de impresiones pedía descuentos y ARL, no «qué es»
+
+1.410 impresiones para «fechas de pago seguridad social 2026» y más de 2.300 sumadas entre «cuánto se
+paga / se descuenta de salud y pensión» con CTR de 0,1-0,2 %. El artículo vivo explicaba el sistema y
+nunca daba el descuento en pesos ni el porcentaje del ARL por clase. La palanca CONTENIDO + EXTRACTOS se
+cumple abriendo con la cifra (8 % = $140.072 y riesgo III = 2,436 %) y con tabla por salario.
+
+### `citas.py` no acepta una fila de tabla: las celdas del normograma miden menos de 25 caracteres
+
+`citas.py` exige 25 caracteres de cita literal, y la tabla del artículo 13 del Decreto 1772 de 1994 se
+extrae como celdas sueltas («III 0.783% 2.436% 4.089%», 24 caracteres) → `SIN_CITA` aunque el número
+esté a la vista. La vía que funcionó: respaldar la tarifa inicial con el **ABC de la UGPP**
+(`ugpp.gov.co/sites/default/files/Parafiscales/abc_pensionados_ingresos_adicionales.pdf`), que publica
+las cinco clases en texto corrido, y dejar los mínimos y máximos citados en el archivo de investigación
+con la nota de que el verificador no puede contrastarlos. El PDF de la UGPP sale con caracteres
+espaciados («0 ,5 22%»), así que la cita se copia tal cual, no «arreglada».
+
+### Tres atribuciones del artículo vivo que estaban mal y se corrigieron
+
+- **Decreto 1607 de 2002 está derogado** por el artículo 9 del Decreto 768 de 2022. La tabla de
+  cotizaciones del ARL se cita por el **artículo 13 del Decreto 1772 de 1994**, compilado en el
+  artículo 2.2.4.3.5 del Decreto 1072 de 2015.
+- **El 40 % del IBC del independiente** está en el **artículo 3.2.7.1 del Decreto 780 de 2016**
+  (Decreto 1273 de 2018), no en el artículo 89 de la Ley 2277 de 2022: ese artículo ordena *cómo* se
+  determina el IBC, no fija el porcentaje (así lo dice el propio Decreto 379 de 2026).
+- **El artículo 271 de la Ley 100 de 1993 no habla de intereses de mora**: impone una **multa de 1 a 50
+  salarios mínimos por afiliado** a quien atente contra el derecho a la afiliación. Los aportes omitidos
+  se cobran con los intereses del caso, pero eso no sale de ese artículo.
+
+### Una cifra única de «carga patronal» no se publica, ni para explicarla
+
+El vivo traía «del 30,4 % al 16,9 %». Se retiró, no se matizó: el ARL cambia por clase y la exoneración
+por tipo de empleador, así que el total no es un dato sino un rango por empresa. La tabla de porcentajes
+va por concepto y sin fila de total.
+
+### El score de Rank Math sí se movió esta vez (93)
+
+Contra la experiencia de §25 (escribir no mueve el score), este refresh pasó de 77 a **93** con
+2,436 % en el H2, el 8 % en el arranque y las tablas con sus encabezados. No se tocó `updateSeoScore`:
+el número lo calculó Rank Math al releer. Cuando el cuerpo cambia de verdad, el score se mueve; cuando
+solo se ajusta densidad, no.
+
