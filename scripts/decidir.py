@@ -298,6 +298,13 @@ def cola1_normativa(posts):
     # 05-11-2026 la novedad de peso 9 (CGT / concertación del salario mínimo 2027) se quedó
     # sin tarea por eso. Se completan las novedades conservadas de hoy desde el histórico,
     # deduplicando por título.
+    #
+    # Una pasada puede escribir `"novedades": <N>` (el contador) en vez de la lista. El
+    # 12-11-2026 la pasada de las 08:00 lo hizo y `decidir.py` murió con
+    # «'int' object is not iterable»: el plan del día no se escribió. Se normaliza aquí.
+    if not isinstance(d.get("novedades"), list):
+        print("  ⚠ radar_latest.json traía `novedades` como contador, no como lista: se trata como vacío")
+        d["novedades"] = []
     _hoy = datetime.now().date().isoformat()
     _vistos = {str(n.get("titulo") or "").strip().lower() for n in (d.get("novedades") or [])}
     try:
@@ -311,7 +318,12 @@ def cola1_normativa(posts):
                 continue
             if not str(_r.get("corrida") or "").startswith(_hoy):
                 continue
-            for _n in (_r.get("novedades") or []):
+            _novs = _r.get("novedades")
+            if not isinstance(_novs, list):
+                continue
+            for _n in _novs:
+                if not isinstance(_n, dict):
+                    continue
                 if not _n.get("conservada"):
                     continue
                 _k = str(_n.get("titulo") or "").strip().lower()
