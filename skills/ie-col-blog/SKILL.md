@@ -1322,6 +1322,17 @@ refresco, no de que falte un artículo nuevo—.
 
 ## 21. La Estación 2 también es una compuerta (lo que se corrigió el 5-11-2026)
 
+### Una pasada del radar puede escribir `"novedades": <N>` y tumba el plan entero
+
+El 12-11-2026 la pasada de las 08:00 escribió en `radar_latest.json` y en `radar_history.jsonl`
+`"novedades": 1` —el contador— donde el resto de las pasadas escribe la lista. `decidir.py` murió con
+`TypeError: 'int' object is not iterable` en `cola1_normativa()` y **el plan del día no se escribió**;
+el job terminó con el `plan_editorial.json` de la mañana o con nada. Corregido en `decidir.py`:
+`novedades` se normaliza a lista al cargar y en el histórico se salta cualquier línea que no lo sea
+(igual con los elementos que no sean `dict`). Si vuelve a aparecer, el detalle de esa pasada se perdió
+—el contador no guarda títulos ni pesos—: se reconstruye leyendo el `resumen` y las `notas` de esa
+misma línea del histórico, que sí conservan de qué se trataba.
+
 Tres defectos del plan salieron el mismo día y los tres se pagaban en la corrida del productor, no
 en la del plan. Quedaron corregidos en `decidir.py` y `temporada.py`:
 
