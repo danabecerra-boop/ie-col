@@ -5,7 +5,8 @@ estable** y que, por lo tanto, **no deben aparecer en los artículos**. Si una d
 está en un borrador o en un artículo vivo, hay que sacarla o reformularla como remisión a la
 fuente oficial sin cifra inventada.
 
-Última actualización: 2026-10-30 (job `ie-col-fuentes`).
+Última actualización: 2026-10-30 (job `ie-col-fuentes`). Última revisión: 2026-11-13 — 39 posts
+vivos auditados, sin adiciones ni retiros.
 
 ---
 

@@ -1,4 +1,4 @@
-# Hechos normativos verificados — Colombia (corte 2026-10-22)
+# Hechos normativos verificados — Colombia (corte 2026-11-13)
 
 Este archivo es la **fuente de verdad fiscal y laboral** del pipeline IE COL. Si un
 artículo contradice lo que dice acá, el artículo está mal. Si lo que dice acá no tiene
@@ -264,12 +264,25 @@ Fuentes: `https://ugpp.gov.co/wp-content/uploads/2026/02/ABC-Trabajadores-depend
 | Documento soporte en adquisiciones a no obligados | Obligatorio | Estatuto Tributario, art. 616-1; Resolución DIAN 000167 de 2021 |
 | Nómina electrónica | Obligatoria y validada por la DIAN antes del pago | Resolución DIAN 000013 de 2021 y sus modificaciones |
 | Numeración | Se autoriza por resolución y por rango; el prefijo y el rango son propios de cada contribuyente | Resolución DIAN de numeración vigente |
-| Notas crédito y débito | Se emiten referenciando la factura que modifican | Estatuto Tributario, art. 616-1 |
+| Notas crédito y débito | Se emiten referenciando la factura que modifican; el detalle verificado está en §3.1 | Estatuto Tributario, art. 616-1 |
 | Calendario de implementación | Se consulta **por resolución y por fecha**, no de memoria: la DIAN ha fijado fechas por grupos sucesivos | Resoluciones DIAN de implementación |
 | **CUFE** (Código Único de Factura Electrónica) | Identificador único de la factura electrónica de venta con validación previa; es un valor alfanumérico obtenido con los datos del documento | Resolución 227 de 2025, num. 8 y art. 1.5.1.5.2.2 (compila la Resolución 165 de 2023) |
 | **CUDE** (Código Único de Documento Electrónico) | Identificador de las notas crédito, notas débito, documento equivalente electrónico y sus notas de ajuste | Resolución 227 de 2025, num. 9 |
 | **Consulta del CUFE** | Se hace en el servicio de consulta de documentos electrónicos de la DIAN, en la opción «Documento», con el CUFE o el UUID | DIAN, nota de prensa del 26-10-2026 y micrositio de facturación electrónica |
 | **QR de la representación gráfica** | Obligatorio; la dirección de internet que lleva dentro es la de la DIAN | Resolución 000165 de 2023 |
+
+### 3.1 Notas crédito y notas débito (verificado 13-11-2026)
+
+| Hecho | Dato | Norma | Cita textual |
+|---|---|---|---|
+| **Qué son** | documentos **electrónicos** que se derivan de operaciones **previamente facturadas**, asociadas o no a una factura electrónica, por razones **contables y/o fiscales** | artículo 1.6.1.4.1, numeral 9, del Decreto 1625 de 2016 (DUR) | «Las notas débito y notas crédito son documentos electrónicos que se derivan de las operaciones de venta de bienes y/o prestación de servicios que han sido previamente facturados, asociadas o no a una factura electrónica de venta, mediante el Código Único de Factura Electrónica (CUFE) cuando sea el caso, las cuales se generan por razones de tipo contable y/o fiscal» |
+| **La nota crédito es el mecanismo de anulación** | anular una factura se hace con nota crédito; el número de la factura anulada **no se reutiliza** y siempre queda referenciada | artículo 36 de la Resolución DIAN 000227 de 2025 (compila la Resolución 000165 de 2023) | «la nota crédito será el mecanismo de anulación de la factura electrónica de venta, caso en el cual el número de la factura anulada no podrá ser utilizado nuevamente, y siempre deberá estar referenciada en la nota crédito que la anule» |
+| **No se corrigen entre sí** | una nota crédito no se ajusta con otra nota crédito ni con una nota débito | artículo 36 de la Resolución DIAN 000227 de 2025 | «No podrán ser utilizadas las notas débito y/o las notas crédito electrónicas para realizar ajustes entre ellas.» |
+| **Denominación** | el documento debe estar denominado expresamente como nota débito o nota crédito de la factura electrónica de venta | artículo 36, numeral 1, de la Resolución DIAN 000227 de 2025 | «Estar denominada expresamente como nota débito o nota crédito de la factura electrónica de venta, según corresponda.» |
+| **CUDE** | las notas crédito y débito se identifican con **CUDE**, no con CUFE (el CUFE es de la factura) | Resolución 227 de 2025, num. 9 | «Identificador de las notas crédito, notas débito, documento equivalente electrónico y sus notas de ajuste» |
+
+Fuentes: https://normograma.dian.gov.co/dian/compilacion/docs/decreto_1625_2016.htm ·
+https://normograma.dian.gov.co/dian/compilacion/docs/resolucion_dian_0227_2025.htm
 
 > ⚠️ **No se inventan fechas de obligatoriedad.** La DIAN ha fijado habilitaciones por
 > grupos y las ha prorrogado varias veces. Antes de afirmar una fecha se lee la resolución
