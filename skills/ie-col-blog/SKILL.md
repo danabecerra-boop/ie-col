@@ -995,6 +995,12 @@ Citar «artículo 594-3» o «artículo 807» sale como cifra sin respaldo si `r
 solo trae la forma «Art. 807». La fila se escribe como **«artículo N del Estatuto Tributario»**
 para que el matcher la encuentre; con eso las 38 afirmaciones del 30-10-2026 quedaron en verde.
 
+Y no basta la forma: **si el artículo no tiene fila, la afirmación sale SIN RESPALDO aunque la
+cita sea literal**. En el refresh de reteIVA (13-11-2026) «artículo 437-3» cayó por eso —el corpus
+tenía el 437-1 y el 437-2, no el 437-3—. Antes de correr `hechos.py`, listar los `artículo N` que
+cita el borrador y comprobar que cada uno exista en `regulatory-facts.md`; la compuerta valida
+contra ese archivo, no contra el Estatuto.
+
 ### La compuerta de hechos se respaldaba con su propia lista de dudas
 
 `hechos.py` cargaba como «fuentes de verdad» todo `data/investigacion/*.md`, y esa carpeta incluye

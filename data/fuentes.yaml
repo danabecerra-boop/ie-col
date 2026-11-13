@@ -41,7 +41,7 @@ fuentes:
       cadencia: diaria
       grupo: oficial
       estado_medido: OK
-      nota: "200. Sin RSS util: el radar lee la portada y la seccion de normatividad. Es la fuente numero uno del blog."
+      nota: "200. Sin RSS util: el radar lee la portada y la seccion de normatividad. Es la fuente numero uno del blog. MEDIDO 06-11-2026 (20:00): el listado de resoluciones es /normatividad/Paginas/Resoluciones.aspx (200, tabla con filtro de anio, se lee en el navegador; /normatividad/Paginas/default.aspx da 404). La ruta vieja de comunicados /Prensa/Paginas/Comunicados.aspx da 404: la que sirve es /Prensa/Paginas/HistoricoComunicadosPrensa.aspx, que expone la lista 2026 completa (193 comunicados) al expandir el anio en el navegador. El indice de prensa esta en /Prensa/Paginas/Inicio.aspx."
       secciones:
         - https://www.dian.gov.co/normatividad/Paginas/default.aspx
         - https://www.dian.gov.co/impuestos/Paginas/default.aspx
@@ -54,7 +54,7 @@ fuentes:
       cadencia: semanal
       grupo: oficial
       estado_medido: OK
-      nota: "200. Es donde vive el Estatuto Tributario compilado. Citar el normograma es citar la norma."
+      nota: "200. Es donde vive el Estatuto Tributario compilado. Citar el normograma es citar la norma. OJO PARA EL RADAR (medido 06-11-2026): la compilacion declara su corte en el pie —ese dia «Ultima actualizacion: 26 de octubre de 2026 (Diario Oficial 53.666 de 22-10-2026)»—, asi que NO sirve para detectar un acto del dia: se usa para citar, no para cerrar una ausencia."
 
     - nombre: Presidencia de la Republica
       url: https://www.presidencia.gov.co
@@ -126,7 +126,7 @@ fuentes:
       cadencia: semanal
       grupo: oficial
       estado_medido: 303 en la raiz; OK vía lector público (29-10-2026)
-      nota: "La raiz responde 303 y en la corrida del 29-10-2026 el acceso directo se quedaba ahí. NO es un bucle de redirecciones: con scripts/leer_fuente.py se lee la portada completa (49.146 caracteres). Sus noticias recientes son de presupuesto, deuda y emergencia; para pymes rara vez hay algo."
+      nota: "La raiz responde 303 y en la corrida del 29-10-2026 el acceso directo se quedaba ahi. NO es un bucle de redirecciones con el lector: con scripts/leer_fuente.py se lee la portada completa (49.146 caracteres) y el listado /prensa/boletines-y-comunicados/boletines-2026 (65.106 caracteres). Sus noticias recientes son de presupuesto, deuda y emergencia; para pymes rara vez hay algo. MEDIDO 09-11-2026: el listado NO trae fechas visibles y el navegador cae en ERR_TOO_MANY_REDIRECTS, pero cada PDF si las declara: se abre la URL del boletin con ?download=true por el lector y se lee el encabezado «Published Time». Asi se fecho el corte (el mas nuevo, 05-11) sin adivinar el orden de la lista."
 
     - nombre: Supersociedades
       url: https://www.supersociedades.gov.co
@@ -144,7 +144,7 @@ fuentes:
       cadencia: diaria
       grupo: oficial
       estado_medido: portada OK vía lector público; comunicados caídos (29-10-2026)
-      nota: "La portada no resuelve DNS desde el VPS, pero scripts/leer_fuente.py la lee (48.726 caracteres): es solo menú institucional, sin bloque de noticias. La ruta de comunicados (/web/guest/prensa/comunicados) falla por las dos vías, así que un anuncio laboral se detecta por prensa y hay que declararlo sin confirmar en fuente oficial. Es la fuente clave en salario mínimo, jornada y reforma laboral."
+      nota: "La portada no resuelve DNS desde el VPS, pero scripts/leer_fuente.py la lee (48.726 caracteres). CORREGIDO 06-11-2026 (20:00): SI trae bloque de noticias — «Noticias Ministerio del Trabajo», con los titulares y enlace a cada nota (463.241 caracteres por r.jina.ai ese dia) —, asi que la portada sirve para detectar; lo que no se lee es la ruta de comunicados (/web/guest/prensa/comunicados responde 422 en el lector). La ruta de comunicados (/web/guest/prensa/comunicados) falla por las dos vías, así que un anuncio laboral se detecta por prensa y hay que declararlo sin confirmar en fuente oficial. Es la fuente clave en salario mínimo, jornada y reforma laboral."
 
     - nombre: DANE
       url: https://www.dane.gov.co
