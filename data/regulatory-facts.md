@@ -61,6 +61,20 @@ es tan grave como un dato falso.
 | **Deducción del 1 % de compras con factura electrónica** | Sin exceder **240 UVT** en el año gravable; exige factura electrónica validada y pago electrónico | artículo 336 del Estatuto Tributario (num. 5) | 2026-10-30 |
 | **Anticipo de renta** | **75 %** del impuesto de la liquidación privada; **25 %** el primer año y **50 %** el segundo | artículo 807 del Estatuto Tributario | 2026-10-30 |
 
+### 1.3 RUT y clasificación de actividades económicas (CIIU)
+
+| Hecho | Valor | Norma | Verificado |
+|---|---|---|---|
+| **Clasificación de actividades económicas adoptada para el RUT** | **CIIU Rev. 4 A.C. (2020)** del DANE y sus notas explicativas | Resolución 000227 de 2025, artículo 1.1.5.1 | 2026-11-13 |
+| **Nivel de reporte de las actividades económicas** | **a cuatro dígitos** (clase) | Resolución 000227 de 2025, parágrafo 3 del artículo 1.1.5.1 | 2026-11-13 |
+| **Notas explicativas** | Para clasificar hay que leer las notas explicativas de cada sección, no solo el título del código | Resolución 000227 de 2025, artículo 1.1.5.4 | 2026-11-13 |
+| **Sanción por no actualizar la actividad económica del RUT** | **2 UVT por cada día de retraso = $104.748** con la UVT de 2026 (regla general: **1 UVT por día = $52.374**) | artículo 658-3 del Estatuto Tributario, numeral 3 | 2026-11-13 |
+| **Plazo para actualizar el RUT** | **dentro del mes siguiente** al hecho que genera la actualización | artículo 658-3 del Estatuto Tributario | 2026-11-13 |
+| **CIIU Rev. 5 A.C. (DANE)** | Oficializada por la **Resolución 0992 del 6 de agosto de 2026** (deroga la Resolución 2306 de 2022). Obligatoria para fines **estadísticos**, con plazo de implementación de hasta **2 años**; no obliga por sí sola a cambiar el código del RUT | DANE, Resolución 0992 de 2026 y comunicado de prensa del 13 de agosto de 2026 | 2026-11-13 |
+| **CIIU Rev. 5 A.C. — cambio estructural** | La antigua sección J «Información y comunicaciones» se desagrega en dos secciones independientes | DANE, comunicado de prensa del 13 de agosto de 2026 | 2026-11-13 |
+| **Clases CIIU Rev. 4 A.C. citadas en la guía del RUT** | 4711 · 4719 · 4791 · 5611 · 5613 · 6201 · 6202 · 6920 · 7020 · 4321 · 4322 · 4520 · 4921 · 4923 · 6810 · 6820 · 7730 · 8610 · 9602, cada una con el título literal del anexo | Resolución 000227 de 2025, capítulo 5 (CIIU Rev. 4 A.C. 2020) | 2026-11-13 |
+
+
 ---
 
 ## 2. Anclas laborales
