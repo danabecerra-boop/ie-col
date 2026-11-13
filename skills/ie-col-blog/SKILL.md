@@ -1738,3 +1738,39 @@ Contra la experiencia de §25 (escribir no mueve el score), este refresh pasó d
 el número lo calculó Rank Math al releer. Cuando el cuerpo cambia de verdad, el score se mueve; cuando
 solo se ajusta densidad, no.
 
+---
+
+## 30. El job de plan debe pasar `--min-clics` (13-11-2026)
+
+### `oportunidad.py` sin flags deja la cola en el corte de 40 y el día sale seco
+
+El default de `oportunidad.py` es `--min-clics 40`. La mañana del 13-11 el plan salió con **31
+ACTUALIZAR** (11 sin producir, con recuperables de 20 a 34) porque se corrió con `--min-clics 20`;
+la pasada de las 13:00, lanzada con el default, **sobrescribió `data/oportunidades.json` con 12
+candidatas, todas ya refrescadas dentro de la ventana de 28 días**, y el plan quedó sin un solo
+ACTUALIZAR utilizable. El umbral no es una preferencia estética: es la diferencia entre 9 refrescos
+servibles y cero.
+
+Regla: el job de plan corre `oportunidad.py --escribir --min-clics 20` y comprueba el campo
+`min_clics` del archivo antes de `decidir.py`. Si una corrida se lanzó sin flags, se rehace con 20 —
+el archivo es el único sitio donde queda registrado el umbral, y pisarlo hacia arriba no se nota
+hasta que el productor no tiene qué hacer.
+
+### El universo del gate no incluye el glosario: `/colombia/glosario/<slug>` no es un post
+
+`posts` se arma con `/wp/v2/posts` y `post-sitemap.xml`, y el glosario vive en otra sección (mismo
+dominio, otra base), así que `_dueno_vivo` no lo veía. Medido el 13-11-2026: seis CREAR de Cola 3 se
+servían mientras sus dueños estaban vivos con tráfico — `/glosario/que-es-un-egreso-en-contabilidad`
+(26.082 impresiones, 101 clics), `/glosario/excedente` (4.923), y «dian cufe» contra
+`/verificar-factura-electronica`, cuyo título sí dice CUFE.
+
+Corregido en `decidir.py`: `_dueno_sustantivo` cae a los slugs de `gsc_por_url.json` cuando ningún
+post cubre los tokens, `dian` y `significado` entran en `_MODS` (entidad y consulta de definición, no
+tema), una keyword con dominio se marca como consulta navegacional y dos CREAR con el mismo sustantivo
+se colapsan en uno. Efecto medido: utilizables 18 → 11, y se movieron **solo** los siete CREAR
+buscados — los nueve ACTUALIZAR quedaron intactos.
+
+Ojo al leer el resultado: los ACTUALIZAR de esas dos URLs del glosario llegan con `wp_post_id: None`
+(no son posts de `/colombia`), así que `wp_publish --aplicar` no puede escribirlos. Son evidencia de
+que el tema tiene dueño, no tareas ejecutables.
+
