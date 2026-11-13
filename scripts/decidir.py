@@ -1237,7 +1237,18 @@ def decidir():
                  # ipc» es el IPC. Sin esto el token acompaña y el tema se pierde (06-11-2026).
                  "tasa", "tasas", "incremento", "incrementos", "variacion",
                  # Ruido de dominio en las consultas: «debolucion del iva .COM», «WWW …».
-                 "com", "www", "net", "org"}
+                 "com", "www", "net", "org",
+                 # «buscar cufe» es la misma consulta que «consultar cufe»: el verbo de
+                 # navegación no es tema (13-11-2026, tres CREAR del mismo CUFE).
+                 "buscar",
+                 # La entidad que administra el trámite no es el tema: «dian cufe» y «cufe
+                 # dian consulta» son el CUFE, y su dueño es /verificar-factura-electronica
+                 # («Verificar CUFE en Colombia…»). Con «dian» como token obligatorio el
+                 # dueño no aparecía porque su título no dice «dian» (13-11-2026).
+                 "dian",
+                 # «Excedente significado» es la consulta de definición de /glosario/excedente;
+                 # el sustantivo de intención no identifica un tema distinto (13-11-2026).
+                 "significado"}
 
         def _parecido(a, b):
             """Typos y variantes de consulta: «debolucion» por «devolucion»."""
@@ -1292,6 +1303,19 @@ def decidir():
                         _cubre += 1
                 if _cubre == len(carga):
                     _mej.append((_impresiones(_p.get("slug")), _p))
+            if not _mej:
+                # Fuera de `posts` también hay dueños vivos: el glosario vive en
+                # /colombia/glosario/<slug> y no está ni en post-sitemap.xml ni en
+                # /wp/v2/posts, así que el gate no lo veía. Medido el 13-11-2026:
+                # «Egresos» y «Excedente» entraban como CREAR mientras
+                # /glosario/que-es-un-egreso-en-contabilidad sumaba 26.082 impresiones
+                # y /glosario/excedente 4.923, las dos con clics reales.
+                for _u, _d in (metricas_gsc or {}).items():
+                    _s = str(_u).rstrip("/").split("/")[-1].lower()
+                    _segs = [x for x in _s.split("-") if x]
+                    if _segs and all(any(_misma(_w, _z) for _z in _segs) for _w in carga):
+                        _mej.append(((_d or {}).get("impresiones") or 0,
+                                     {"id": None, "slug": _s, "titulo": _s, "url": str(_u)}))
             if not _mej:
                 return None
             return max(_mej, key=lambda m: m[0])[1]
@@ -1393,6 +1417,7 @@ def decidir():
             _n = sum(1 for x in set(_a) for y in set(_b) if _igual(x, y))
             return e if _n >= 2 else None
 
+        _temas_vistos = {}
         for _t in tareas:
             if _t.get("ya_producida"):
                 continue
@@ -1403,6 +1428,29 @@ def decidir():
                 continue
             if str(_t.get("accion", "")).upper() != "CREAR":
                 continue
+            # Consulta navegacional, no tema editorial: «www.devolucioniva.dnp.gov.co consultar
+            # saldo» lleva el dominio en la keyword y una pieza no le sirve a nadie (13-11-2026).
+            if re.search(r"\bwww\b|[\w-]+\.(gov|com|co|net|org)\b",
+                         str(_t.get("keyword_principal") or _t.get("titulo") or ""), re.I):
+                _t["ya_producida"] = True
+                _t["razones"] = list(_t.get("razones") or []) + [
+                    "DESCARTADA: consulta navegacional (la keyword trae un dominio), no es un tema "
+                    "para un artículo."]
+                _descartadas += 1
+                continue
+            # Dos CREAR del mismo plan con el mismo sustantivo son la misma pieza («dian
+            # cufe», «cufe dian consulta», «buscar cufe»). Queda la primera y el resto se
+            # marca: si no, el productor puede gastar dos turnos en el mismo artículo.
+            _clave = " ".join(sorted(set(_toks(_t.get("keyword_principal")
+                                               or _t.get("titulo") or ""))))
+            if _clave:
+                if _clave in _temas_vistos:
+                    _t["ya_producida"] = True
+                    _t["razones"] = list(_t.get("razones") or []) + [
+                        f"DESCARTADA: mismo tema que «{_temas_vistos[_clave]}» en este plan."]
+                    _descartadas += 1
+                    continue
+                _temas_vistos[_clave] = _t.get("task_id")
             _dueno = _dueno_vivo(_t)
             if _dueno:
                 _t["ya_producida"] = True
