@@ -413,6 +413,27 @@ texto compilado en el normograma: https://normograma.dian.gov.co/dian/compilacio
 | **IVA — personas naturales que no se registran como responsables** | ingresos brutos totales de la actividad **inferiores a 3.500 UVT** (más: un solo establecimiento, sin franquicia, no usuario aduanero, sin contratos individuales ≥ 3.500 UVT, consignaciones ≤ 3.500 UVT) | artículo 437 del Estatuto Tributario (parágrafo 3, mod. art. 4 Ley 2010 de 2019) |
 | **IVA — personas naturales del SIMPLE** | ingresos brutos **inferiores a 3.500 UVT** no son responsables de IVA | artículo 437 del Estatuto Tributario (parágrafo 4) |
 
+### 4-bis.6 Quién es agente de retención y qué debe hacer (verificado 16-11-2026)
+
+Verificado contra el texto compilado del Estatuto Tributario (`estatuto.co/<artículo>`) y el DUR
+1625 de 2016 en el normograma de la DIAN. Citas literales, copiadas con `citas.py --fuente`.
+
+| Hecho | Dato | Norma | Cita textual |
+|---|---|---|---|
+| **Quiénes son agentes de retención** | entidades de derecho público, fondos de inversión y de valores, fondos de pensiones, consorcios, comunidades organizadas, uniones temporales, y las demás personas naturales o jurídicas, sucesiones ilíquidas y sociedades de hecho que intervengan en operaciones donde deban retener por mandato legal | artículo 368 del Estatuto Tributario | «Son agentes de retención o de percepción, las entidades de derecho público, los fondos de inversión, los fondos de valores, los fondos de pensiones de jubilación e invalidez, los consorcios, las comunidades organizadas, las uniones temporales» |
+| **La ley, no la DIAN, crea al agente de retención** | la calidad sale de la ley; la DIAN autoriza o designa **autorretenedores** y suspende la autorización | artículo 368 del Estatuto Tributario (parágrafo 1) | «Radica en el Director de Impuestos y Aduanas Nacionales, la competencia para autorizar o designar a las personas o entidades que deberán actuar como autorretenedores y suspender la autorización cuando a su juicio no se garantice el pago de los valores autorretenidos.» |
+| **Responsabilidad si no practica la retención** | responde por la suma que estaba obligado a retener, con derecho de reembolso contra el contribuyente; las sanciones son de su exclusiva responsabilidad | artículo 370 del Estatuto Tributario | «No realizada la retención o percepción, el agente responderá por la suma que está obligado a retener o percibir, sin perjuicio de su derecho de reembolso contra el contribuyente, cuando aquél satisfaga la obligación. Las sanciones o multas impuestas al agente por el incumplimiento de sus deberes serán de su exclusiva responsabilidad.» |
+| **Declaración mensual de retenciones** | mensual, aunque el pago se haga después; se refiere a las retenciones que **debieron** efectuar | artículo 382 del Estatuto Tributario | «Los agentes de retención en la fuente deberán presentar declaración mensual de las retenciones que debieron efectuar durante el respectivo mes, de conformidad con lo establecido en los artículos 604 al 606, inclusive.» |
+| **Retención por otros ingresos (compras de bienes muebles y demás)** | **2,5 %** sobre el valor total del pago | artículo 1.2.4.9.1 del DUR 1625 de 2016 | «todos los pagos o abonos en cuenta, susceptibles de constituir ingreso para quien los recibe, que efectúen las personas jurídicas, sociedades de hecho, las demás entidades y personas naturales que tengan la calidad de agentes retenedores por conceptos que al 27 de junio de 1985 (D. O. 37030) no estuvieren sometidos a retención en la fuente, deberán someterse a una retención del dos punto cinco por ciento (2.5%) sobre el valor total del pago o abono en cuenta.» |
+| **Base mínima general (otros ingresos y compras)** | **10 UVT = $523.740** con la UVT de 2026 · ⚠️ la cifra de **27 UVT** es «Legislación Anterior»: el literal i) del art. 1.2.4.4.1 fue **sustituido** por el art. 6 del Decreto 572 de 2025 | artículo 1.2.4.4.1 del DUR 1625 de 2016, literal i), sustituido por el Decreto 572 de 2025 | «Los que tengan una cuantía inferior a diez (10) UVT.» |
+| **Base mínima por compras y servicios: operación por operación** | se analiza cada pago, sin acumular operaciones del mismo día | artículo 1.2.4.4.1 del DUR 1625 de 2016 | «se tendrán en cuenta las operaciones individualmente consideradas, sin que proceda la acumulación de operaciones» |
+| **Sanción por no expedir el certificado** | **5 %** del valor de los pagos o abonos de los certificados no expedidos | artículo 667 del Estatuto Tributario | «incurrirán en una multa equivalente al cinco por ciento (5%) del valor de los pagos o abonos correspondientes a los certificados no expedidos.» |
+| **No consignar lo retenido tiene consecuencia penal** | la omisión de consignar retenciones o IVA genera responsabilidad penal; se extingue si se paga o compensa la obligación con intereses y sanciones | artículo 665 del Estatuto Tributario | «Cuando el agente retenedor o responsable del impuesto a las ventas extinga en su totalidad la obligación tributaria, junto con sus correspondientes intereses y sanciones, mediante pago o compensación de las sumas adeudadas, no habrá lugar a responsabilidad penal.» |
+
+> ⚠️ El literal i) del artículo 1.2.4.4.1 del DUR que circula en muchos resúmenes dice **27 UVT**:
+> es el texto **anterior** al Decreto 572 de 2025 y la página compilada lo marca como «Legislación
+> Anterior». La base vigente es **10 UVT**. Con la UVT de 2026 ($52.374) eso da **$523.740**.
+
 ---
 
 ## 5. Lo que está en trámite (NO es ley — no se publica como vigente)

@@ -1774,3 +1774,47 @@ Ojo al leer el resultado: los ACTUALIZAR de esas dos URLs del glosario llegan co
 (no son posts de `/colombia`), así que `wp_publish --aplicar` no puede escribirlos. Son evidencia de
 que el tema tiene dueño, no tareas ejecutables.
 
+
+---
+
+## 31. Lo que dejó el refresh de agentes de retención (16-11-2026)
+
+### Entidades HTML (`&oacute;`) rompen la compuerta de keyword en H1 y H2
+
+`qa.ubicaciones_kw` saca el H1 del JSON y los H2 del HTML con `re.sub(r"<[^>]+>", " ")` + `sin_acentos`,
+pero **no desescapa entidades**. Un borrador escrito con `retenci&oacute;n` deja el H2 como
+`retenci&oacute;n`, `sin_acentos` no lo convierte en `retencion` y el check crítico «la keyword no
+aparece en ningún H2» cae con **0 H2** aunque el H2 la tenga a la vista. `texto_plano` sí desescapa, así
+que la densidad y los primeros párrafos pasan y el fallo parece inexplicable.
+
+Regla: el HTML del borrador va con **acentos UTF-8 reales**, no con entidades. Si se armó con
+entidades, convertirlas al ensamblar (`html.unescape` protegiendo `&amp;` de las URLs, que sí debe
+quedar escapado). Comprobación en un segundo: `qa.ubicaciones_kw` debe devolver ≥1 en «H2 (al menos uno)».
+
+### El «27 UVT» de las bases de retención es «Legislación Anterior»: la vigente es 10 UVT
+
+El literal i) del artículo 1.2.4.4.1 del DUR circula en resúmenes como **27 UVT**. En la página
+compilada ese texto aparece bajo el rótulo **«Legislación Anterior»**: el artículo 6 del Decreto 572 de
+2025 lo sustituyó por **10 UVT** ($523.740 con la UVT de 2026). Publicar 27 UVT es un error factual de
+$890.358 por operación. Mismo patrón de §12 (Estatuto compilado): antes de copiar un literal del DUR,
+leer qué rótulo lo precede.
+
+### La tarifa de arrendamiento de inmuebles (3,5 %) no está en el DUR compilado
+
+Se buscó «3,5 %», «3,5%» y «arrendamiento de bienes raíces» en el texto compilado del Decreto 1625 de
+2016 y **no aparece**: la única coincidencia de 3,5 % es la de servicios de software. Lo que sí está,
+literal, es el arrendamiento de bienes **distintos a los inmuebles al 4 %**. La tabla se publicó con
+esa fila y sin la de inmuebles; cuando una tarifa no se puede contrastar, se omite la fila entera, no se
+publica «porque todo el mundo la sabe».
+
+### `hechos.py` persigue también los nombres de decreto
+
+Una fila nueva que citaba «Decreto 1626 de 2001» tumbó la compuerta con `[decreto] «Decreto 1626»`
+aunque el resto del artículo estuviera respaldado. El corpus tiene que traer la fila con ese número:
+basta agregarla a `data/investigacion/<tema>.md` con su cita, y la compuerta cierra en 33/33.
+
+### El `--aplicar` deja el autor en el que tenía el post, otra vez
+
+Ya está en §12 y §25, y volvió a pasar: el post 230017 quedó con `author: 99` tras el apply. Como el
+pipeline no lo corrige solo, la verificación de cierre de **toda** ACTUALIZAR incluye
+`POST /posts/<id>` con `{"author": 109}` (`wp._req`, sin `/wp-json/wp/v2` delante) y relectura.
