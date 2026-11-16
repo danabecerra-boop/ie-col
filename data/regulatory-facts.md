@@ -323,6 +323,23 @@ Decreto 1625 de 2016. Un artículo que diga un porcentaje distinto a este cuadro
 | **Conciliación fiscal** | Obligatoria para quien lleva contabilidad: sistema de control o de conciliaciones entre los marcos técnicos NIIF y el Estatuto. Incumplirla se tiene como **irregularidad en la contabilidad** para efectos sancionatorios | artículo 772-1 del Estatuto Tributario (adicionado por el art. 137 de la Ley 1819 de 2016) — cita: «Sin perjuicio de lo previsto en el artículo 4o de la Ley 1314 de 2009, los contribuyentes obligados a llevar contabilidad deberán llevar un sistema de control o de conciliaciones de las diferencias que surjan entre la aplicación de los nuevos marcos técnicos normativos contables y las disposiciones de este Estatuto.» |
 | **Sanción por libros de contabilidad** | **0,5 %** del mayor valor entre patrimonio líquido e ingresos netos del año anterior, **sin exceder 20.000 UVT** | artículo 655 del Estatuto Tributario — cita: «la sanción por libros de contabilidad será del medio por ciento (0.5%) del mayor valor entre el patrimonio líquido y los ingresos netos del año anterior al de su imposición, sin exceder de 20.000 UVT.» |
 
+### 4-bis.2 Procedimiento de fiscalización: plazos y firmeza
+
+| Concepto | Dato | Norma |
+|---|---|---|
+| **Requerimiento especial: término para notificarlo** | **3 años** desde el vencimiento del plazo para declarar (desde la presentación si fue extemporánea; desde la solicitud de devolución si hay saldo a favor) | artículo 705 del Estatuto Tributario |
+| **Respuesta al requerimiento especial** | **3 meses** contados desde la notificación | artículo 707 del Estatuto Tributario |
+| **Liquidación oficial de revisión** | **6 meses** siguientes al vencimiento del término de respuesta; se suspende **3 meses** si hay inspección tributaria de oficio | artículo 710 del Estatuto Tributario |
+| **Firmeza de la declaración** | **3 años** sin requerimiento especial notificado · **6 años** para sujetos de precios de transferencia | artículo 714 del Estatuto Tributario |
+| **Recurso de reconsideración** | **2 meses** desde la notificación · la vía directa a la jurisdicción contencioso administrativa es de **4 meses** | artículo 720 del Estatuto Tributario |
+| **Aceptar los hechos en la respuesta al requerimiento especial** | la sanción por inexactitud se reduce a la **cuarta parte** de la planteada | artículo 709 del Estatuto Tributario |
+| **Aceptar los hechos después de la liquidación oficial** | la sanción por inexactitud se reduce a la **mitad** | artículo 713 del Estatuto Tributario |
+| **Sanción por corrección tras el emplazamiento para corregir** | **20 %** del mayor valor a pagar o del menor saldo a favor | artículo 644 del Estatuto Tributario |
+| **Interés moratorio DIAN** | tasa de usura de crédito de consumo **menos 2 puntos**; usura de noviembre de 2026: **28,34 %** efectivo anual (Resolución 1707 de 2026 de la Superintendencia Financiera) → mora **26,34 %** efectivo anual (cifra derivada) | artículo 635 del Estatuto Tributario |
+
+> La tasa de mora se mueve cada mes con la certificación de la Superintendencia Financiera: un
+> artículo que la publique debe decir el mes al que corresponde.
+
 ### 4-bis.1 Sanciones de la UGPP (aportes parafiscales, Ley 1607 de 2012 art. 179)
 
 | Conducta | Sanción | Norma |
