@@ -89,7 +89,14 @@ es tan grave como un dato falso.
 | **Recargo extra diurno** | **25 %** | CST, art. 168 (num. 2) | 2026-10-22 |
 | **Recargo extra nocturno** | **75 %** | CST, art. 168 (num. 3) | 2026-10-22 |
 | **Recargo dominical / festivo** | **90 % desde el 1 de julio de 2026**; 100 % desde el 1 de julio de 2027 | Ley 2466 de 2025 (art. 14, parágrafo transitorio: 80 % desde jul-2025, 90 % desde jul-2026, 100 % desde jul-2027) | 2026-10-22 |
-| Recargos acumulables | **No se acumulan entre sí**: cada recargo se liquida de forma exclusiva | CST, art. 168 (num. 4) | 2026-10-22 |
+| Recargos acumulables | **No se acumulan entre sí**: cada recargo se liquida de forma exclusiva | CST, artículo 168 (num. 4) | 2026-11-17 |
+| **Trabajo nocturno (artículo)** | De **7:00 p. m. a 6:00 a. m.**; el recargo nocturno se paga «por el solo hecho de ser nocturno» | Código Sustantivo del Trabajo, artículo 160, modificado por el artículo 10 de la Ley 2466 de 2025 | 2026-11-17 |
+| **Límite del trabajo suplementario (artículo)** | **2 horas extra al día y 12 a la semana**, diurnas o nocturnas | Código Sustantivo del Trabajo, artículo 167A, modificado por el artículo 13 de la Ley 2466 de 2025 | 2026-11-17 |
+| **Registro del trabajo suplementario (artículo)** | El empleador debe llevar registro con nombre, actividad y número de horas, precisando si son diurnas o nocturnas, y entregarlo al trabajador que lo pida y a las autoridades | Código Sustantivo del Trabajo, artículo 162 (num. 2), modificado por el artículo 12 de la Ley 2466 de 2025 | 2026-11-17 |
+| **Trabajo dominical o festivo (artículo)** | **100 %** sobre el salario ordinario en proporción a las horas laboradas; parágrafo transitorio: 80 % desde jul-2025, **90 % desde jul-2026**, 100 % desde jul-2027 | Código Sustantivo del Trabajo, artículo 179, modificado por el artículo 14 de la Ley 2466 de 2025 | 2026-11-17 |
+| **Ley 2466 de 2025 (reforma laboral)** | Vigente; reescribió los artículos 160, 161, 162, 167A y 179 del CST | Ley 2466 de 2025 (Congreso de la República) | 2026-11-17 |
+| **Ley 2101 de 2021 (jornada gradual)** | Reducción gradual: 47 h (a los 2 años), 46 h (a los 3), y **2 horas cada año hasta 42 h** desde el cuarto año | Ley 2101 de 2021, artículo 3 (implementación gradual) | 2026-11-17 |
+| **Ley 1920 de 2018 (excepción)** | Exceptúa al sector de la seguridad del límite de trabajo suplementario | parágrafo del artículo 167A del CST | 2026-11-17 |
 | Cesantías | 1 salario mensual por año trabajado | CST, art. 249 | 2026-10-22 |
 | Cesantías (artículo) | Un salario mensual por año trabajado; la liquidación definitiva se hace al 31 de diciembre de cada año o al terminar el contrato | Código Sustantivo del Trabajo, artículo 249 · Ley 50 de 1990, artículo 99 | 2026-11-11 |
 | Base de liquidación de cesantías (artículo) | Último salario mensual devengado; si varió en los 3 últimos meses o es variable, promedio de lo devengado en el último año | Código Sustantivo del Trabajo, artículo 253 | 2026-11-11 |
@@ -209,7 +216,29 @@ Fuente: https://cancilleria.gov.co/normograma/compilacion/docs/circular_mintra_0
 > responde con las **182 efectivas**; la pregunta «en cuánto se divide el salario» se responde con
 > **210**. Mezclarlas produce una tabla de nómina mal liquidada.
 
-### 2.4 Calendario legal del salario mínimo (aplica cada año)
+### 2.4 Valores en pesos de la hora extra y los recargos (SMLMV 2026, jornada de 42 h)
+
+Aritmética sobre dos datos ya verificados: el SMLMV 2026 ($1.750.905) y el divisor de 210 horas.
+No es una cifra nueva de la ley: es la multiplicación que la ley manda hacer.
+
+| Concepto | Recargo adicional | Valor con el SMLMV (jornada de 42 h) |
+|---|---|---|
+| Hora ordinaria | — | **$8.338** ($8.337,64) |
+| Hora ordinaria, jornada de 44 h (hasta el 14 de julio de 2026) | — | **$7.959** ($7.958,66) |
+| Hora nocturna en jornada ordinaria | 35 % | **$11.256** (hora + 35 %) |
+| Hora extra diurna | 25 % | **$10.422** |
+| Hora extra nocturna | 75 % | **$14.591** |
+| Recargo dominical o festivo, jornada ordinaria | 90 % | **$7.504** adicionales (total $15.842) |
+| Hora nocturna en domingo o festivo | 35 % + 90 % = **125 %** | **$10.422** adicionales (total $18.760) |
+| Hora extra diurna en domingo o festivo | 25 % + 90 % = **115 %** | $17.926 |
+| Hora extra nocturna en domingo o festivo | 75 % + 90 % = **165 %** | $22.095 |
+
+Las tres combinaciones con dominical son derivadas: el artículo 168 fija que sus propios recargos
+(35 %, 25 %, 75 %) **no se acumulan entre sí** (num. 4), mientras que el recargo del artículo 179
+responde a otra causa y se suma encima. Lo que **no** se publica es una «carga total» única: cada
+concepto se liquida por separado.
+
+### 2.5 Calendario legal del salario mínimo (aplica cada año)
 
 | Hito | Fecha | Norma |
 |---|---|---|
