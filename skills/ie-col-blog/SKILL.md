@@ -1818,3 +1818,38 @@ basta agregarla a `data/investigacion/<tema>.md` con su cita, y la compuerta cie
 Ya está en §12 y §25, y volvió a pasar: el post 230017 quedó con `author: 99` tras el apply. Como el
 pipeline no lo corrige solo, la verificación de cierre de **toda** ACTUALIZAR incluye
 `POST /posts/<id>` con `{"author": 109}` (`wp._req`, sin `/wp-json/wp/v2` delante) y relectura.
+
+---
+
+## 32. Lo que dejó el refresh de la guía general de retención (17-11-2026)
+
+### El 3,5 % del arrendamiento de inmuebles SÍ está en el DUR compilado — corrige §31
+
+La nota de §31 («esa tarifa no está en el texto compilado») era un fallo de búsqueda, no del decreto.
+El artículo 1.2.4.4.10 dice literal: «Los pagos o abonos en cuenta por servicios de arrendamiento de
+bienes inmuebles y de transporte de pasajeros están sujetos a la tarifa de retención del tres punto
+cinco por ciento (3.5%).» Comprobado con
+`citas.py --fuente <DUR> --grep "arrendamiento de bienes"`. Antes de omitir una fila por «no
+contrastable», probar dos o tres formulaciones del grep: una palabra de la tabla no siempre es la que
+usa el artículo.
+
+### `hechos.py` persigue cada `artículo N`: las filas nuevas van al corpus, no al texto
+
+Citar «artículo 580-1» o «artículos 588, 641 y 648» tumba la compuerta de hechos si `regulatory-facts.md`
+no trae esa fila, aunque la cita sea literal. Se agregan las dos filas (580-1 ineficacia de la
+declaración sin pago total, 588 correcciones que aumentan el impuesto) con su cita textual y su URL, y
+la compuerta cierra en 33/33.
+
+### El techo de 3.000 palabras se pelea con las tablas, y hay que presupuestarlo antes de escribir
+
+`qa.py` marca importante fuera de **1.800-3.000**, y el piso del vivo (2.776 en este caso) deja una
+ventana de ~220 palabras. Las tablas cuentan palabra por celda: un borrador armado de cero con seis
+tablas salió en **4.427** y hubo que recortar 1.450 en cuatro pasadas. Se planifica al revés: elegir
+las tablas primero y escribir la prosa para ~2.900 de total.
+
+### El `--aplicar` conserva la portada: la imagen generada se reporta, no se aplica
+
+Se genera y se sube la imagen nueva (PNG de 1.217 KB → JPG con `ffmpeg` para no comer 413), pero el
+apply mantiene el `featured_media` del post vivo. El artículo queda con imagen —la que ya tenía— y así
+se reporta; no se cambia la portada por fuera del pipeline.
+
