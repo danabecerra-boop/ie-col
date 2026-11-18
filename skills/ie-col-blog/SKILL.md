@@ -1853,3 +1853,49 @@ Se genera y se sube la imagen nueva (PNG de 1.217 KB → JPG con `ffmpeg` para n
 apply mantiene el `featured_media` del post vivo. El artículo queda con imagen —la que ya tenía— y así
 se reporta; no se cambia la portada por fuera del pipeline.
 
+
+---
+
+## 34. Lo que dejó el refresh del recargo dominical y festivo (18-11-2026)
+
+### El crítico de la Ley 100 también lo dispara un enlace del bloque related
+
+`qa.py` exige citar la Ley 100 de 1993 cuando el texto menciona `seguridad social|PILA|UGPP`. Además de
+la fila de la UGPP en las fuentes (§12), lo dispara un **ancla del bloque related**: el enlace a
+`/seguridad-social/` con el texto «Seguridad social en Colombia: aportes y descuentos». Un artículo de
+recargos o de festivos no tiene por qué citar la Ley 100, así que la salida es **cambiar el enlace por
+otro del mismo clúster** (aquí, `/recargo-nocturno-en-colombia/`), no añadir una norma que no
+corresponde. Antes de tocar el texto, buscar con qué palabra exacta se dispara:
+`re.finditer(r"seguridad\s+social|…|\bUGPP\b", texto_plano, re.I)` e imprimir el contexto.
+
+### `verificar.py --draft` recibe el `task_id`, NO el nombre del archivo
+
+El script hace `data/drafts/<valor>.json`. Pasarle `col-…-festivo.json` busca
+`…-festivo.json.json` y responde «no existe el borrador» después de haber verificado WordPress: parece
+un fallo de escritura y no lo es. Igual que `pipeline.py --tarea`.
+
+### La Ley 2578 de 2026 (festivo del 9 de julio) se cita por secretariasenado
+
+`alcaldiabogota.gov.co` y `mininterior.gov.co` **no abren desde el VPS** (URLError / RemoteDisconnected)
+y `sidn.ramajudicial.gov.co` responde 403. La vía que funciona es
+`http://secretariasenado.gov.co/senado/basedoc/ley_2578_2026.html`, que trae el artículo 6 completo y
+literal. La **Ley 51 de 1983 no está** ahí con ningún nombre de archivo probado (404) ni en el
+normograma de Cancillería: la regla de traslado al lunes se cita por **remisión del propio artículo 6**
+de la Ley 2578 («Se aplicarán las disposiciones de la ley 51 de 1983…»), y la fecha concreta de cada
+año se da como aritmética de calendario, no como cita.
+
+### El calendario de festivos se sostiene en el artículo 177, no en un listado administrativo
+
+Los días de fiesta están enumerados en el **artículo 177 del CST** (18 días, con jueves y viernes
+santos, Ascensión, Corpus Christi y Sagrado Corazón incluidos). Los 19 de 2026 son esos 18 más el del
+9 de julio de la Ley 2578. Así se respalda «Colombia tiene 19 festivos» sin inventar un acto
+administrativo que los numere, y se puede afirmar que el 8 y el 25 de diciembre son de fecha fija
+—están en la lista— y por eso no se trasladan.
+
+### El día compensatorio: excepcional elige, habitual recibe las dos cosas
+
+El resumen que circula —«ocasional: solo recargo; habitual: recargo + compensatorio»— está mal.
+El **artículo 180** da al trabajador excepcional el derecho a **elegir** entre descanso compensatorio
+remunerado y dinero; el **artículo 181** da al habitual descanso compensatorio **sin perjuicio** de la
+retribución en dinero. Es la corrección de fondo que justifica un refresh de este tema, y va con las dos
+citas literales de `pr006`.
