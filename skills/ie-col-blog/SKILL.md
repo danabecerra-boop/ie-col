@@ -731,6 +731,14 @@ no aparece y la compuerta cae. No se cambia el slug de una URL que rankea. Se us
 soporta (**`calcular seguridad social`**) y la variante «calculadora» se cubre en el texto. Verificar en
 `qa.py` antes de escribir: el mensaje sale como `✗ slug` en el bloque de keyword.
 
+### Una keyword con typo tampoco cabe: se corrige en la Estación 2
+
+`ahrefs.py` elige la «keyword principal» por **tráfico**, no por volumen, y puede devolver una errata
+(`ipoconsumo`, 450 búsquedas, por delante de `impoconsumo`, 1.700, misma URL y misma posición). Un typo
+no sirve para el borrador: `patron_kw` lo exige literal en H1, meta, primeros párrafos y densidad, así
+que el error terminaría escrito en el título. Al armar el plan se reemplaza por la forma correcta —el
+dato de Ahrefs la respalda— y la errata queda, si acaso, como variante en el cuerpo.
+
 ### DOS umbrales de densidad distintos, y solo uno bloquea
 
 `qa.py` pide 0,25 % de piso para una keyword de tres palabras; **Rank Math penaliza por debajo de 0,5 %**
@@ -1899,3 +1907,48 @@ El **artículo 180** da al trabajador excepcional el derecho a **elegir** entre 
 remunerado y dinero; el **artículo 181** da al habitual descanso compensatorio **sin perjuicio** de la
 retribución en dinero. Es la corrección de fondo que justifica un refresh de este tema, y va con las dos
 citas literales de `pr006`.
+
+---
+
+## 35. Lo que dejó el refresh del impoconsumo (18-11-2026)
+
+### `qa.py` prohíbe el token `USD`: el umbral legal de los vehículos se escribe en palabras
+
+`MONEDA_EXTRANJERA` incluye `\bUSD\b` y `US\$`, así que escribir la literal de la ley
+—«valor FOB igual o superior a USD $30.000»— deja la pieza en **ROJO** por moneda extranjera,
+aunque la cifra sea la del artículo 512-3. La tabla y el texto dicen **«30.000 dólares»**; la
+cita literal con `USD` se queda en `_verificacion.json`, que no pasa por el QA. Regla: cuando
+una norma fija un umbral en dólares, se publica en palabras y se verifica en la cita.
+
+### Un `Ley N` nuevo exige fila en el corpus, igual que los artículos y los decretos
+
+`hechos.py` tumbó la corrida por «Ley 1816»: la afirmación era correcta (el impuesto al consumo
+de licores que administran los departamentos) y la cita estaba lista, pero la ley no existía en
+`regulatory-facts.md` ni en `data/investigacion/`. Se agregan las filas con su cita textual del
+título de la ley desde `secretariasenado.gov.co` y vuelve a VERDE 21/21. Vale para cualquier
+norma que el artículo nombre por primera vez: **si la ley no está en el corpus, la compuerta la
+trata como cifra inventada.**
+
+### Al recortar por palabras, verificar el balance de bloques después de CADA edición
+
+Bajar de 3.116 a 2.992 palabras se hace con `patch` sobre los fragmentos HTML, y un
+reemplazo mal armado puede llevarse el `<!-- /wp:paragraph -->` o el encabezado vecino: el
+texto sigue leyéndose bien, `qa.py` no lo detecta, y el bloque queda partido en Gutenberg.
+El chequeo de cierre es barato y va después de cada recorte: contar `<!-- wp:X -->` contra
+`<!-- /wp:X -->` de cada tipo y `<p>` contra `</p>`; deben coincidir exactamente.
+
+### Tres errores del artículo vivo que un refresh de impoconsumo corrige siempre
+
+- Las bolsas plásticas no «empiezan en 2025»: están gravadas desde el **1 de julio de 2017**
+  (artículo 512-15) y la tarifa se ajusta cada año con el IPC — **$73 por bolsa en 2026**, por la
+  Circular DIAN 000005 del 16-12-2025.
+- Las motocicletas no pagan 8 % en general: solo las de **cilindrada superior a 200 c. c.**
+- Licores, cervezas y cigarrillos **no** son impoconsumo nacional: tienen el impuesto al consumo
+  departamental de la Ley 1816 de 2016 y no se declaran en el formulario 310.
+
+### El borde de 3.000 palabras se decide antes de escribir las tablas
+
+Cinco tablas aportan ~250 palabras al conteo y el artículo quedó en 2.992 con 13 H2. Cuando el
+tema pide tabla de tarifas + tabla de cálculo + comparativa, el presupuesto de prosa baja a
+~2.500 palabras: se escribe más corto desde el principio, no se recorta después (cada pasada de
+recorte es una oportunidad de romper un bloque).

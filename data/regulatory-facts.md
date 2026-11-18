@@ -74,6 +74,23 @@ es tan grave como un dato falso.
 | **CIIU Rev. 5 A.C. — cambio estructural** | La antigua sección J «Información y comunicaciones» se desagrega en dos secciones independientes | DANE, comunicado de prensa del 13 de agosto de 2026 | 2026-11-13 |
 | **Clases CIIU Rev. 4 A.C. citadas en la guía del RUT** | 4711 · 4719 · 4791 · 5611 · 5613 · 6201 · 6202 · 6920 · 7020 · 4321 · 4322 · 4520 · 4921 · 4923 · 6810 · 6820 · 7730 · 8610 · 9602, cada una con el título literal del anexo | Resolución 000227 de 2025, capítulo 5 (CIIU Rev. 4 A.C. 2020) | 2026-11-13 |
 
+### 1.4 Impuesto nacional al consumo — impoconsumo (verificado 18-11-2026)
+
+| Hecho | Valor | Norma | Verificado |
+|---|---|---|---|
+| **Hecho generador** | La venta o prestación al consumidor final, o la importación por el consumidor final, de los bienes y servicios enumerados en el artículo 512-1 | artículo 512-1 del Estatuto Tributario | 2026-11-18 |
+| **Tarifa de telefonía, datos, internet y navegación móvil** | **4 %** sobre la totalidad del servicio, sin incluir IVA. En la porción de datos, internet y navegación móvil se grava solo el monto que exceda **1,5 UVT mensuales** (= $78.561 con la UVT de 2026) | artículo 512-2 del Estatuto Tributario | 2026-11-18 |
+| **Tarifa en restaurantes, cafeterías, panaderías, bares y catering** | **8 %** sobre el precio total de consumo, incluidas bebidas y valores adicionales; la propina voluntaria **no** hace parte de la base | artículo 512-1 numeral 3 y artículo 512-9 del Estatuto Tributario | 2026-11-18 |
+| **Bienes gravados a la tarifa del 8 %** | Vehículos automóviles de tipo familiar, camperos y pick-up con valor FOB **inferior a 30.000 dólares**; motocicletas de cilindrada **superior a 200 c. c.**; yates y embarcaciones de recreo | artículo 512-3 del Estatuto Tributario | 2026-11-18 |
+| **Bienes gravados a la tarifa del 16 %** | Vehículos familiares, camperos y pick-up con valor FOB **igual o superior a 30.000 dólares**; aeronaves de uso privado | artículo 512-4 del Estatuto Tributario | 2026-11-18 |
+| **Bolsas plásticas** | **$73 por bolsa en 2026** (tarifa plena); las bolsas con soluciones ambientales pagan 0 %, 25 %, 50 % o 75 % según el nivel de impacto 1 a 4 | artículo 512-15 del Estatuto Tributario y Circular DIAN 000005 del 16-12-2025 | 2026-11-18 |
+| **No responsables del INC de restaurantes y bares** | Personas naturales con ingresos brutos de la actividad **inferiores a 3.500 UVT** (= $183.309.000 con la UVT de 2026) en el año anterior **y** máximo un establecimiento de comercio | artículo 512-13 del Estatuto Tributario | 2026-11-18 |
+| **Franquicias** | El expendio de comidas y bebidas bajo franquicia **no** causa impoconsumo: queda gravado con IVA | artículo 512-1 numeral 3 del Estatuto Tributario | 2026-11-18 |
+| **Exclusión territorial** | El impuesto no aplica en el departamento del Amazonas ni en el Archipiélago de San Andrés, Providencia y Santa Catalina, salvo lo previsto en el artículo 512-7 | artículo 512-1, parágrafo 3, del Estatuto Tributario | 2026-11-18 |
+| **Periodicidad** | **Bimestral**: enero-febrero, marzo-abril, mayo-junio, julio-agosto, septiembre-octubre, noviembre-diciembre | artículo 512-1, parágrafo 1, del Estatuto Tributario | 2026-11-18 |
+| **Formulario de declaración** | **310 — Declaración Impuesto Nacional al Consumo**, bimestral; el formulario lo prescribe la DIAN | artículo 1.6.1.13.2.32 del Decreto 1625 de 2016 (sustituido por el Decreto 2229 de 2023) y formulario 310 de la DIAN | 2026-11-18 |
+| **Impuestos descontables** | No genera descontables en IVA; es **costo deducible en renta** como mayor valor del bien o servicio adquirido | artículo 512-1 del Estatuto Tributario | 2026-11-18 |
+
 
 ---
 

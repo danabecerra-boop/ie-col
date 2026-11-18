@@ -41,6 +41,7 @@ fuentes:
       cadencia: diaria
       grupo: oficial
       estado_medido: OK
+      comunicados_api: "MEDIDO 17-11-2026 (14:00): los comunicados de prensa SI se pueden leer enteros. El listado es una biblioteca de SharePoint del subsitio /Prensa y su REST responde anonima: /Prensa/_api/web/lists/GetByTitle('Comunicados de Prensa')/items?$select=Id,Title,Created,FileRef&$orderby=Created desc&$top=8. El contador por anio («Anio : 2026 (198)») sirve de campanario: si sube, hay comunicado nuevo y la API dice cual. Ya no hay que declarar esta fuente NO VERIFICABLE."
       nota: "200. Sin RSS util: el radar lee la portada y la seccion de normatividad. Es la fuente numero uno del blog. MEDIDO 06-11-2026 (20:00): el listado de resoluciones es /normatividad/Paginas/Resoluciones.aspx (200, tabla con filtro de anio, se lee en el navegador; /normatividad/Paginas/default.aspx da 404). La ruta vieja de comunicados /Prensa/Paginas/Comunicados.aspx da 404: la que sirve es /Prensa/Paginas/HistoricoComunicadosPrensa.aspx, que expone la lista 2026 completa (193 comunicados) al expandir el anio en el navegador. El indice de prensa esta en /Prensa/Paginas/Inicio.aspx."
       secciones:
         - https://www.dian.gov.co/normatividad/Paginas/default.aspx
@@ -125,7 +126,8 @@ fuentes:
       peso: 8
       cadencia: semanal
       grupo: oficial
-      estado_medido: 303 en la raiz; OK vía lector público (29-10-2026)
+      estado_medido: "303 y bucle de redirecciones (17-11-2026): /prensa/boletines-y-comunicados/boletines-2026 responde 303 hacia /home y en el navegador da ERR_TOO_MANY_REDIRECTS; el lector devuelve la cascara sin piezas"
+      nota_fresca: "La via que si funciona es el listado de noticias del II semestre, https://www.minhacienda.gov.co/noticias-ii-sem-2026: 200 por el lector (48.849 b) y trae fecha por pieza. Ahi se leyo el 17-11 «Gobierno no impondra IVA a la canasta familiar» y la nota del FMI. No usar la ruta de boletines hasta que deje de redirigir."
       nota: "La raiz responde 303 y en la corrida del 29-10-2026 el acceso directo se quedaba ahi. NO es un bucle de redirecciones con el lector: con scripts/leer_fuente.py se lee la portada completa (49.146 caracteres) y el listado /prensa/boletines-y-comunicados/boletines-2026 (65.106 caracteres). Sus noticias recientes son de presupuesto, deuda y emergencia; para pymes rara vez hay algo. MEDIDO 09-11-2026: el listado NO trae fechas visibles y el navegador cae en ERR_TOO_MANY_REDIRECTS, pero cada PDF si las declara: se abre la URL del boletin con ?download=true por el lector y se lee el encabezado «Published Time». Asi se fecho el corte (el mas nuevo, 05-11) sin adivinar el orden de la lista."
 
     - nombre: Supersociedades
