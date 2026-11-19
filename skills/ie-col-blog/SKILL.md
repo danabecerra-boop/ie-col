@@ -1778,10 +1778,15 @@ candidatas, todas ya refrescadas dentro de la ventana de 28 días**, y el plan q
 ACTUALIZAR utilizable. El umbral no es una preferencia estética: es la diferencia entre 9 refrescos
 servibles y cero.
 
-Regla: el job de plan corre `oportunidad.py --escribir --min-clics 20` y comprueba el campo
-`min_clics` del archivo antes de `decidir.py`. Si una corrida se lanzó sin flags, se rehace con 20 —
-el archivo es el único sitio donde queda registrado el umbral, y pisarlo hacia arriba no se nota
-hasta que el productor no tiene qué hacer.
+Regla: el job de plan corre `oportunidad.py --escribir` **con el umbral que ya trae el archivo**
+(`min_clics` de `data/oportunidades.json`) y comprueba ese campo antes de `decidir.py`. Si una corrida
+se lanzó sin flags, se rehace con el valor vigente —el archivo es el único sitio donde queda registrado
+el umbral, y pisarlo hacia arriba no se nota hasta que el productor no tiene qué hacer—.
+
+El umbral ha ido bajando por necesidad, no por gusto: 40 (default) → 30 → 20 → **12** (19-11-2026).
+Con 12 el universo son 37 URLs y, tras la ventana de 28 días, quedan 6-7 utilizables por día: la cola
+alcanza para dos turnos y el día siguiente vuelve a necesitar el mismo cálculo. **No "restaurar" el
+default de 40** en la corrida de las 13:00: es exactamente el fallo que dejó el plan en cero el 13-11.
 
 ### El universo del gate no incluye el glosario: `/colombia/glosario/<slug>` no es un post
 
@@ -2017,3 +2022,42 @@ Es un método de la clase `WordPress`. Un script de apoyo que haga
 `import wp_publish as wp; wp.get_post_rest(id)` muere con `AttributeError`: hay que instanciar
 `wp.WordPress(base, env["WP_USER"], wp.normalize_password(...))` y llamar al método. La base es
 `WP_SITE_URL` (`https://blog.alegra.com/colombia`), nunca la raíz del dominio.
+
+---
+
+## 37. Lo que dejó el refresh del contrato de aprendizaje (19-11-2026)
+
+### La monetización de la cuota quedó en 1,5 SMLMV, y no es una «multa»
+
+El artículo 23 de la Ley 2466 de 2025 modificó el artículo 34 de la Ley 789 de 2002 y fijó la
+monetización en **1,5 salarios mínimos por cada aprendiz no vinculado** ($2.626.358 con el SMLMV
+de 2026). El artículo vivo seguía en «1 SMMLV» y además presentaba ese pago como «multa mensual de
+hasta 1,5 SMMLV»: dos errores en una línea. **No existe una sanción distinta de la monetización con
+cifra verificada**; si no se encuentra el acto que la fije, no se publica. El cálculo que sí se
+puede hacer —comparar vincular contra monetizar— se hace con esos dos números y con el nivel de
+riesgo de la empresa, nunca con un total único de carga patronal.
+
+### El extractor de `citas.py` omite las listas numeradas: cachear la fuente
+
+El artículo 81 del CST lista los porcentajes del apoyo en numerales («1. Si es una formación dual…
+2. Si es formación tradicional…»). `citas.py --fuente` imprimía el encabezado «así:» y saltaba los
+numerales, así que esas dos frases —las más importantes del artículo— quedaban sin cita posible.
+La salida fue la de §15: bajar la página con `leer_fuente.py --guardar`, escribir
+`data/cache_fuentes/<clave>.txt` con el texto completo y volver a comprobar con `citas.py`. Con el
+caché, las 21 afirmaciones salieron `CITA_LITERAL` a la primera. Antes de dar por no contrastable
+una cita que está en un numeral o en una fila de lista, mirar si el extractor la está tirando.
+
+### El auxilio de transporte no está en el artículo 81
+
+El vivo sumaba los $249.095 del auxilio al apoyo de sostenimiento y publicaba «cerca de
+$2.000.000 al mes». El artículo 81 no lo menciona al fijar el apoyo, y el auxilio tiene sus propias
+reglas para trabajadores dependientes. Lo correcto es publicar el apoyo por fase ($1.313.179 y
+$1.750.905), decir que sobre ese valor se liquidan prestaciones en la práctica o la dual, y remitir
+el auxilio a confirmación con el contador. Un costo inflado descuadra la caja igual que uno corto.
+
+### La duración máxima pasó de dos a tres años
+
+Es el dato que más se repite mal en el corpus: «el contrato de aprendizaje dura máximo dos años»
+era el texto del artículo 30 de la Ley 789 de 2002. El artículo 81 vigente dice «no superior a tres
+(3) años». En un refresh de este tema se revisan siempre tres cifras: duración, apoyo por fase y
+valor de la monetización.
