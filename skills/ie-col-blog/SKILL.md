@@ -1243,6 +1243,25 @@ renderizada por JS. Un 404 de verdad se comprueba, no se deduce.
 `ERR_TOO_MANY_REDIRECTS` en navegador) y la ruta que sí sirve es
 `/prensa/boletines-y-comunicados/boletines-2026`, una lista fechada de boletines.
 
+### Los decretos del Gobierno nacional se cierran con el listado mensual del DAPRE
+
+El radar no tenía cobertura de decretos: Presidencia publica comunicados (hechos de gobierno) y el
+normograma de la DIAN va con días de retraso. La lista que sí sirve, y **directa desde el VPS**, es
+
+```
+https://dapre.presidencia.gov.co/normativa/Paginas/decretos-<mes>-<año>.aspx
+```
+
+en minúsculas y con guiones (`decretos-noviembre-2026.aspx`), 200 con `leer_fuente.py` sin pasar por
+el lector. Cada ítem trae «DECRETO No. 1781 DEL 13 DE NOVIEMBRE DE 2026» más el objeto, ordenado de
+más nuevo a más viejo, así que se fecha el corte leyendo el primero. **Los caminos que dan 404 son
+`/normativa/normativa/decretos-2026` y `/normativa/normativa/decretos-<mes>-<año>`**: el listado vive
+en `/Paginas/` y el índice del año, en la página `/normativa` (bloque «Decretos <año>»).
+
+Dos precauciones: la lista se actualiza **con días de rezago** (el 19-11 su tope era el decreto del
+13-11), así que su tope se fecha y no se supone; y la mayoría de los decretos del mes son
+nombramientos, condecoraciones y encargos — se descartan por el objeto, no por el número.
+
 ## 16. En una ACTUALIZAR, el borrador lleva la categoría REAL del post vivo
 
 `wp_publish --aplicar` conserva la categoría del post de destino, así que si el borrador declara otra
@@ -1952,3 +1971,49 @@ Cinco tablas aportan ~250 palabras al conteo y el artículo quedó en 2.992 con 
 tema pide tabla de tarifas + tabla de cálculo + comparativa, el presupuesto de prosa baja a
 ~2.500 palabras: se escribe más corto desde el principio, no se recorta después (cada pasada de
 recorte es una oportunidad de romper un bloque).
+
+---
+
+## 36. Lo que dejó el refresh de INC o IVA en restaurantes (19-11-2026)
+
+### Un artículo viejo en estilos en línea no trae el sistema `ie-num` ni enlaces de producto válidos
+
+El vivo del post 233173 (agosto de 2026) estaba escrito con `style=` en línea, sin raíz
+`ie-num`, sin bloque de dato clave y **sin un solo enlace a landing de producto**: su CTA iba
+a `app.alegra.com/user/register` y su `utm_campaign` era `inc-vs-iva-…`, sin el prefijo
+`col-ie-`. En un refresh eso cae en el crítico «ningún enlace de producto lleva
+utm_campaign=col-ie-…» aunque el artículo esté perfecto. Al refrescar una pieza anterior a la
+línea IE COL, el cuerpo se reescribe en el sistema `ie-num` y se agregan **dos enlaces a
+landings de `productos_col.json` con `utm_campaign=col-ie-<slug>-tmd_blog` en los dos primeros
+apartados**; no basta con retocar el texto.
+
+### Un tope en UVT atado a los ingresos del año anterior se convierte con la UVT de ESE año
+
+El artículo 512-13 exige ingresos del año anterior inferiores a 3.500 UVT. Para 2026 se miran
+los ingresos de 2025 y se convierten con la UVT de 2025 ($49.799, Resolución DIAN 000193 de
+2024): **$174.296.500**. `data/regulatory-facts.md` traía la fila con $183.309.000 (UVT de
+2026) y contradecía el artículo correcto; se corrigió la fila. Regla: cuando la norma ata el
+tope a un año distinto del corriente, la UVT que se usa es la de ese año, no la vigente.
+
+### La keyword de una tarea de performance no viene en la tarea: se elige del slug y de GSC
+
+El digest trae `motivo`, `palanca` y los clics recuperables, no `keyword_principal`. Se elige
+una frase que el slug viva soporte (`inc o iva en restaurantes` sobre
+`inc-o-iva-en-restaurantes-colombia`) y que responda las consultas medidas. Con cinco palabras
+el piso de densidad es 0,15 %, o sea **al menos cinco apariciones contiguas** en 3.300
+palabras, y una de ellas tiene que caer en los primeros 110 palabras del texto visible: el H1
+no cuenta para ese check. Se resuelve abriendo el primer párrafo con la frase, no salpicándola
+después.
+
+### El piso del vivo manda sobre el techo de 3.000 palabras
+
+La URL viva medía 3.229 palabras con `medir_vivo.py`. El refresh quedó en 3.384 y el check de
+extensión (1.800-3.000) sale amarillo **por diseño**: recortar para cumplir el techo habría
+disparado el crítico «un refresh no puede recortar». Se reporta el número real y el amarillo.
+
+### `wp_publish` no tiene `get_post_rest` a nivel de módulo
+
+Es un método de la clase `WordPress`. Un script de apoyo que haga
+`import wp_publish as wp; wp.get_post_rest(id)` muere con `AttributeError`: hay que instanciar
+`wp.WordPress(base, env["WP_USER"], wp.normalize_password(...))` y llamar al método. La base es
+`WP_SITE_URL` (`https://blog.alegra.com/colombia`), nunca la raíz del dominio.
