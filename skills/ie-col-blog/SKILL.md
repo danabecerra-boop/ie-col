@@ -2131,3 +2131,76 @@ Este refresh cerró en **2.999** palabras con tres tablas (dimensionamiento del 
 comparativa de licencias) y 12 H2. El presupuesto se arma al revés: primero las tablas —cada celda
 cuenta palabra— y después la prosa para el resto. Recortar al final cuesta cuatro pasadas y cada una
 es una oportunidad de romper un bloque.
+
+---
+
+## 39. Lo que dejó el refresh del costo de un empleado con salario mínimo (20-11-2026)
+
+### El CST está partido en `pr00N` y cada página cubre ~30 artículos: mirar el mapa antes de buscar
+
+`citas.py --fuente` sobre una página del CST que no contiene el artículo devuelve el `--grep` vacío y
+parece que la norma no estuviera compilada. El reparto real de
+`secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo_pr00N.html`:
+
+| Página | Artículos |
+|---|---|
+| pr001 | 32–66 |
+| pr002 | 67–93 |
+| pr003 | 94–121 |
+| pr004 | 122–151 (aquí el 128) |
+| pr005 | 152–176 |
+| pr006 | 177–205 (aquí el 186) |
+| pr007 | 206–237 (aquí 230 y 232) |
+| pr008 | 238–267 (aquí 249 y 253) |
+| pr009 | 268–299 |
+| pr010 | 300–328 (aquí el 306) |
+
+Se comprueba en un paso con `leer_fuente.py --guardar` y `grep -oE 'ARTICULO [0-9]+' | head -1 / tail -1`.
+
+### `citas.py --fuente` trunca la salida: para leer la página completa, `leer_fuente.py --guardar`
+
+El volcado de `--fuente` viene acotado (~6 KB, con el aviso «acota con --grep»), así que un `grep` sobre
+lo que imprime encuentra solo la primera mitad del documento y hace creer que el artículo no está.
+Para recorrer una página larga se baja con `leer_fuente.py --url <URL> --guardar tmp/<x>.txt` y se
+busca ahí; después la cita se copia del bloque de `citas.py --fuente --grep` (el texto contra el que
+compara el verificador).
+
+### `ley_0050_1990.html` no existe en secretariasenado: la Ley 50 de 1990 se cita por la Cancillería
+
+Las rutas `ley_0050_1990.html`, `_pr001` y `_pr002` dan **404**. El texto del artículo 99 (intereses
+del 12 % anual y consignación antes del 15 de febrero) está literal en
+`https://cancilleria.gov.co/normograma/compilacion/docs/ley_0050_1990.htm`. Vale la regla general: si
+una ley no abre en secretariasenado, probar la compilación de la Cancillería antes de darla por
+inaccesible.
+
+### La tabla de ARL se cita por el artículo 13 del Decreto 1772 de 1994, no por el 1607 de 2002
+
+`regulatory-facts.md` atribuía las cinco tarifas al «Decreto 1072 de 2015 (tabla del Decreto 1607 de
+2002)», que está derogado por el artículo 9 del Decreto 768 de 2022. La fuente vigente es el
+**artículo 13 del Decreto 1772 de 1994**, compilado en el artículo 2.2.4.3.5 del Decreto 1072 de 2015,
+y fija por clase **valor mínimo, inicial y máximo** (clase I: 0,348 % · 0,522 % · 0,696 %). Las cifras
+que se publican son el **valor inicial** y hay que decirlo: un lector que coteje la norma va a ver tres
+columnas.
+
+### El widget-calculadora incrustado no se puede conservar en un refresh con el sistema `ie-num`
+
+El post 232125 traía una calculadora incrustada de 34 KB con su propio `<style>`, su `<script>` y su
+propio H2, que aportaba **371 palabras visibles** al conteo. Conservarla obliga a escribir todo el
+artículo con estilos en línea (dos hojas `<style>` disparan el aviso del QA) y deja el presupuesto de
+palabras en ~2.400 de prosa. Se retiró: la tabla de costos ya responde lo que la calculadora prometía y
+el respaldo JSON del post queda en `data/backups/post_<id>_<fecha>.json` antes de escribir, así que es
+recuperable. Al retirar un bloque así, subirlo al reporte —es una decisión de producto, no de redacción—.
+
+### `estado ≠ fecha`: el pipeline anuncia «la fecha pasa a HOY» y la fecha no cambia
+
+En este refresh el log de `EST 5` dijo «fecha: pasa a HOY», pero el `post_date` del payload lo ignora
+WordPress (§12) y la relectura del post devolvió la fecha original (2026-04-20). El resultado es el
+correcto —un refresco no cambia la fecha— pero **el log miente**; la fecha se comprueba con
+`GET /posts/<id>?context=edit`, no con lo que imprime el pipeline.
+
+### Score de Rank Math 80 con 0,25 % de densidad y el FAQ en h3
+
+Con 2.827 palabras y la keyword de tres palabras («empleado con salario mínimo») el techo práctico de
+densidad sin relleno quedó en 0,25 %, muy por debajo del 0,5 % que Rank Math premia, y el diagnóstico
+del score también marcó «FAQ: 0 preguntas» porque el bloque visible va como h3+p (§12). Se reporta el
+número real (80) y no se toca `updateSeoScore`.
