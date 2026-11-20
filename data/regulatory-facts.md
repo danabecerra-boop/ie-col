@@ -166,7 +166,7 @@ mínimo va en el cuerpo**, no en una nota al pie.
 |---|---|---|---|---|
 | **Salud** | **8,5 %** | **4 %** | **12,5 %** | Ley 100 de 1993, art. 204 (modificado por el art. 10 de la Ley 1122 de 2007) |
 | **Pensión** | **12 %** | **4 %** | **16 %** | Ley 100 de 1993, arts. 18 y 20 |
-| **Riesgos laborales (ARL)** | **0,522 % a 6,96 %** según la clase de riesgo | 0 % | 0,522 %–6,96 % | Decreto 1072 de 2015 (tabla del Decreto 1607 de 2002) |
+| **Riesgos laborales (ARL)** | **0,522 % a 6,96 %** según la clase de riesgo | 0 % | 0,522 %–6,96 % | artículo 13 del Decreto 1772 de 1994, compilado en el artículo 2.2.4.3.5 del Decreto 1072 de 2015 |
 | **Caja de compensación familiar** | **4 %** | 0 % | 4 % | Ley 21 de 1982 |
 | **SENA** | **2 %** | 0 % | 2 % | Ley 21 de 1982 |
 | **ICBF** | **3 %** | 0 % | 3 % | Ley 21 de 1982 |
@@ -194,8 +194,13 @@ Además: el **auxilio de transporte no es salario** y **no entra en la base de c
 | IV | Alto | **4,350 %** |
 | V | Máximo | **6,960 %** |
 
-100 % a cargo del empleador. Fuente: Decreto 1072 de 2015 (tabla del Decreto 1607 de 2002),
-https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=72173
+100 % a cargo del empleador. Fuente: artículo 13 del Decreto 1772 de 1994 (tabla de cotizaciones
+mínimas y máximas, compilado en el artículo 2.2.4.3.5 del Decreto 1072 de 2015); el Decreto 1607 de
+2002 quedó derogado por el artículo 9 del Decreto 768 de 2022,
+https://cancilleria.gov.co/normograma/compilacion/docs/decreto_1772_1994.htm
+
+Las cinco tarifas son el **valor inicial** de cada clase; el artículo 13 fija además un mínimo y un
+máximo por clase (p. ej. clase I: 0,348 % · 0,522 % · 0,696 %).
 
 ### 2.2.2 Fondo de Solidaridad Pensional (art. 27 Ley 100 de 1993, mod. Ley 797 de 2003)
 
