@@ -2076,3 +2076,58 @@ Es el dato que más se repite mal en el corpus: «el contrato de aprendizaje dur
 era el texto del artículo 30 de la Ley 789 de 2002. El artículo 81 vigente dice «no superior a tres
 (3) años». En un refresh de este tema se revisan siempre tres cifras: duración, apoyo por fase y
 valor de la monetización.
+
+---
+
+## 38. Lo que dejó el refresh de calamidad doméstica (20-11-2026)
+
+### El artículo 57 del CST vive en `codigo_sustantivo_trabajo_pr001.html`, no en pr006
+
+Buscar el artículo 57 en `pr006` (donde está el 81 del contrato de aprendizaje) devuelve cero
+coincidencias y hace pensar que la página compilada no trae el texto. Está en **pr001**, junto con
+los artículos 35 a 50 del Código Civil de parentesco. Y esa página **ya incluye la Ley 2466 de 2025**
+con las etiquetas de vigencia («<Numeral modificado por el artículo 15…>»), así que sirve como fuente
+del texto vigente y del cambio a la vez.
+
+### Los grados de parentesco no se citan con el CST: se citan con el Código Civil
+
+El literal c) del numeral 6 nombra «hasta el tercer grado de consanguinidad, segundo de afinidad o
+primero civil» pero **no enumera qué pariente cae en cada grado**. Eso hace inservible la tabla que
+más busca el lector («¿cubre a mi tío?»). El respaldo está en
+`secretariasenado.gov.co/senado/basedoc/codigo_civil_pr001.html`:
+
+- **artículo 37**: los grados de consanguinidad se cuentan por generaciones (nieto-abuelo segundo,
+  primos hermanos cuarto). De ahí sale que tíos y sobrinos queden en tercero.
+- **artículo 47**: la afinidad se califica por el grado de consanguinidad del cónyuge, y el mismo
+  artículo pone a los hermanos del cónyuge en segundo grado de afinidad (cuñados), de donde los
+  suegros quedan en primero.
+
+La cita literal respalda la **regla de conteo**, no la fila de la tabla: en `_verificacion.json` se
+declara así en `nota` («aritmética sobre la regla del artículo 37»), y aun así pasa la compuerta
+porque la cita es literal y contigua.
+
+### La licencia por luto tiene cuatro datos que el artículo vivo no traía
+
+`Ley 1280 de 2009` (numeral 10 del artículo 57): cinco días hábiles, hasta segundo de consanguinidad
+/ primero de afinidad / primero civil, y la frase que resuelve la confusión del clúster —«La grave
+calamidad doméstica **no incluye** la Licencia por Luto»—. El inciso de la **Ley 2388 de 2024** (art.
+11) suma al hijo, padre o madre de crianza. Son las cuatro cosas que hay que revisar en cualquier
+pieza de licencias.
+
+### `normalize_password()` recibe DOS argumentos
+
+`wp.normalize_password(usuario, clave)`, no la clave sola. Un script de apoyo que la llame con un
+argumento muere con `TypeError` antes de hacer la primera petición.
+
+### El nacimiento de un hijo se descuenta de la maternidad
+
+Artículo 236, parágrafo 1 del CST: la licencia de maternidad es «incompatible con la licencia de
+calamidad doméstica» y los días concedidos por esa causa «serán descontados de la misma». Es el aviso
+que evita pagar dos veces el mismo día y no está en el artículo vivo anterior.
+
+### Con 2.300 palabras de prosa se llega al techo de 3.000 si el tema pide tres tablas
+
+Este refresh cerró en **2.999** palabras con tres tablas (dimensionamiento del tiempo, parentescos y
+comparativa de licencias) y 12 H2. El presupuesto se arma al revés: primero las tablas —cada celda
+cuenta palabra— y después la prosa para el resto. Recortar al final cuesta cuatro pasadas y cada una
+es una oportunidad de romper un bloque.
