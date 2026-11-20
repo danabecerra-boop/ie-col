@@ -1252,15 +1252,30 @@ normograma de la DIAN va con días de retraso. La lista que sí sirve, y **direc
 https://dapre.presidencia.gov.co/normativa/Paginas/decretos-<mes>-<año>.aspx
 ```
 
-en minúsculas y con guiones (`decretos-noviembre-2026.aspx`), 200 con `leer_fuente.py` sin pasar por
-el lector. Cada ítem trae «DECRETO No. 1781 DEL 13 DE NOVIEMBRE DE 2026» más el objeto, ordenado de
-más nuevo a más viejo, así que se fecha el corte leyendo el primero. **Los caminos que dan 404 son
+en minúsculas y con guiones (`decretos-noviembre-2026.aspx`). Cada ítem trae «DECRETO No. 1781 DEL 13
+DE NOVIEMBRE DE 2026» más el objeto, ordenado de más nuevo a más viejo, así que se fecha el corte
+leyendo el primero. **Los caminos que dan 404 son
 `/normativa/normativa/decretos-2026` y `/normativa/normativa/decretos-<mes>-<año>`**: el listado vive
 en `/Paginas/` y el índice del año, en la página `/normativa` (bloque «Decretos <año>»).
+
+> ⚠️ **La vía directa no es estable.** El 19-11 respondió directo (13.117 caracteres) y el 20-11
+> devolvió **7.412 caracteres sin la lista** —el reto de JavaScript— mientras el lector sí la trajo
+> (35.069). Si el texto directo no contiene ni un `DECRETO No`, no es que no haya decretos: es la
+> cáscara. Se pasa por `leer_fuente.py`, que elige solo.
+
 
 Dos precauciones: la lista se actualiza **con días de rezago** (el 19-11 su tope era el decreto del
 13-11), así que su tope se fecha y no se supone; y la mayoría de los decretos del mes son
 nombramientos, condecoraciones y encargos — se descartan por el objeto, no por el número.
+
+### El Ministerio del Trabajo no tiene registro A: no es un bloqueo del VPS
+
+`www.mintrabajo.gov.co` responde **NXDOMAIN** (ni un registro A) y el dominio sin `www` solo publica
+IPv6 (`2801:15:400:1a::4`), al que el VPS no llega: el acceso directo da `URLError` y el lector
+devuelve `None` en `/` y en `/web/guest/home`. Medido el 20-11-2026, sexta pasada ciega seguida. Se
+declara **FALLIDA con ese motivo, nunca «sin novedad»**: es la fuente clave del salario mínimo, así
+que un anuncio de concertación solo se detectaría por prensa especializada.
+
 
 ## 16. En una ACTUALIZAR, el borrador lleva la categoría REAL del post vivo
 

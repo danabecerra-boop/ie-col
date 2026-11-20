@@ -66,6 +66,15 @@ fuentes:
       estado_medido: OK con navegador (02-11-2026); captcha intermitente el 30-10-2026
       nota: "Estado variable: el 29-10 y el 02-11-2026 se leyó completa con navegador (portada y /prensa/noticias traen titulares y fechas), pero el 30-10 devolvió un captcha BOTDEFENSE ('Validacion / El acceso a la URL fue denegado') en las cuatro corridas del día, y por acceso directo solo sirve cáscara JS. Conclusión: NO es un bloqueo permanente ni una fuente caída. Se intenta siempre con navegador; si aparece el captcha se declara FALLIDA con ese motivo — NUNCA 'sin novedad' — y se reintenta en la corrida siguiente. Mientras esté ciego, una ley o decreto sancionado solo se detecta por prensa (Actualícese) o por el normograma de la DIAN."
 
+    - nombre: DAPRE — Decretos del Gobierno nacional (listado mensual)
+      url: https://dapre.presidencia.gov.co/normativa/Paginas/decretos-noviembre-2026.aspx
+      rss: null
+      peso: 9
+      cadencia: diaria
+      grupo: oficial
+      estado_medido: OK directo desde el VPS (19-11-2026, 13.117 caracteres)
+      nota: "MEDIDO 19-11-2026: el listado mensual de decretos se lee DIRECTO desde el VPS, sin lector. La ruta es /normativa/Paginas/decretos-<mes>-<anio>.aspx (en minusculas y con guiones: decretos-noviembre-2026.aspx); cada item trae «DECRETO No. 1781 DEL 13 DE NOVIEMBRE DE 2026» + el objeto, ordenado de mas nuevo a mas viejo. /normativa/normativa/decretos-2026 y /normativa/normativa/decretos-<mes>-<anio> dan 404: el listado vive en /Paginas/. Sirve para cerrar el dia en materia de decretos —lo que el radar no tenia—; el indice del mes se encuentra en la pagina /normativa, en el bloque «Decretos <anio>». OJO: la lista se actualiza con dias de rezago, asi que su tope hay que fecharlo, no suponerlo."
+
     - nombre: Ministerio de Salud y Proteccion Social
       url: https://www.minsalud.gov.co
       rss: null
