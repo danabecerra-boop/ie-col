@@ -1,4 +1,4 @@
-# Hechos normativos verificados — Colombia (corte 2026-11-13)
+# Hechos normativos verificados — Colombia (corte 2026-11-20)
 
 Este archivo es la **fuente de verdad fiscal y laboral** del pipeline IE COL. Si un
 artículo contradice lo que dice acá, el artículo está mal. Si lo que dice acá no tiene
@@ -287,7 +287,7 @@ precios al consumidor (IPC).»
 
 Fuente: http://secretariasenado.gov.co/senado/basedoc/ley_0278_1996.html
 
-### 2.5 Salario integral (corte 2026-11-10)
+### 2.5-bis Salario integral (corte 2026-11-10)
 
 | Hecho | Valor 2026 | Norma | Verificado |
 |---|---|---|---|
@@ -308,6 +308,43 @@ Fuentes: `https://ugpp.gov.co/wp-content/uploads/2026/02/ABC-Trabajadores-depend
 
 > ⚠️ El salario mínimo 2026 es **transitorio** (Decreto 159 del 19 de febrero de 2026) y tiene demanda
 > de nulidad en curso: todo cálculo de salario integral 2026 lleva esa advertencia en el cuerpo (§2.1).
+
+### 2.6 Trabajo en día de descanso obligatorio: el día compensatorio (verificado 20-11-2026)
+
+El resumen que circula —«ocasional: solo recargo; habitual: recargo + compensatorio»— está **mal**.
+Son dos artículos distintos y en el primero el trabajador **elige**:
+
+| Hecho | Regla | Norma | Cita textual |
+|---|---|---|---|
+| **Trabajo excepcional en descanso obligatorio** | descanso compensatorio remunerado **o** retribución en dinero, **a elección del trabajador** | artículo 180 del CST, modificado por el artículo 30 de la Ley 50 de 1990 | «El trabajador que labore excepcionalmente el día de descanso obligatorio tiene derecho a un descanso compensatorio remunerado, o a una retribución en dinero, a su elección, en la forma prevista en el artículo anterior.» |
+| **Trabajo habitual en descanso obligatorio** | descanso compensatorio remunerado **sin perjuicio** de la retribución en dinero: recibe **las dos** | artículo 181 del CST, modificado por el artículo 31 de la Ley 50 de 1990 | «El trabajador que labore habitualmente en día de descanso obligatorio tiene derecho a un descanso compensatorio remunerado, sin perjuicio de la retribución en dinero prevista en el artículo 180 del Código Sustantivo del Trabajo.» |
+
+Fuente: http://secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo_pr006.html (arts. 177-205)
+
+> La jornada de 36 horas semanales del literal c) del artículo 20 tiene una regla propia en el segundo
+> inciso de ambos artículos: solo hay descanso compensatorio cuando el trabajo cae en domingo. No se
+> generaliza al régimen común de 42 horas.
+
+### 2.7 Contrato de aprendizaje (artículo 81 del CST vigente, verificado 20-11-2026)
+
+| Hecho | Valor 2026 | Norma | Cita textual |
+|---|---|---|---|
+| **Naturaleza** | contrato **laboral especial** y a término fijo | artículo 81 del CST, modificado por el artículo 21 de la Ley 2466 de 2025 | «El contrato de aprendizaje es un contrato laboral especial y a término fijo, que se rige por las normas sustantivas del Código Sustantivo del Trabajo» |
+| **Duración máxima** | **3 años** (antes: 2 años, texto del artículo 30 de la Ley 789 de 2002) | artículo 81 del CST vigente | «por cualquier tiempo determinado no superior a tres (3) años» |
+| **Apoyo de sostenimiento — formación dual** | 1.er año **75 %** del SMLMV = **$1.313.179**; 2.º año **100 %** = **$1.750.905** | artículo 81, literal d, num. 1, del CST | «1. Si es una formación dual, el aprendiz recibirá como mínimo durante el primer año el equivalente al setenta y cinco por ciento (75%) de un (1) salario mínimo legal mensual vigente y durante el segundo año el equivalente al cien por ciento (100%) de un (1) salario mínimo legal mensual vigente.» |
+| **Apoyo — formación tradicional** | fase lectiva **75 %** = **$1.313.179**; fase práctica **100 %** = **$1.750.905** | artículo 81, literal d, num. 2, del CST | «2. Si es formación tradicional, el aprendiz recibirá como mínimo en la fase lectiva el equivalente al setenta y cinco por ciento (75%) de un (1) salario mínimo mensual vigente y en la parte práctica, el apoyo del sostenimiento será equivalente al cien por ciento (100%) de un salario mínimo mensual legal vigente.» |
+| **Seguridad social** | fase lectiva: salud y ARL a cargo de la empresa; fase práctica o dual: como trabajador dependiente (pensión, salud, ARL) **y con prestaciones** | artículo 81 del CST | «Durante la fase lectiva, el aprendiz estará cubierto por el sistema de seguridad social en salud y riesgos laborales, pagado plenamente por la empresa como dependiente.» |
+| **Cuota de aprendices** | empresas con **15 trabajadores o más**, 1 aprendiz por cada 20 y uno adicional por fracción de 10 o más | artículo 32 y artículo 33 de la Ley 789 de 2002 | «un aprendiz por cada 20 trabajadores y uno adicional por fracción de diez(10) o superior que no exceda de veinte» |
+| **Monetización** | **1,5 SMLMV = $2.626.358** por aprendiz no vinculado; proporcional si es parcial | artículo 34 de la Ley 789 de 2002, modificado por el artículo 23 de la Ley 2466 de 2025 | «tendrán que cancelar al SENA un valor mensual que corresponderá a uno punto cinco (1,5) salario mínimo legal mensual vigente (SMLMV) SMLMV por cada aprendiz que no contraten» |
+| **El auxilio de transporte no se suma** | el artículo 81 no lo menciona al fijar el apoyo; el auxilio tiene sus propias reglas para dependientes | artículo 81 del CST; Decreto 1470 de 2025 | — (no se publica un total que lo incluya) |
+
+Fuentes: http://secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo_pr002.html (art. 81) ·
+http://secretariasenado.gov.co/senado/basedoc/ley_2466_2025.html (art. 21 y art. 23) ·
+https://normograma.sena.edu.co/compilacion/docs/ley_0789_2002.htm
+
+> ⚠️ **La monetización no es una «multa».** Es el pago que sustituye la vinculación del aprendiz y su
+> valor está en el artículo 34. No existe una sanción distinta con cifra verificada: si no se encuentra
+> el acto que la fije, no se publica.
 
 ---
 

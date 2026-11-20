@@ -5,8 +5,9 @@ estable** y que, por lo tanto, **no deben aparecer en los artículos**. Si una d
 está en un borrador o en un artículo vivo, hay que sacarla o reformularla como remisión a la
 fuente oficial sin cifra inventada.
 
-Última actualización: 2026-10-30 (job `ie-col-fuentes`). Última revisión: 2026-11-13 — 39 posts
-vivos auditados, sin adiciones ni retiros.
+Última actualización: 2026-11-20 (job `ie-col-fuentes`). Última revisión: 2026-11-20 — 58 piezas
+del alcance IE COL auditadas (40 de `estado.json` + 18 publicadas fuera del registro),
+**0 hallazgos**: no hubo adiciones por texto, solo dos entradas nuevas de criterio (14 y 15).
 
 ---
 
@@ -62,3 +63,17 @@ vivos auditados, sin adiciones ni retiros.
 13. **«Se aproxima igual que en los formularios»** — el art. 868 ET (conversión de UVT a pesos) y
     el art. 577 ET (valores diligenciados en los formularios de declaración) son reglas distintas.
     No se citan de forma intercambiable: la conversión de UVT es la del 868.
+
+## Laboral — contrato de aprendizaje y costo del empleado
+
+14. **«Multa de hasta 1,5 SMMLV por no vincular aprendices»** — no existe una sanción con cifra
+    verificada distinta de la **monetización** de la cuota. Lo que fija el artículo 34 de la Ley 789
+    de 2002 (modificado por el art. 23 de la Ley 2466 de 2025) es el pago que sustituye la
+    vinculación: **1,5 SMLMV por aprendiz no vinculado** ($2.626.358 con el SMLMV 2026). Publicable:
+    «la monetización cuesta 1,5 salarios mínimos por aprendiz no vinculado»; NO publicable:
+    «la multa es de hasta 1,5 SMMLV». Ver `data/regulatory-facts.md` §2.7.
+15. **Una cifra única de «carga patronal» total** (del tipo «del 30,4 % al 16,9 %» o «el costo es
+    39,5 % del salario») — no es un dato legal sino un rango por empresa: el ARL cambia por clase de
+    riesgo y la exoneración del art. 114-1 ET depende del tipo de empleador. Se publica la tabla por
+    concepto (salud, pensión, ARL, caja, SENA, ICBF) **sin fila de total**, más las prestaciones por
+    separado. Ver `data/regulatory-facts.md` §2.2.
