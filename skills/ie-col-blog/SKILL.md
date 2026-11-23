@@ -1243,6 +1243,29 @@ renderizada por JS. Un 404 de verdad se comprueba, no se deduce.
 `ERR_TOO_MANY_REDIRECTS` en navegador) y la ruta que sí sirve es
 `/prensa/boletines-y-comunicados/boletines-2026`, una lista fechada de boletines.
 
+### El listado REST de comunicados de la DIAN fecha, pero no titula
+
+`/Prensa/_api/web/lists/GetByTitle('Comunicados de Prensa')/items` devuelve cada ítem con
+`<d:Title m:null="true" />` y, pedido por Id, tampoco trae titular: solo `Año`, `Fecha de Publicación`,
+`Created` y `Modified`. Sirve para **cerrar el día por `Created`** (si el tope no se movió, no hubo
+comunicado), no para saber de qué trata. No inventar «Comunicado N» a partir de este listado: el título
+está en la página del comunicado, no en la lista.
+
+### El lector público devuelve HTTP 422 en los portales JS
+
+`r.jina.ai` responde **422 con cuerpo de ~224 bytes** en `mintrabajo.gov.co` (portada y
+`/web/guest/prensa/comunicados`) y en la portada de `supersociedades.gov.co`. Es el mismo síntoma en los
+dos: portal renderizado por JS que el lector no puede abrir. Un 422 del lector no se reporta como «la
+fuente no publicó nada»: se declara FALLIDA con ese motivo, y si la fuente es de peso 9 se dice en el
+reporte que el tema queda dependiendo de prensa.
+
+### Presidencia: el lector da 87 bytes y el navegador da la portada entera
+
+Medido tres pasadas seguidas (20, 22 y 23-11-2026): por lector, `presidencia.gov.co` devuelve una cáscara
+de 87 caracteres; con navegador, el bloque «ÚLTIMAS NOTICIAS» trae los titulares con su ciudad y su
+fecha. Cuando esta fuente salga vacía, primero el navegador — y si el navegador tampoco trae el bloque,
+ahí sí se reporta degradada.
+
 ### Los decretos del Gobierno nacional se cierran con el listado mensual del DAPRE
 
 El radar no tenía cobertura de decretos: Presidencia publica comunicados (hechos de gobierno) y el
