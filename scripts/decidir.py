@@ -268,6 +268,12 @@ def _slug(texto, limite=60):
     return re.sub(r"-+", "-", t)[:limite].strip("-")
 
 
+_ACTO = re.compile(r"^\s*(decreto|resoluci[oó]n|acuerdo|circular)\b", re.I)
+_ACTO_PERSONAL = re.compile(
+    r"\b(nombramiento|nombramientos|encargo|renuncia|insubsistencia|insubsistente|"
+    r"condecoraci[oó]n|ascenso|posesi[oó]n|vacancia|traslado|retiro del servicio)\b", re.I)
+
+
 def cola1_normativa(posts):
     """Convierte las novedades normativas del radar en tareas del plan.
 
@@ -367,6 +373,18 @@ def cola1_normativa(posts):
             continue
         titulo = str(n.get("titulo") or "").strip()
         if not titulo:
+            continue
+        # ACTOS DE PERSONAL: un nombramiento, un encargo, una renuncia o una insubsistencia no
+        # cambia ninguna obligación del empresario. El 23-11-2026 la pasada de las 11:00 volcó
+        # los once decretos del 19-11 del listado del DAPRE con peso 9 y sin `conservada: false`,
+        # aunque sus propias notas decían que ninguno tocaba renta, IVA, retenciones ni salario
+        # mínimo: 11 de los 14 utilizables del plan quedaron en actos de personal y el turno de
+        # las 14:30 habría abierto con la renuncia de un funcionario del Ministerio del Deporte,
+        # apuntando a posts sin relación (tres decretos al mismo 231214). El radar ya no debería
+        # emitirlos (`prompts/radar.md`); esta guarda cubre la corrida que se le escape y no
+        # depende de que el radar se acuerde de marcarlos ni del peso que les ponga.
+        if _ACTO.match(titulo) and _ACTO_PERSONAL.search(titulo):
+            print(f"  · descartada (acto de personal, sin efecto editorial): {titulo[:70]}")
             continue
 
         # ¿Ya hay un artículo del blog de este tema? El emparejamiento por palabras es

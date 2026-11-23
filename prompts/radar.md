@@ -31,3 +31,14 @@ Lee `data/fuentes.yaml`. Los pesos van 1-10: a mayor peso, más autoridad normat
 - La novedad ya está cubierta por un artículo publicado hace menos de 30 días y sin cambios
   normativos → registrar y no duplicar.
 - El tema cae fuera de Colombia o de las verticales de Alegra Colombia.
+- **Actos administrativos de personal**: un decreto o resolución que nombra, encarga, acepta una
+  renuncia, declara una insubsistencia, condecora, asciende o traslada a un funcionario **no cambia
+  ninguna obligación del empresario**. Va con `conservada: false` y `motivo_descarte` escrito
+  («acto de personal»), nunca como novedad con peso.
+- **Adiciones y modificaciones presupuestales** que no tocan tributos, aportes ni plazos: mismo
+  tratamiento, `conservada: false`. Que un decreto mueva partidas del presupuesto nacional no es
+  noticia editorial para una pyme.
+- El listado mensual del DAPRE trae decenas de decretos y **la mayoría son de este tipo**: se
+  clasifican por el objeto, no por el número ni por el peso de la fuente. Publicarlos como
+  novedades de peso 9 llena la Cola 1 de actos de personal y el productor abre el turno con la
+  renuncia de un funcionario (pasó el 23-11-2026: 11 de los 14 títulos utilizables del plan).
