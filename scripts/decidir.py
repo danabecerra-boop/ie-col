@@ -1266,6 +1266,12 @@ def decidir():
             """
             if a == b:
                 return True
+            # Palabra partida por la consulta: «de volucion del iva .com» (600 búsquedas)
+            # llega con «volucion» suelto y el dueño /devolucion-de-iva no aparecía porque
+            # la diferencia de largo (2) excede el typo de una letra. Un token de 6+ letras
+            # contenido en otro es la misma palabra partida, no un tema distinto.
+            if len(a) >= 6 and len(b) >= 6 and (a in b or b in a):
+                return True
             for x, y in ((a, b), (b, a)):
                 if (x == y + "s" or x == y + "es") and len(x) - len(y) <= 2:
                     return True

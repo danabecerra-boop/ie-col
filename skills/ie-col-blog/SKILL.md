@@ -1519,6 +1519,16 @@ Tres detalles que hicieron falta y no son obvios:
 Al cambiar este gate, comprobar que el número de utilizables se mueve **solo** por los casos buscados:
 la corrida del 06-11 pasó de 9 a 0 y ninguna otra tarea cambió de estado.
 
+### Una palabra partida por un espacio esquiva el dueño otra vez (23-11-2026)
+
+«de volucion del iva .com» volvió al digest como CREAR aunque `/devolucion-de-iva` es dueño del tema:
+`de`, `del` y `.com` caen en `_STOP`/`_MODS` y la carga queda en `volucion` + `iva`, pero
+`_misma("volucion","devolucion")` devolvía **False** porque la diferencia de largo es de dos letras
+(«typo de una letra» no la cubre) y el prefijo tampoco coincide. Ahora `_misma` acepta que un token de
+6+ letras esté **contenido** en otro: es la misma palabra partida, no un tema distinto. Verificado:
+utilizables 5 → 4 y el diff del plan movió **solo** `col-cola3-053` a `ya_producida`; ninguna otra
+tarea cambió de estado ni de puesto. El `.com` no era el problema — `_plano` ya lo dejaba en `com`.
+
 ---
 
 ## 24. Cierre de fuentes: el `_hechos.json` viejo no prueba nada (6-11-2026)
