@@ -438,7 +438,7 @@ Decreto 1625 de 2016. Un artículo que diga un porcentaje distinto a este cuadro
 |---|---|---|
 | Omisión (no declaró ni pagó) | 5 % del valor dejado de liquidar por mes o fracción (máx 100 %) · 10 % en liquidación oficial (máx 200 %) | Ley 1607/2012 art. 179 |
 | Inexactitud (declaró por debajo) | 35 % de la diferencia si corrige tras requerimiento · 60 % en liquidación oficial | Ley 1607/2012 art. 179 |
-| **No enviar información solicitada por la UGPP** | **5 UVT por cada día de retraso**, tope **15.000 UVT** (con UVT 2026: $261.870/día · tope $785.610.000) | Ley 1607/2012 art. 179 |
+| **No enviar información solicitada por la UGPP** | **hasta 15.000 UVT**, liquidada «de acuerdo con el número de meses o fracción de mes de incumplimiento», con reducciones del 90/80/70 % (o 80/70/60, o 70/60/50) si la información se entrega en el primero, segundo o tercer cuatrimestre; pasados 12 meses, 15.000 UVT sin reducción (con UVT 2026: tope $785.610.000) | Ley 1607/2012 art. 179, num. 3, modificado por el art. 121 de la Ley 2010 de 2019 — **la tabla mes a mes (30, 90, 240 … UVT) no es contrastable en el texto compilado: no se publica** |
 
 > Salida limpia: quien declara o corrige **antes** de la notificación del requerimiento de
 > información no incurre en sanción por omisión ni inexactitud (parágrafo del art. 179).

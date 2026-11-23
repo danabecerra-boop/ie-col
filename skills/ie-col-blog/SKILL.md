@@ -2237,3 +2237,56 @@ Con 2.827 palabras y la keyword de tres palabras («empleado con salario mínimo
 densidad sin relleno quedó en 0,25 %, muy por debajo del 0,5 % que Rank Math premia, y el diagnóstico
 del score también marcó «FAQ: 0 preguntas» porque el bloque visible va como h3+p (§12). Se reporta el
 número real (80) y no se toca `updateSeoScore`.
+
+---
+
+## 40. Lo que dejó el refresh de aportes parafiscales (23-11-2026)
+
+### Cuando el piso del vivo supera el techo de 3.000 palabras, se edita el vivo; no se reescribe
+
+El post 229047 medía **4.503 palabras** y el check de extensión pide 1.800-3.000. Escribir de cero un
+artículo de 4.778 palabras son 30.000 caracteres y una tarde; y cualquier reescritura más corta la
+bloquea la compuerta crítica «un refresh no puede recortar». Lo que funciona es **editar el HTML real
+del vivo**: bajarlo con `get_post_rest`, aplicarle 6-10 `str.replace` con `assert` de que el ancla
+existe y única, y armar el borrador con ese HTML. El resultado mide piso + lo agregado (4.778) y el
+amarillo de extensión se reporta como de diseño. Sirve igual cuando el artículo ya está en el sistema
+`ie-num` y solo le faltan datos: no hace falta volver a escribir lo que ya posiciona.
+
+### `hechos.py` no contrasta montos en pesos: el patrón de «monto» es `RD$`
+
+Los patrones que persigue son porcentaje, `Decreto/Resolución/Circular N`, códigos `*-RES-*`, `Ley N`,
+`artículo N` y `factor N`. **Un monto en pesos inventado no lo frena ninguna compuerta** (el patrón de
+monto quedó del cliente de República Dominicana). Los importes se verifican a mano contra la fuente y
+se dejan en `data/investigacion/<tema>.md` con su cita; en este refresh los 8 importes de la tabla
+por salario se calcularon con la fórmula de la norma y el SMLMV verificado, no se copiaron de memoria.
+
+### La tabla escalonada de UVT del artículo 179 no es contrastable — y circula en todos los blogs
+
+El numeral 3 del artículo 179 de la Ley 1607 de 2012 (mod. art. 121 de la Ley 2010 de 2019) trae una
+tabla mes a mes (30, 90, 240, 450 … hasta 15.000 UVT) que **la extracción del texto compilado no
+devuelve** —ni `citas.py` ni `leer_fuente.py` la traen—. Lo que sí es literal es el tope de 15.000 UVT
+y que se liquida «de acuerdo con el número de meses o fracción de mes de incumplimiento», más las
+reducciones por cuatrimestre. Se publica eso y **no** los valores mes a mes: un dato que no se puede
+contrastar no se publica aunque esté en cinco blogs. El corpus traía «5 UVT por día», que tampoco sale
+de ese artículo; se corrigió la fila de `regulatory-facts.md` §4-bis.1.
+
+### `estatuto.co/635` sirve primero las versiones de «Legislación Anterior»
+
+La primera coincidencia de «usura» es la Ley 1066 de 2006. La vigente es la que dice **«menos dos (2)
+puntos»** (inciso del art. 279 de la Ley 1819 de 2016). Mismo patrón de §12, ahora en estatuto.co: se
+lee el rótulo antes de copiar. Y la tasa de mora se mueve cada mes: el artículo publicaba 26,59 % de
+octubre; se actualizó a 26,34 % de noviembre (usura 28,34 %, Resolución 1707 de 2026) y se dice el mes.
+
+### Convertir un H2 en H3 exige cambiar el comentario de bloque, no solo la etiqueta
+
+Un `<h3 class="wp-block-heading">` dentro de `<!-- wp:heading -->` deja el bloque en nivel 2 con un h3
+adentro: `qa.py` cuenta los `<h2>` y no lo ve, pero Gutenberg abre el bloque con el nivel equivocado.
+Se cambia el comentario a `<!-- wp:heading {"level":3} -->` y se cuentan aperturas y cierres por tipo.
+Con eso los 14 H2 del vivo bajaron a 13 (el estándar pide ≤13) sin perder una sección.
+
+### `imagen.py --escena` con un detalle sin rostro rompe la monotonía del arquetipo
+
+Para un tema de nómina la escena que funcionó fue «detalle sin rostro: las manos de un contador
+revisando una planilla impresa, con calculadora y una tabla de porcentajes al lado». Es fotográfica, no
+trae texto legible y no repite el «empresario frente a la laptop». Se mira antes de usarla, como manda
+la regla.

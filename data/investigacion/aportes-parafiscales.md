@@ -60,8 +60,10 @@ textual. Corte: 2026-10-26.
   liquidación oficial (máx **200 %**).
 - Inexactitud: **35 %** de la diferencia si corrige tras requerimiento; **60 %** en liquidación
   oficial.
-- No enviar información: **5 UVT por día** de retraso, tope **15.000 UVT** (con UVT 2026 $52.374:
-  $261.870/día · tope $785.610.000).
+- No enviar información: **hasta 15.000 UVT**, liquidada por el número de meses o fracción de mes de
+  incumplimiento, con reducciones si se entrega en los primeros cuatrimestres y sin reducción pasados
+  12 meses (con UVT 2026: tope $785.610.000). La tabla mes a mes (30, 90, 240 … UVT) **no** se pudo
+  contrastar en el texto compilado: no se publica.
 - Fuente: http://www.secretariasenado.gov.co/senado/basedoc/ley_1607_2012_pr004.html y
   data/regulatory-facts.md §4-bis.1.
 
@@ -76,3 +78,39 @@ textual. Corte: 2026-10-26.
   carga se desglosa por rubro. (regulatory-facts.md §2.2).
 - No se presentan las tarifas de la reforma tributaria 2026 (P.L. 004 de 2026) como vigentes: es
   un proyecto en trámite.
+
+## Refresh del 23-11-2026 — afirmaciones confirmadas con cita literal
+
+Cada una comprobada contra la fuente primaria con `citas.py --verificar` (12/12 CITA_LITERAL).
+
+- **Caja 4 %** — «1. El cuatro por ciento (4%) para proveer el pago del subsidio familiar.»
+  https://normograma.sena.edu.co/compilacion/docs/ley_0021_1982.htm (Ley 21 de 1982)
+- **Exoneración 114-1** — «estarán exonerados del pago de los aportes parafiscales a favor del Sena y
+  el ICBF y al Sistema de Seguridad Social en Salud correspondientes a los trabajadores que devenguen,
+  individualmente considerados, menos de diez (10) salarios mínimos mensuales legales vigentes.»
+  https://estatuto.co/114-1
+- **10 SMLMV o más sigue obligado** — «Los empleadores de trabajadores que devenguen diez (10)
+  salarios mínimos legales mensuales vigentes o más, sean o no sujetos pasivos del Impuesto sobre la
+  Renta y Complementarios seguirán obligados a realizar los aportes parafiscales» https://estatuto.co/114-1
+- **Inexactitud 35 % / 60 %** — «deberá liquidar y pagar una sanción equivalente al 35% de la
+  diferencia entre el valor a pagar y el inicialmente declarado.»
+  http://www.secretariasenado.gov.co/senado/basedoc/ley_1607_2012_pr004.html
+- **Caducidad 5 años** — «dentro de los cinco (5) años siguientes contados a partir de la fecha en que
+  el aportante debió declarar» (par. 2 art. 178, Ley 1607 de 2012)
+- **Sin sanción si declara antes del requerimiento** — «Si la declaración se presenta antes de que se
+  profiera el requerimiento para declarar y/o corregir no habrá lugar a sanción.» (art. 179 num. 1)
+- **Tope 15.000 UVT** — «se harán acreedores a una sanción hasta de 15.000 UVT, a favor del Tesoro
+  Nacional, que se liquidará de acuerdo con el número de meses o fracción de mes de incumplimiento»
+- **Interés moratorio** — «el interés moratorio se liquidará diariamente a la tasa de interés diario
+  que sea equivalente a la tasa de usura vigente determinada por la Superintendencia Financiera de
+  Colombia para las modalidades de crédito de consumo, menos dos (2) puntos.» https://estatuto.co/635
+  (inciso del art. 279 de la Ley 1819 de 2016; en estatuto.co aparece después de las versiones de
+  «Legislación Anterior» — no citar la primera coincidencia)
+- **Contrato de aprendizaje** — «El contrato de aprendizaje es un contrato laboral especial y a
+  término fijo, que se rige por las normas sustantivas del Código Sustantivo del Trabajo»
+  http://secretariasenado.gov.co/senado/basedoc/ley_2466_2025.html (art. 81 CST, art. 21 Ley 2466/2025;
+  el mismo artículo fija «no superior a tres (3) años»)
+- **Salario integral 70/30** — «En ningún caso el salario integral podrá ser inferior al monto del
+  diez (10) salarios mínimos legales mensuales, más el factor prestacional correspondiente a la
+  empresa que no podrá ser inferior al treinta por ciento (30%) de dicha cuantía .»
+  https://cancilleria.gov.co/normograma/compilacion/docs/ley_0050_1990.htm
