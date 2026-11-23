@@ -2290,3 +2290,43 @@ Para un tema de nómina la escena que funcionó fue «detalle sin rostro: las ma
 revisando una planilla impresa, con calculadora y una tabla de porcentajes al lado». Es fotográfica, no
 trae texto legible y no repite el «empresario frente a la laptop». Se mira antes de usarla, como manda
 la regla.
+
+---
+
+## 41. Un listado de decretos no es una lista de novedades editoriales (23-11-2026)
+
+### El DAPRE publica decenas de decretos al mes y la mayoría son actos de personal
+
+La pasada del radar del 23-11 a las 11:00 volcó los once decretos del 19-11 (1789-1803) como
+novedades de **peso 9**, sin `conservada: false` ni `motivo_descarte`, aunque sus propias notas
+decían que ninguno tocaba renta, IVA, retenciones, aportes ni salario mínimo. Eran nombramientos,
+encargos, renuncias, insubsistencias, una adición presupuestal con cooperación no reembolsable y la
+adecuación de un fondo de un ministerio en liquidación.
+
+Efecto medido en el plan: **11 de los 14 títulos utilizables** eran actos de personal, tres de ellos
+apuntando al mismo post (231214), y el turno de las 14:30 habría abierto con la renuncia de un
+funcionario del Ministerio del Deporte. El emparejamiento por palabras del título ya estaba avisado
+como peligroso (§12); aquí el daño no fue el destino sino la **existencia** de la tarea.
+
+Tres capas, y hacen falta las tres:
+
+1. **`prompts/radar.md`**: un decreto o resolución que nombra, encarga, acepta una renuncia, declara
+   una insubsistencia, condecora, asciende o traslada se emite con `conservada: false` y
+   `motivo_descarte` («acto de personal»). Las adiciones presupuestales sin efecto tributario y las
+   reorganizaciones de entidades (liquidación, adecuación de fondos) llevan el mismo tratamiento. Se
+   clasifica por el **objeto**, no por el número ni por el peso de la fuente.
+2. **`decidir.py`**: guarda `_ACTO` + `_ACTO_PERSONAL` en `cola1_normativa()`, aplicada solo a títulos
+   que empiezan por decreto/resolución/acuerdo/circular. No depende del peso ni de que el radar se
+   acuerde de marcar el descarte.
+3. **Al cerrar la Estación 2**, mirar los títulos de los utilizables: si el plan encabeza con un
+   nombramiento, el radar soltó ruido y hay que corregir `radar_latest.json` (con respaldo
+   `.bak-decretos-<fecha>`) antes de que el productor lo tome. Marcar en el archivo es un parche de
+   datos; la lección es que **una novedad de peso 9 no es una novedad editorial**.
+
+### Un `motivo_descarte` escrito a mano en el radar se respeta, pero no se hereda
+
+El plan completa las novedades del día desde `radar_history.jsonl` solo si traen `conservada`
+verdadero, así que marcar el descarte en `radar_latest.json` no se puede «recuperar» después por el
+histórico: la novedad ya no vuelve a entrar. Lo que sí hay que vigilar es la **pasada siguiente**: si
+vuelve a listar los mismos decretos (DAPRE publica con retraso y el lector puede servir caché), el
+descarte hay que repetirlo o el ruido regresa al día siguiente.
